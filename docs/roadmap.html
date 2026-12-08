@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>证据图谱产品路线图</title>
+<meta name="claude:search" content="A one-page product roadmap for turning a health evidence-graph question-answering demo into a product. A 24-week Gantt chart in five lanes (decisions and compliance, knowledge content, user data, safety and evaluation, platform and retrieval) with two release gates, followed by decision cards, gate criteria, key dependencies and measured current-state figures. Also called a product plan, release roadmap or delivery timeline.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a planning document for colleagues, dense and calm
+   IDEA a printed project plate: one large Gantt figure ruled with gate lines, notes set beside and below it
+   PICTURE the 24-week Gantt in five lanes, must-have-before-beta bars in carmine, later work in prussian, gates as fine red rules
+   COLOUR white ground, ink #10131a, carmine #c1121f for must-haves and gates, prussian #0b4f8a for later work; night #0f1217
+   TYPE Literata 600 display + Literata, Noto Serif SC for Chinese
+   LAYOUT laptop: title left with three key figures right, Gantt full width, then column bands; phone: stacked, Gantt labels above bars */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaef);--mut:light-dark(#555d6b,#9ba4b3);--hair:light-dark(#e3e6ea,#262c36);--wk:light-dark(#f0f2f5,#1a1f27);--tint:light-dark(#f6f7f9,#151a21);--cr:light-dark(#c1121f,#ff5f66);--pr:light-dark(#0b4f8a,#62a6ea);--gate:light-dark(rgba(193,18,31,.5),rgba(255,95,102,.55))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Literata","Noto Serif SC","Songti SC","STSong",serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,4.2vw,48px);line-height:1.12;letter-spacing:-.01em;font-weight:600;margin:0 0 14px;text-wrap:balance}
+h2{font-size:clamp(22px,2.4vw,28px);line-height:1.2;font-weight:600;margin:0 0 6px;text-wrap:balance}
+h3{font-size:18px;line-height:1.3;font-weight:600;margin:0 0 8px}
+p{margin:0 0 10px}
+.lede{font-size:17px;max-width:40em}
+.mut{color:var(--mut)}
+.sm{font-size:14px}
+.head{display:grid;gap:28px;align-items:end}
+@media(min-width:820px){.head{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}}
+.kf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0;border-top:2px solid var(--ink);padding-top:12px}
+.kf dt{font-size:14px;color:var(--mut);line-height:1.3}
+.kf dd{margin:4px 0 0;font-size:clamp(26px,3vw,36px);font-weight:600;line-height:1.05;white-space:nowrap}
+.kf dd small{font-size:15px;font-weight:400}
+.kfn{grid-column:1/-1;font-size:13px;color:var(--mut);margin:0}
+.gh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;margin-bottom:10px}
+.leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mut)}
+.leg span{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.sw{width:22px;height:10px;border-radius:2px;display:inline-block}
+.sw.k{background:var(--cr)}.sw.p{background:var(--pr)}
+.sw.g{width:2px;height:14px;background:var(--gate)}
+.g{display:grid;grid-template-columns:minmax(0,18em) minmax(0,1fr)}
+.ax{border-bottom:1px solid var(--ink)}
+.axt{position:relative;height:46px;border-bottom:1px solid var(--ink)}
+.axt span{position:absolute;font-size:13px;white-space:nowrap;line-height:1}
+.axt .gt{top:4px;color:var(--cr);font-weight:600}
+.axt .tk{bottom:6px;color:var(--mut)}
+.lane{grid-column:1/-1;font-weight:600;font-size:15px;padding:16px 0 6px;border-bottom:1px solid var(--hair)}
+.lb{padding:8px 14px 8px 0;font-size:15px;line-height:1.35;border-bottom:1px solid var(--hair)}
+.lb small{display:block;font-size:13px;color:var(--mut);margin-top:2px}
+.tr{position:relative;border-bottom:1px solid var(--hair);background:linear-gradient(90deg,transparent calc(8.333% - 1px),var(--gate) 0 calc(8.333% + 1px),transparent 0),linear-gradient(90deg,transparent calc(50% - 1px),var(--gate) 0 calc(50% + 1px),transparent 0),linear-gradient(90deg,transparent calc(100% - 2px),var(--gate) 0),repeating-linear-gradient(90deg,var(--wk) 0 1px,transparent 1px 16.6667%)}
+.bar{position:absolute;top:50%;height:14px;margin-top:-7px;border-radius:2px;background:var(--pr)}
+.bar.k{background:var(--cr)}
+.cols{display:grid;gap:28px}
+@media(min-width:760px){.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.c2{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+.card{border-top:1px solid var(--ink);padding-top:14px}
+.card .q{font-size:14px;color:var(--mut);margin-bottom:10px}
+.card ul,.list{margin:0;padding-left:1.1em}
+.card li,.list li{margin-bottom:6px}
+.gate h3{color:var(--cr)}
+.later h3{color:var(--pr)}
+.tint{background:var(--tint)}
+.dep{list-style:none;margin:14px 0 0;padding:0}
+.dep li{display:grid;grid-template-columns:minmax(0,1fr) 2em minmax(0,1.5fr);align-items:baseline;padding:10px 0;border-bottom:1px solid var(--hair)}
+.dep li:first-child{border-top:1px solid var(--hair)}
+.dep b{font-weight:600}
+.dep i{font-style:normal;color:var(--cr);text-align:center}
+.st{display:grid;grid-template-columns:7.5em minmax(0,1fr);margin-top:14px;border-top:1px solid var(--ink)}
+.st dt,.st dd{margin:0;padding:9px 0;border-bottom:1px solid var(--hair)}
+.st dt{color:var(--mut);font-size:15px;padding-right:12px}
+.num{white-space:nowrap}
+footer{font-size:14px;color:var(--mut);border-top:1px solid var(--hair)}
+@media(max-width:600px){.g{grid-template-columns:minmax(0,1fr)}.ax{display:none}.lb{border-bottom:0;padding:8px 0 2px}.tr{height:22px}.kf{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.kf div:first-child{grid-column:1/-1}.dep li{grid-template-columns:minmax(0,1fr);gap:2px}.dep i{text-align:left}.st{grid-template-columns:minmax(0,1fr)}.st dt{border-bottom:0;padding-bottom:0}}
+@media(prefers-reduced-motion:no-preference){.bar{transition:opacity .2s}.tr:hover .bar{opacity:.8}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="in head">
+    <div>
+      <h1>24 周到公测：先补内容、真实数据和安全，再谈规模</h1>
+      <p class="lede">演示已经证明，只引用图谱证据、每句话都能追到出处的回答方式行得通。要给真实用户用，先补三样：经过审核的知识内容、真实设备数据、安全评测与合规。规模化和效果验证放在其后。</p>
+      <p class="sm mut">更新于 2026-12-09。现状数字是实测；周期、人周和门槛指标是推断或建议值。</p>
+    </div>
+    <dl class="kf">
+      <div><dt>到公测</dt><dd>24 <small>周</small></dd></div>
+      <div><dt>工程</dt><dd><span id="fe">31–45</span> <small>人周</small></dd></div>
+      <div><dt>内容与专家审核</dt><dd><span id="fc">20–30</span> <small>人周</small></dd></div>
+      <p class="kfn">按 2 名工程师、1 名内容负责人和兼职领域专家估算；不含外部法务和备案周期。</p>
+    </dl>
+  </div>
+</header>
+
+<section class="band" style="padding-top:0">
+  <div class="in">
+    <div class="gh">
+      <h2>五条线并行，第 12 周放内测用户</h2>
+      <div class="leg"><span><i class="sw k"></i>内测前必须完成</span><span><i class="sw p"></i>内测之后</span><span><i class="sw g"></i>门槛</span></div>
+    </div>
+    <div class="g" id="gantt" role="table" aria-label="24 周路线图"></div>
+  </div>
+</section>
+
+<section class="band tint">
+  <div class="in">
+    <h2>先定三件事，它们决定后面怎么排</h2>
+    <p class="mut sm">图里第 0–2 周就是这一步。合规相关的判断未经法务确认。</p>
+    <div class="cols c3" style="margin-top:18px">
+      <div class="card"><h3>卖给谁</h3><div class="q">C 端用户、穿戴设备厂商，还是教练或健身机构</div>
+        <ul><li>C 端：设备接入的广度和 App 体验最重要。</li><li>设备厂商：对外 API、服务等级承诺和指标口径对接最重要，界面可以很简单。</li><li>教练机构：要多用户管理和批量查看学员。</li></ul></div>
+      <div class="card"><h3>在哪里上线</h3><div class="q">决定合规清单</div>
+        <ul><li>健康数据在多数法域算敏感个人信息：单独同意、只收必要数据、跨境传输受限。</li><li>数据存放在哪、要不要做生成式 AI 服务备案。</li><li>能用哪家模型供应商。</li></ul></div>
+      <div class="card"><h3>产品定位</h3><div class="q">一般健康信息，还是带医疗属性</div>
+        <ul><li>一般健康信息：在现有拒答规则上继续收紧即可，本图按这条线排。</li><li>给出诊断或治疗建议：可能按医疗器械软件监管，周期和投入大幅增加，需单独立项，不在本图里。</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in">
+    <h2>两道门槛：达标才放更多用户进来</h2>
+    <div class="cols c3" style="margin-top:18px">
+      <div class="card gate"><h3>内测门槛 · 第 12 周</h3>
+        <ul><li>演示场景的回答只引用过审断言，没有占位来源。</li><li>评测集上引用核对全部通过，危险信号题全部拦截。</li><li>首个设备在约 20 名内测用户上跑通。</li><li>用户能导出和删除自己的数据，同意流程已上线。</li><li>合规清单里内测前要做的项已完成。</li></ul></div>
+      <div class="card gate"><h3>公测门槛 · 第 24 周</h3>
+        <ul><li>每次发布先跑回归评测，不过不发。</li><li>线上监控和抽样人审在运行。</li><li>至少一轮效果验证有结论。</li><li>回答首句 3 秒内出现（现在整段回答 p50 约 13 秒）。</li><li>按地区要求的备案或评估已完成。</li></ul></div>
+      <div class="card later"><h3>之后，视方向而定</h3>
+        <ul><li>设备厂商方向：对外 API、服务等级承诺、对接文档。</li><li>教练机构方向：多用户管理、批量查看。</li><li>图库高可用与备份演练，多语言内容。</li><li>带医疗属性：按医疗器械软件路径单独立项。</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band tint">
+  <div class="in">
+    <h2>关键依赖：这几步的顺序不能倒</h2>
+    <ul class="dep">
+      <li><b>三个决定</b><i>→</i><span>合规清单、选哪种设备、内容先覆盖哪些场景</span></li>
+      <li><b>审核工作台</b><i>→</i><span>过审断言增加；评测要在过审内容上跑才有意义</span></li>
+      <li><b>首个设备接入，口径统一</b><i>→</i><span>回答里才能引用用户自己的真实数据</span></li>
+      <li><b>账号、数据隔离、同意流程</b><i>→</i><span>任何真实用户进来之前都要有</span></li>
+      <li><b>评测集与危险信号规则</b><i>→</i><span>内测门槛</span></li>
+      <li><b>线上监控与抽样人审</b><i>→</i><span>公测门槛</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in cols c2">
+    <div>
+      <h2>现在在哪</h2>
+      <p class="mut sm">实测，2026-12-09，本机与线上演示。</p>
+      <dl class="st">
+        <dt>知识内容</dt><dd>17 条断言，1 条过审，5 条挂在占位来源上</dd>
+        <dt>词表</dt><dd>26 个概念；抽取实验里 57% 的实体找不到对应概念</dd>
+        <dt>能力问题</dt><dd>15 个通过 9 个；人群层级、风险、设备、饮食、心理、溯源未过</dd>
+        <dt>用户数据</dt><dd>4 个合成人设，没有接真实设备</dd>
+        <dt>回答</dt><dd>每题约 4.6 次模型调用，约 <span class="num">$0.0014</span>（非高峰价），<span class="num">p50 约 13 秒</span></dd>
+        <dt>检索</dt><dd>离线实验：混合检索 MRR 实体链接 <span class="num">0.56 → 0.76</span>，段落 <span class="num">0.41 → 0.77</span></dd>
+        <dt>部署</dt><dd>单台 VM，共享密码登录，Neo4j 社区版；没有 CI、备份和监控</dd>
+      </dl>
+    </div>
+    <div>
+      <h2>可以直接沿用</h2>
+      <p class="mut sm">这些不用重做，路线图里的工作都建在它们上面。</p>
+      <ul class="list" style="margin-top:14px">
+        <li>断言建模：每条带适用人群、证据等级、研究设计、有效期、取代链和来源。</li>
+        <li>统一证据接口（10 个工具）和受约束的回答回路，模型只能经工具取证据。</li>
+        <li>逐句引用核对，冲突证据并列给出、不替用户选边。</li>
+        <li>用户视角的界面，开发者功能收在演示者模式里。</li>
+        <li>部署脚本，以及 5 组可复现的实验脚本。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="band"><div class="in">周期和人周是推断：按 2 名工程师、1 名内容负责人和兼职领域专家估算，不含外部法务与备案周期，也不含医疗器械路径。门槛里的数字是建议值。现状数字出自项目文档 docs/jd-coverage.md 的实测。</div></footer>
+
+<script>
+{
+const W=24;
+const L=[
+  {n:"决策与合规",items:[
+    ["定客户、上线地区和产品定位",0,2,1,{},"你和产品负责人"],
+    ["法务评估，出合规清单",1,6,1,{},"外部法务"],
+    ["隐私政策、单独同意、免责声明定稿",6,11,1,{e:[1,1]},"另需法务"],
+    ["按地区备案或评估（如适用）",10,22,0,{},"外部法务"]]},
+  {n:"知识内容",items:[
+    ["审核工作台：模型提候选、专家审、发布",2,6,1,{e:[3,4]}],
+    ["演示场景断言全部人审，去掉占位来源",4,9,1,{c:[2,3],x:[1,1]}],
+    ["词表扩到 60–80 个概念，过审断言到 150 条",5,12,1,{c:[4,6],x:[2,3]}],
+    ["文献和指南更新监测、增量入库、去重",12,17,0,{e:[3,4]}],
+    ["扩展领域：饮食、心理（视定位）",14,24,0,{c:[6,10],x:[3,5]}]]},
+  {n:"用户数据",items:[
+    ["接入首个设备，统一指标口径",2,8,1,{e:[3,4]}],
+    ["缺数据、未佩戴、新用户基线",6,10,1,{e:[1,2]}],
+    ["接入第二、三种设备",14,22,0,{e:[4,6]}]]},
+  {n:"安全与评测",items:[
+    ["固定评测集（60 题 × 3 组），设为发布门槛",3,9,1,{e:[2,3],x:[1,1]}],
+    ["危险信号规则经临床审定",4,10,1,{e:[1,1],x:[1,1]}],
+    ["线上监控与抽样人审",11,16,0,{e:[2,3]}],
+    ["效果验证：用户研究或 A/B",16,24,0,{e:[1,2],r:[3,4]}]]},
+  {n:"平台与检索",items:[
+    ["个人账号、数据隔离、导出与删除",2,7,1,{e:[3,4]}],
+    ["CI、预发布环境、备份",4,8,1,{e:[1,2]}],
+    ["向量索引与匹配门槛",8,9,0,{e:[1,1]}],
+    ["延迟优化：先流式输出正文",12,16,0,{e:[2,3]}],
+    ["模型供应商冗余与降级",15,18,0,{e:[1,2]}],
+    ["并发压测、缓存、人群层级推理",17,21,0,{e:[2,3]}]]}
+];
+const R={e:"工程",c:"内容",x:"专家",r:"研究"};
+const sum={e:[0,0],c:[0,0],x:[0,0],r:[0,0]};
+const fmt=a=>a[0]===a[1]?String(a[0]):a[0]+"–"+a[1];
+const pct=w=>(w/W*100).toFixed(3)+"%";
+const gates=[[2,"定方向","translateX(0)"],[12,"内测门槛","translateX(-50%)"],[24,"公测门槛","translateX(-100%)"]];
+const ticks=[0,4,8,12,16,20,24];
+let h='<div class="ax" role="presentation"></div><div class="axt" role="presentation">'
+  +gates.map(([w,t,tf])=>`<span class="gt" style="left:${pct(w)};transform:${tf}">${t}</span>`).join("")
+  +ticks.map(w=>`<span class="tk" style="left:${pct(w)};transform:translateX(${w===0?"0":w===W?"-100%":"-50%"})">${w}${w===W?" 周":""}</span>`).join("")+"</div>";
+for(const l of L){
+  h+=`<div class="lane" role="row">${l.n}</div>`;
+  for(const [t,s,e,k,ef,who] of l.items){
+    for(const r in ef){sum[r][0]+=ef[r][0];sum[r][1]+=ef[r][1];}
+    const keys=Object.keys(ef);
+    const eff=keys.length?keys.map(r=>R[r]+" "+fmt(ef[r])).join(" · ")+" 人周":"";
+    const note=[eff,who].filter(Boolean).join(" · ");
+    h+=`<div class="lb" role="rowheader">${t}<small>第 ${s}–${e} 周 · ${note}</small></div>`
+      +`<div class="tr" role="cell"><span class="bar${k?" k":""}" style="left:${pct(s)};width:${pct(e-s)}" title="${t}：第 ${s}–${e} 周"></span></div>`;
+  }
+}
+document.getElementById("gantt").innerHTML=h;
+document.getElementById("fe").textContent=fmt(sum.e);
+document.getElementById("fc").textContent=fmt([sum.c[0]+sum.x[0],sum.c[1]+sum.x[1]]);
+}
+</script>
+</body>
+</html>
