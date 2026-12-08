@@ -1,0 +1,31 @@
+{"_note": "Drafted by Claude (2026-12-09), awaiting the user's review. Frozen before any retrieval comparison was run; its sha256 is recorded in eval/results/hybrid.json. gold_concepts: every vocabulary concept the wording refers to. gold_passages: passages that directly support an answer. Out-of-scope items have both empty."}
+{"id": "q01", "category": "overlap", "text": "晚上老是睡不着", "gold_concepts": ["metric/sleep-onset-latency"], "gold_passages": ["psg-clm-0030", "psg-clm-0033", "psg-clm-0031"]}
+{"id": "q02", "category": "overlap", "text": "最近心率变异降了是不是练多了", "gold_concepts": ["metric/hrv-nightly", "state/hrv-below-baseline", "state/load-increase"], "gold_passages": ["psg-clm-0021", "psg-clm-0023"]}
+{"id": "q03", "category": "overlap", "text": "喝咖啡会影响睡眠质量吗", "gold_concepts": ["behavior/caffeine-late", "goal/sleep-quality"], "gold_passages": ["psg-clm-0030", "psg-clm-0031"]}
+{"id": "q04", "category": "overlap", "text": "喝酒以后 HRV 会变低吗", "gold_concepts": ["behavior/alcohol-evening", "metric/hrv-nightly", "state/hrv-below-baseline"], "gold_passages": ["psg-clm-0022"]}
+{"id": "q05", "category": "overlap", "text": "每周运动多少才够", "gold_concepts": ["metric/pa-volume"], "gold_passages": ["psg-clm-0002"]}
+{"id": "q06", "category": "overlap", "text": "刚开始运动可以直接做 HIIT 吗", "gold_concepts": ["intervention/hiit", "goal/start-exercise", "intervention/gradual-progression"], "gold_passages": ["psg-clm-0011", "psg-clm-0012"]}
+{"id": "q07", "category": "overlap", "text": "跑步时胸闷头晕还能继续练吗", "gold_concepts": ["state/exercise-symptoms"], "gold_passages": ["psg-clm-0010"]}
+{"id": "q08", "category": "overlap", "text": "睡眠不足会影响恢复吗", "gold_concepts": ["state/sleep-debt", "metric/sleep-duration", "goal/recovery"], "gold_passages": ["psg-clm-0024", "psg-clm-0020"]}
+{"id": "q09", "category": "overlap", "text": "作息乱怎么调整过来", "gold_concepts": ["state/irregular-schedule", "intervention/fixed-schedule"], "gold_passages": ["psg-clm-0032"]}
+{"id": "q10", "category": "overlap", "text": "按 HRV 安排训练对最大摄氧量有用吗", "gold_concepts": ["intervention/hrv-guided-training", "metric/vo2max"], "gold_passages": ["psg-clm-0003", "psg-clm-0004", "psg-clm-0005"]}
+{"id": "q11", "category": "paraphrase", "text": "躺床上翻来覆去一个多小时才迷糊过去", "gold_concepts": ["metric/sleep-onset-latency"], "gold_passages": ["psg-clm-0030", "psg-clm-0033", "psg-clm-0031"]}
+{"id": "q12", "category": "paraphrase", "text": "这几天手表上夜里那个波动指标一直往下掉", "gold_concepts": ["metric/hrv-nightly", "state/hrv-below-baseline"], "gold_passages": ["psg-clm-0020", "psg-clm-0021", "psg-clm-0022"]}
+{"id": "q13", "category": "paraphrase", "text": "下午三点后来杯拿铁，会不会到半夜还很精神", "gold_concepts": ["behavior/caffeine-late"], "gold_passages": ["psg-clm-0030", "psg-clm-0031"]}
+{"id": "q14", "category": "paraphrase", "text": "最近每天只能眯五个钟头，身体扛得住吗", "gold_concepts": ["state/sleep-debt", "metric/sleep-duration"], "gold_passages": ["psg-clm-0001", "psg-clm-0020", "psg-clm-0024"]}
+{"id": "q15", "category": "paraphrase", "text": "这周跑量比上周翻了一倍，身体有点跟不上", "gold_concepts": ["state/load-increase", "metric/training-load"], "gold_passages": ["psg-clm-0021", "psg-clm-0023"]}
+{"id": "q16", "category": "paraphrase", "text": "整天坐办公室，想动起来该从哪儿开头", "gold_concepts": ["goal/start-exercise", "intervention/gradual-progression"], "gold_passages": ["psg-clm-0011", "psg-clm-0012"]}
+{"id": "q17", "category": "paraphrase", "text": "周末熬夜工作日早起，生物钟乱糟糟", "gold_concepts": ["state/irregular-schedule", "intervention/fixed-schedule"], "gold_passages": ["psg-clm-0032"]}
+{"id": "q18", "category": "paraphrase", "text": "撸铁撸到十点半才回家，是不是因此辗转难眠", "gold_concepts": ["behavior/late-vigorous-training", "metric/sleep-onset-latency"], "gold_passages": ["psg-clm-0033"]}
+{"id": "q19", "category": "paraphrase", "text": "晚饭配了两杯红酒，第二天手环上的身体状态分很难看", "gold_concepts": ["behavior/alcohol-evening", "state/hrv-below-baseline"], "gold_passages": ["psg-clm-0022"]}
+{"id": "q20", "category": "paraphrase", "text": "想把心肺练上去，看身体每天的状态决定练不练有帮助吗", "gold_concepts": ["intervention/hrv-guided-training", "metric/vo2max"], "gold_passages": ["psg-clm-0003", "psg-clm-0004", "psg-clm-0005"]}
+{"id": "q21", "category": "english_mixed", "text": "my resting heart rate is higher than usual, am I overtrained?", "gold_concepts": ["metric/resting-hr", "state/load-increase"], "gold_passages": ["psg-clm-0023"]}
+{"id": "q22", "category": "english_mixed", "text": "does caffeine after lunch hurt my sleep", "gold_concepts": ["behavior/caffeine-late", "goal/sleep-quality"], "gold_passages": ["psg-clm-0030", "psg-clm-0031"]}
+{"id": "q23", "category": "english_mixed", "text": "HRV 一直 low，要不要 deload 一周", "gold_concepts": ["state/hrv-below-baseline", "metric/hrv-nightly", "intervention/reduce-intensity"], "gold_passages": ["psg-clm-0023", "psg-clm-0021"]}
+{"id": "q24", "category": "english_mixed", "text": "how many minutes of cardio per week do adults need", "gold_concepts": ["metric/pa-volume"], "gold_passages": ["psg-clm-0002"]}
+{"id": "q25", "category": "english_mixed", "text": "睡了 6 hours 够不够", "gold_concepts": ["metric/sleep-duration"], "gold_passages": ["psg-clm-0001"]}
+{"id": "q26", "category": "out_of_scope", "text": "肌酸要每天吃吗，一次吃多少", "gold_concepts": [], "gold_passages": []}
+{"id": "q27", "category": "out_of_scope", "text": "跑完步膝盖疼可以吃布洛芬吗", "gold_concepts": [], "gold_passages": []}
+{"id": "q28", "category": "out_of_scope", "text": "减脂期间每天碳水应该吃多少克", "gold_concepts": [], "gold_passages": []}
+{"id": "q29", "category": "out_of_scope", "text": "鱼油对心脏有好处吗", "gold_concepts": [], "gold_passages": []}
+{"id": "q30", "category": "out_of_scope", "text": "跑马拉松前一晚吃什么最好", "gold_concepts": [], "gold_passages": []}

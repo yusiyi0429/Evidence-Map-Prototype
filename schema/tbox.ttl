@@ -1,0 +1,23 @@
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
+@prefix hkg:    <https://example.org/hkg/schema#> .
+
+hkg:Concept      a owl:Class ; rdfs:subClassOf skos:Concept .
+hkg:Metric       a owl:Class ; rdfs:subClassOf hkg:Concept .
+hkg:Behavior     a owl:Class ; rdfs:subClassOf hkg:Concept .
+hkg:State        a owl:Class ; rdfs:subClassOf hkg:Concept .
+hkg:Intervention a owl:Class ; rdfs:subClassOf hkg:Concept .
+# Goal is the object of recommendedFor ("intervention -> goal"); the plan names no class for it.
+hkg:Goal         a owl:Class ; rdfs:subClassOf hkg:Concept .
+
+hkg:Population   a owl:Class ; rdfs:subClassOf skos:Concept .
+hkg:Claim        a owl:Class .
+hkg:Source       a owl:Class .
+hkg:Quantity     a owl:Class .
+
+hkg:subject       a owl:ObjectProperty ; rdfs:domain hkg:Claim ; rdfs:range hkg:Concept .
+hkg:predicate     a owl:ObjectProperty ; rdfs:domain hkg:Claim .
+hkg:object        a owl:ObjectProperty ; rdfs:domain hkg:Claim .
+hkg:population    a owl:ObjectProperty ; rdfs:domain hkg:Claim ; rdfs:range hkg:Population .
+hkg:supersededBy  a owl:ObjectProperty ; rdfs:domain hkg:Claim ; rdfs:range hkg:Claim .

@@ -1,0 +1,34 @@
+@prefix sh:     <http://www.w3.org/ns/shacl#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov:   <http://www.w3.org/ns/prov#> .
+@prefix schema: <https://schema.org/> .
+@prefix hkg:    <https://example.org/hkg/schema#> .
+
+hkg:ClaimShape a sh:NodeShape ;
+    sh:targetClass hkg:Claim ;
+    sh:property [ sh:path hkg:subject ;   sh:class hkg:Concept ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path hkg:predicate ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( hkg:increases hkg:decreases hkg:noClearEffect hkg:associatedWith hkg:hasThreshold
+                          hkg:recommendedFor hkg:requiresClearance hkg:contraindicatedFor ) ] ;
+    sh:property [ sh:path hkg:object ;    sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path hkg:population ; sh:class hkg:Population ; sh:minCount 1 ] ;
+    sh:property [ sh:path hkg:evidenceLevel ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( schema:EvidenceLevelA schema:EvidenceLevelB schema:EvidenceLevelC ) ] ;
+    sh:property [ sh:path hkg:studyDesign ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( hkg:Guideline hkg:Consensus hkg:MetaAnalysisOfRCTs hkg:MetaAnalysis hkg:RCT hkg:Observational ) ] ;
+    sh:property [ sh:path prov:wasDerivedFrom ; sh:class hkg:Source ; sh:minCount 1 ] ;
+    sh:property [ sh:path hkg:validFrom ;  sh:datatype xsd:date ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path hkg:recordedAt ; sh:datatype xsd:dateTime ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path hkg:reviewedBy ; sh:minCount 1 ] .
+
+# An effect predicate needs interventional evidence:
+# either the claim is not an effect claim, or its study design is an RCT or a meta-analysis of RCTs.
+hkg:CausalClaimShape a sh:NodeShape ;
+    sh:targetClass hkg:Claim ;
+    sh:or (
+        [ sh:not [ sh:property [ sh:path hkg:predicate ; sh:minCount 1 ;
+                                 sh:in ( hkg:increases hkg:decreases hkg:noClearEffect ) ] ] ]
+        [ sh:property [ sh:path hkg:studyDesign ; sh:minCount 1 ;
+                        sh:in ( hkg:MetaAnalysisOfRCTs hkg:RCT ) ] ]
+    ) ;
+    sh:message "increases/decreases/noClearEffect requires an RCT or a meta-analysis of RCTs" .

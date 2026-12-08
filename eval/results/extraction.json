@@ -1,0 +1,5094 @@
+{
+ "run_at_utc": "2026-12-08T17:23:27.674252+00:00",
+ "gold_sha256": "8271e373ee0c1c7c30798020082288f20e7e33baee9cb0d5517801ce8c282368",
+ "gold_frozen_before_model_run": true,
+ "first_api_call_utc": "2026-12-08T17:19:51.702008+00:00",
+ "sentences_sha256": "7b28b6ac36cdce034e4d3248d06970169f2373f14945248a6b0c41042063653e",
+ "prompt_sha256": "4c1dc580e0d9011173d8f25b9f28af5ece0fa0166244f211327a21164557e9be",
+ "model_requested": "deepseek-flash",
+ "model_returned": [
+  "deepseek-flash"
+ ],
+ "system_fingerprints": [
+  "bc19ba97cbe016479903222bb1578db6"
+ ],
+ "thinking": "disabled",
+ "api_calls": 46,
+ "finish_reasons": [
+  "stop"
+ ],
+ "tokens": {
+  "prompt_tokens": 127812,
+  "prompt_cache_hit_tokens": 104704,
+  "prompt_cache_miss_tokens": 23108,
+  "completion_tokens": 7908
+ },
+ "cost_usd": 0.00853,
+ "any_peak_call": false,
+ "n": {
+  "sentences": 43,
+  "gold_entities": 133,
+  "gold_relations": 51
+ },
+ "extraction": {
+  "entities": {
+   "strict": {
+    "tp": 117,
+    "pred": 149,
+    "gold": 133,
+    "precision": 0.785,
+    "recall": 0.88,
+    "f1": 0.83
+   },
+   "relaxed": {
+    "tp": 129,
+    "pred": 149,
+    "gold": 133,
+    "precision": 0.866,
+    "recall": 0.97,
+    "f1": 0.915
+   },
+   "by_type": {
+    "Metric": {
+     "strict": {
+      "tp": 64,
+      "pred": 79,
+      "gold": 69,
+      "precision": 0.81,
+      "recall": 0.928,
+      "f1": 0.865
+     },
+     "relaxed": {
+      "tp": 69,
+      "pred": 79,
+      "gold": 69,
+      "precision": 0.873,
+      "recall": 1.0,
+      "f1": 0.932
+     }
+    },
+    "Intervention": {
+     "strict": {
+      "tp": 27,
+      "pred": 34,
+      "gold": 34,
+      "precision": 0.794,
+      "recall": 0.794,
+      "f1": 0.794
+     },
+     "relaxed": {
+      "tp": 33,
+      "pred": 34,
+      "gold": 34,
+      "precision": 0.971,
+      "recall": 0.971,
+      "f1": 0.971
+     }
+    },
+    "State": {
+     "strict": {
+      "tp": 11,
+      "pred": 16,
+      "gold": 14,
+      "precision": 0.688,
+      "recall": 0.786,
+      "f1": 0.733
+     },
+     "relaxed": {
+      "tp": 12,
+      "pred": 16,
+      "gold": 14,
+      "precision": 0.75,
+      "recall": 0.857,
+      "f1": 0.8
+     }
+    },
+    "Population": {
+     "strict": {
+      "tp": 15,
+      "pred": 20,
+      "gold": 16,
+      "precision": 0.75,
+      "recall": 0.938,
+      "f1": 0.833
+     },
+     "relaxed": {
+      "tp": 15,
+      "pred": 20,
+      "gold": 16,
+      "precision": 0.75,
+      "recall": 0.938,
+      "f1": 0.833
+     }
+    }
+   },
+   "unlocated_model_spans": []
+  },
+  "relations": {
+   "triple_after_alignment": {
+    "tp": 24,
+    "pred": 55,
+    "gold": 51,
+    "precision": 0.436,
+    "recall": 0.471,
+    "f1": 0.453
+   },
+   "triple_span_overlap": {
+    "tp": 37,
+    "pred": 56,
+    "gold": 51,
+    "precision": 0.661,
+    "recall": 0.725,
+    "f1": 0.692
+   },
+   "predicate_accuracy_when_pair_found": {
+    "found": 45,
+    "predicate_right": 33,
+    "gold_non_threshold": 47,
+    "accuracy": 0.733
+   },
+   "direction_agreement_on_span_matches": {
+    "compared": 28,
+    "agree": 27,
+    "rate": 0.964
+   },
+   "causal_gate": {
+    "gated_sentences": 32,
+    "causal_in_gated": 13,
+    "relations_in_gated": 45,
+    "causal_in_allowed": 11,
+    "relations_in_allowed": 11
+   },
+   "invalid_predicates": []
+  },
+  "concept_in_extraction_on_relaxed_matches": {
+   "gold_concept_nonnull": {
+    "right": 46,
+    "n": 56
+   },
+   "gold_concept_null": {
+    "model_also_null": 68,
+    "n": 73
+   }
+  },
+  "parse_errors": [],
+  "per_sentence": [
+   {
+    "id": "MAN-01",
+    "gold_entities": [
+     [
+      "HRV-guided training",
+      "Intervention",
+      "intervention/hrv-guided-training"
+     ],
+     [
+      "vagal-related HRV indices",
+      "Metric",
+      "metric/hrv-nightly"
+     ],
+     [
+      "resting HR",
+      "Metric",
+      "metric/resting-hr"
+     ]
+    ],
+    "model_entities": [
+     [
+      "HRV-guided training",
+      "Intervention",
+      "intervention/hrv-guided-training"
+     ],
+     [
+      "vagal-related HRV indices",
+      "Metric",
+      "metric/hrv-nightly"
+     ],
+     [
+      "resting HR",
+      "Metric",
+      "metric/resting-hr"
+     ]
+    ],
+    "gold_relations": [
+     [
+      "HRV-guided training",
+      "associatedWith",
+      "vagal-related HRV indices",
+      "up"
+     ],
+     [
+      "HRV-guided training",
+      "associatedWith",
+      "resting HR",
+      "none"
+     ]
+    ],
+    "model_relations": [
+     [
+      "HRV-guided training",
+      "increases",
+      "vagal-related HRV indices",
+      "up"
+     ],
+     [
+      "HRV-guided training",
+      "noClearEffect",
+      "resting HR",
+      "none"
+     ]
+    ]
+   },
+   {
+    "id": "MAN-02",
+    "gold_entities": [
+     [
+      "HRV-guided training",
+      "Intervention",
+      "intervention/hrv-guided-training"
+     ],
+     [
+      "maximal aerobic capacity",
+      "Metric",
+      null
+     ],
+     [
+      "aerobic capacity at second ventilatory threshold",
+      "Metric",
+      null
+     ],
+     [
+      "endurance performance",
+      "Metric",
+      null
+     ],
+     [
+      "predefined training",
+      "Intervention",
+      null
+     ]
+    ],
+    "model_entities": [
+     [
+      "HRV-guided training",
+      "Intervention",
+      "intervention/hrv-guided-training"
+     ],
+     [
+      "maximal aerobic capacity",
+      "Metric",
+      "metric/vo2max"
+     ],
+     [
+      "aerobic capacity at second ventilatory threshold",
+      "Metric",
+      null
+     ],
+     [
+      "endurance performance",
+      "Metric",
+      null
+     ],
+     [
+      "predefined training",
+      "Intervention",
+      null
+     ]
+    ],
+    "gold_relations": [
+     [
+      "HRV-guided training",
+      "associatedWith",
+      "maximal aerobic capacity",
+      "none"
+     ],
+     [
+      "HRV-guided training",
+      "associatedWith",
+      "aerobic capacity at second ventilatory threshold",
+      "none"
+     ],
+     [
+      "HRV-guided training",
+      "associatedWith",
+      "endurance performance",
+      "none"
+     ]
+    ],
+    "model_relations": [
+     [
+      "HRV-guided training",
+      "noClearEffect",
+      "maximal aerobic capacity",
+      "none"
+     ],
+     [
+      "HRV-guided training",
+      "noClearEffect",
+      "aerobic capacity at second ventilatory threshold",
+      "none"
+     ],
+     [
+      "HRV-guided training",
+      "noClearEffect",
+      "endurance performance",
+      "none"
+     ]
+    ]
+   },
+   {
+    "id": "MAN-03",
+    "gold_entities": [
+     [
+      "HRV-guided training",
+      "Intervention",
+      "intervention/hrv-guided-training"
+     ],
+     [
+      "predefined training",
+      "Intervention",
+      null
+     ],
+     [
+      "vagal-mediated HRV",
+      "Metric",
+      "metric/hrv-nightly"
+     ]
+    ],
+    "model_entities": [
+     [
+      "HRV-guided training",
+      "Intervention",
+      "intervention/hrv-guided-training"
+     ],
+     [
+      "predefined training",
+      "Intervention",
+      null
+     ],
+     [
+      "vagal-mediated HRV",
+      "Metric",
+      "metric/hrv-nightly"
+     ],
+     [
+      "negative responses",
+      "State",
+      null
+     ]
+    ],
+    "gold_relations": [
+     [
+      "HRV-guided training",
+      "associatedWith",
+      "vagal-mediated HRV",
+      "up"
+     ]
+    ],
+    "model_relations": [
+     [
+      "HRV-guided training",
+      "associatedWith",
+      "vagal-mediated HRV",
+      "up"
+     ],
+     [
+      "HRV-guided training",
+      "associatedWith",
+      "negative responses",
+      "down"
+     ]
+    ]
+   },
+   {
+    "id": "MAN-04",
+    "gold_entities": [
+     [
+      "HRV-guided training",
+      "Intervention",
+      "intervention/hrv-guided-training"
+     ],
+     [
+      "predefined training",
+      "Intervention",
+      null
+     ],
+     [
+      "fitness",
+      "Metric",
+      null
+     ],
+     [
+      "performance",
+      "Metric",
+      null
+     ]
+    ],
+    "model_entities": [
+     [
+      "HRV-guided training",
+      "Intervention",
+      "intervention/hrv-guided-training"
+     ],
+     [
+      "predefined training",
+      "Intervention",
+      null
+     ],
+     [
+      "fitness",
+      "Metric",
+      null
+     ],
+     [
+      "performance",
+      "Metric",
+      null
+     ]
+    ],
+    "gold_relations": [],
+    "model_relations": []
+   },
+   {
+    "id": "MAN-05",
+    "gold_entities": [],
+    "model_entities": [],
+    "gold_relations": [],
+    "model_relations": []
+   },
+   {
+    "id": "MAN-06",
+    "gold_entities": [
+     [
+      "sedentary participants",
+      "Population",
+      "pop/inactive-adult"
+     ],
+     [
+      "physically active adults",
+      "Population",
+      "pop/adult"
+     ],
+     [
+      "recreationally trained athletes",
+      "Population",
+      "pop/trained-endurance"
+     ],
+     [
+      "high-level athletes",
+      "Population",
+      null
+     ]
+    ],
+    "model_entities": [
+     [
+      "sedentary participants",
+      "Population",
+      "pop/inactive-adult"
+     ],
+     [
+      "physically active adults",
+      "Population",
+      "pop/adult"
+     ],
+     [
+      "recreationally trained athletes",
+      "Population",
+      "pop/trained-endurance"
+     ],
+     [
+      "well-trained",
+      "Population",
+      null
+     ],
+     [
+      "high-level athletes",
+      "Population",
+      null
+     ]
+    ],
+    "gold_relations": [],
+    "model_relations": []
+   },
+   {
+    "id": "MAN-07",
+    "gold_entities": [
+     [
+      "RMSSD",
+      "Metric",
+      "metric/hrv-nightly"
+     ],
+     [
+      "vagal-related HRV index",
+      "Metric",
+      "metric/hrv-nightly"
+     ],
+     [
+      "HRV-guided training",
+      "Intervention",
+      "intervention/hrv-guided-training"
+     ],
+     [
+      "SD1",
+      "Metric",
+      "metric/hrv-nightly"
+     ],
+     [
+      "HF",
+      "Metric",
+      null
+     ]
+    ],
+    "model_entities": [
+     [
+      "RMSSD",
+      "Metric",
+      "metric/hrv-nightly"
+     ],
+     [
+      "vagal-related HRV index",
+      "Metric",
+      "metric/hrv-nightly"
+     ],
+     [
+      "HRV-guided training groups",
+      "Intervention",
+      "intervention/hrv-guided-training"
+     ],
+     [
+      "SD1",
+      "Metric",
+      "metric/hrv-nightly"
+     ],
+     [
+      "HF",
+      "Metric",
+      null
+     ]
+    ],
+    "gold_relations": [],
+    "model_relations": []
+   },
+   {
+    "id": "MAN-08",
+    "gold_entities": [
+     [
+      "standing vagal-related HRV indices",
+      "Metric",
+      "metric/hrv-nightly"
+     ],
+     [
+      "standing HR",
+      "Metric",
+      "metric/resting-hr"
+     ],
+     [
+      "HRV-guided training",
+      "Intervention",
+      "intervention/hrv-guided-training"
+     ],
+     [
+      "predefined training",
+      "Intervention",
+      null
+     ]
+    ],
+    "model_entities": [
+     [
+      "standing vagal-related HRV indices",
+      "Metric",
+      null
+     ],
+     [
+      "standing HR",
+      "Metric",
+      null
+     ],
+     [
+      "HRV-guided training",
+      "Intervention",
+      "intervention/hrv-guided-training"
+     ],
+     [
+      "predefined training",
+      "Intervention",
+      null
+     ]
+    ],
+    "gold_relations": [
+     [
+      "HRV-guided training",
+      "associatedWith",
+      "standing vagal-related HRV indices",
+      "none"
+     ],
+     [
+      "HRV-guided training",
+      "associatedWith",
+      "standing HR",
+      "none"
+     ]
+    ],
+    "model_relations": [
+     [
+      "HRV-guided training",
+      "noClearEffect",
+      "standing vagal-related HRV indices",
+      "none"
+     ],
+     [
+      "HRV-guided training",
+      "noClearEffect",
+      "standing HR",
+      "none"
+     ]
+    ]
+   },
+   {
+    "id": "MAN-09",
+    "gold_entities": [
+     [
+      "RMSSD/SD1",
+      "Metric",
+      "metric/hrv-nightly"
+     ],
+     [
+      "HF",
+      "Metric",
+      null
+     ],
+     [
+      "HRV-guided training",
+      "Intervention",
+      "intervention/hrv-guided-training"
+     ],
+     [
+      "predefined training",
+      "Intervention",
+      null
+     ]
+    ],
+    "model_entities": [
+     [
+      "RMSSD/SD1",
+      "Metric",
+      null
+     ],
+     [
+      "HF",
+      "Metric",
+      null
+     ],
+     [
+      "HRV-guided training",
+      "Intervention",
+      "intervention/hrv-guided-training"
+     ],
+     [
+      "predefined training",
+      "Intervention",
+      null
+     ]
+    ],
+    "gold_relations": [
+     [
+      "HRV-guided training",
+      "associatedWith",
+      "RMSSD/SD1",
+      "up"
+     ],
+     [
+      "HRV-guided training",
+      "associatedWith",
+      "HF",
+      "down"
+     ]
+    ],
+    "model_relations": [
+     [
+      "HRV-guided training",
+      "increases",
+      "RMSSD/SD1",
+      "up"
+     ],
+     [
+      "HRV-guided training",
+      "decreases",
+      "HF",
+      "down"
+     ]
+    ]
+   },
+   {
+    "id": "MAN-10",
+    "gold_entities": [
+     [
+      "VO2max",
+      "Metric",
+      "metric/vo2max"
+     ],
+     [
+      "HRV-guided training",
+      "Intervention",
+      "intervention/hrv-guided-training"
+     ],
+     [
+      "predefined training",
+      "Intervention",
+      null
+     ]
+    ],
+    "model_entities": [
+     [
+      "VO2max",
+      "Metric",
+      "metric/vo2max"
+     ],
+     [
+      "HRV-guided training",
+      "Intervention",
+      "intervention/hrv-guided-training"
+     ],
+     [
+      "predefined training",
+      "Intervention",
+      null
+     ]
+    ],
+    "gold_relations": [
+     [
+      "HRV-guided training",
+      "associatedWith",
+      "VO2max",
+      "none"
+     ]
+    ],
+    "model_relations": [
+     [
+      "HRV-guided training",
+      "noClearEffect",
+      "VO2max",
+      "none"
+     ]
+    ]
+   },
+   {
+    "id": "MAN-11",
+    "gold_entities": [
+     [
+      "endurance performance",
+      "Metric",
+      null
+     ],
+     [
+      "HRV-guided training",
+      "Intervention",
+      "intervention/hrv-guided-training"
+     ],
+     [
+      "predefined training",
+      "Intervention",
+      null
+     ]
+    ],
+    "model_entities": [
+     [
+      "endurance performance",
+      "Metric",
+      null
+     ],
+     [
+      "HRV-guided training",
+      "Intervention",
+      "intervention/hrv-guided-training"
+     ],
+     [
+      "predefined training",
+      "Intervention",
+      null
+     ]
+    ],
+    "gold_relations": [
+     [
+      "HRV-guided training",
+      "associatedWith",
+      "endurance performance",
+      "none"
+     ]
+    ],
+    "model_relations": [
+     [
+      "HRV-guided training",
+      "noClearEffect",
+      "endurance performance",
+      "none"
+     ]
+    ]
+   },
+   {
+    "id": "MAN-12",
+    "gold_entities": [
+     [
+      "HRV-guided training",
+      "Intervention",
+      "intervention/hrv-guided-training"
+     ],
+     [
+      "predefined training",
+      "Intervention",
+      null
+     ],
+     [
+      "vagal-mediated HRV",
+      "Metric",
+      "metric/hrv-nightly"
+     ],
+     [
+      "RMSSD/SD1",
+      "Metric",
+      "metric/hrv-nightly"
+     ]
+    ],
+    "model_entities": [
+     [
+      "HRV-guided training",
+      "Intervention",
+      "intervention/hrv-guided-training"
+     ],
+     [
+      "predefined training",
+      "Intervention",
+      null
+     ],
+     [
+      "vagal-mediated HRV",
+      "Metric",
+      "metric/hrv-nightly"
+     ],
+     [
+      "RMSSD/SD1",
+      "Metric",
+      "metric/hrv-nightly"
+     ]
+    ],
+    "gold_relations": [
+     [
+      "HRV-guided training",
+      "associatedWith",
+      "RMSSD/SD1",
+      "up"
+     ]
+    ],
+    "model_relations": [
+     [
+      "HRV-guided training",
+      "increases",
+      "vagal-mediated HRV",
+      "up"
+     ],
+     [
+      "HRV-guided training",
+      "increases",
+      "RMSSD/SD1",
+      "up"
+     ]
+    ]
+   },
+   {
+    "id": "GRA-01",
+    "gold_entities": [
+     [
+      "HRV-guided training",
+      "Intervention",
+      "intervention/hrv-guided-training"
+     ],
+     [
+      "control training",
+      "Intervention",
+      null
+     ],
+     [
+      "athletes",
+      "Population",
+      null
+     ],
+     [
+      "VO2max",
+      "Metric",
+      "metric/vo2max"
+     ],
+     [
+      "HRV-guided training",
+      "Intervention",
+      "intervention/hrv-guided-training"
+     ]
+    ],
+    "model_entities": [
+     [
+      "HRV-guided training",
+      "Intervention",
+      "intervention/hrv-guided-training"
+     ],
+     [
+      "control training",
+      "Intervention",
+      null
+     ],
+     [
+      "athletes",
+      "Population",
+      null
+     ],
+     [
+      "VO2max",
+      "Metric",
+      "metric/vo2max"
+     ],
+     [
+      "HRV-guided training",
+      "Intervention",
+      "intervention/hrv-guided-training"
+     ]
+    ],
+    "gold_relations": [
+     [
+      "HRV-guided training",
+      "increases",
+      "VO2max",
+      "up"
+     ],
+     [
+      "control training",
+      "increases",
+      "VO2max",
+      "up"
+     ]
+    ],
+    "model_relations": [
+     [
+      "HRV-guided training",
+      "increases",
+      "VO2max",
+      "up"
+     ],
+     [
+      "control training",
+      "increases",
+      "VO2max",
+      "up"
+     ]
+    ]
+   },
+   {
+    "id": "GRA-02",
+    "gold_entities": [
+     [
+      "HRV-guided training",
+      "Intervention",
+      "intervention/hrv-guided-training"
+     ],
+     [
+      "endurance athlete performance",
+      "Metric",
+      null
+     ],
+     [
+      "VO2max",
+      "Metric",
+      "metric/vo2max"
+     ],
+     [
+      "athlete",
+      "Population",
+      null
+     ]
+    ],
+    "model_entities": [
+     [
+      "HRV-guided training",
+      "Intervention",
+      "intervention/hrv-guided-training"
+     ],
+     [
+      "endurance athlete performance",
+      "Metric",
+      null
+     ],
+     [
+      "VO2max",
+      "Metric",
+      "metric/vo2max"
+     ],
+     [
+      "athlete’s level",
+      "Metric",
+      null
+     ],
+     [
+      "sex",
+      "Population",
+      null
+     ]
+    ],
+    "gold_relations": [
+     [
+      "HRV-guided training",
+      "increases",
+      "VO2max",
+      "up"
+     ]
+    ],
+    "model_relations": [
+     [
+      "HRV-guided training",
+      "increases",
+      "VO2max",
+      "up"
+     ]
+    ]
+   },
+   {
+    "id": "GRA-03",
+    "gold_entities": [
+     [
+      "professional athletes",
+      "Population",
+      null
+     ],
+     [
+      "cyclists",
+      "Population",
+      null
+     ],
+     [
+      "Nordic skiers",
+      "Population",
+      null
+     ]
+    ],
+    "model_entities": [
+     [
+      "professional athletes",
+      "Population",
+      null
+     ],
+     [
+      "cyclists",
+      "Population",
+      null
+     ],
+     [
+      "Nordic skiers",
+      "Population",
+      null
+     ],
+     [
+      "nonprofessional level",
+      "Population",
+      null
+     ]
+    ],
+    "gold_relations": [],
+    "model_relations": []
+   },
+   {
+    "id": "GRA-04",
+    "gold_entities": [
+     [
+      "VO2max",
+      "Metric",
+      "metric/vo2max"
+     ],
+     [
+      "HRV-guided training",
+      "Intervention",
+      "intervention/hrv-guided-training"
+     ]
+    ],
+    "model_entities": [
+     [
+      "VO2max",
+      "Metric",
+      "metric/vo2max"
+     ],
+     [
+      "HRV-guided training intervention",
+      "Intervention",
+      "intervention/hrv-guided-training"
+     ]
+    ],
+    "gold_relations": [
+     [
+      "HRV-guided training",
+      "increases",
+      "VO2max",
+      "up"
+     ]
+    ],
+    "model_relations": [
+     [
+      "HRV-guided training intervention",
+      "increases",
+      "VO2max",
+      "up"
+     ]
+    ]
+   },
+   {
+    "id": "GRA-05",
+    "gold_entities": [
+     [
+      "VO2max",
+      "Metric",
+      "metric/vo2max"
+     ],
+     [
+      "HRV-guided training",
+      "Intervention",
+      "intervention/hrv-guided-training"
+     ]
+    ],
+    "model_entities": [
+     [
+      "VO2max",
+      "Metric",
+      "metric/vo2max"
+     ],
+     [
+      "HRV-guided training",
+      "Intervention",
+      "intervention/hrv-guided-training"
+     ]
+    ],
+    "gold_relations": [
+     [
+      "HRV-guided training",
+      "increases",
+      "VO2max",
+      "up"
+     ]
+    ],
+    "model_relations": [
+     [
+      "HRV-guided training",
+      "increases",
+      "VO2max",
+      "up"
+     ]
+    ]
+   },
+   {
+    "id": "GRA-06",
+    "gold_entities": [
+     [
+      "HRV-guided training",
+      "Intervention",
+      "intervention/hrv-guided-training"
+     ],
+     [
+      "traditional training",
+      "Intervention",
+      null
+     ],
+     [
+      "performance",
+      "Metric",
+      null
+     ],
+     [
+      "VO2max",
+      "Metric",
+      "metric/vo2max"
+     ]
+    ],
+    "model_entities": [
+     [
+      "HRV-guided training",
+      "Intervention",
+      "intervention/hrv-guided-training"
+     ],
+     [
+      "traditional training",
+      "Intervention",
+      null
+     ],
+     [
+      "performance",
+      "Metric",
+      null
+     ],
+     [
+      "VO2max",
+      "Metric",
+      "metric/vo2max"
+     ]
+    ],
+    "gold_relations": [
+     [
+      "HRV-guided training",
+      "increases",
+      "VO2max",
+      "up"
+     ],
+     [
+      "traditional training",
+      "increases",
+      "VO2max",
+      "up"
+     ]
+    ],
+    "model_relations": [
+     [
+      "HRV-guided training",
+      "increases",
+      "VO2max",
+      "up"
+     ],
+     [
+      "traditional training",
+      "increases",
+      "VO2max",
+      "up"
+     ]
+    ]
+   },
+   {
+    "id": "GRA-07",
+    "gold_entities": [
+     [
+      "amateur endurance athletes",
+      "Population",
+      "pop/trained-endurance"
+     ],
+     [
+      "women",
+      "Population",
+      null
+     ]
+    ],
+    "model_entities": [
+     [
+      "amateur endurance athletes",
+      "Population",
+      "pop/trained-endurance"
+     ],
+     [
+      "women",
+      "Population",
+      null
+     ]
+    ],
+    "gold_relations": [],
+    "model_relations": []
+   },
+   {
+    "id": "GRA-08",
+    "gold_entities": [
+     [
+      "daily individual HRV monitoring and training guidance",
+      "Intervention",
+      "intervention/hrv-guided-training"
+     ],
+     [
+      "athletic performance",
+      "Metric",
+      null
+     ],
+     [
+      "endurance athletes",
+      "Population",
+      null
+     ],
+     [
+      "standardized prescribed training",
+      "Intervention",
+      null
+     ]
+    ],
+    "model_entities": [
+     [
+      "daily individual HRV monitoring",
+      "Intervention",
+      null
+     ],
+     [
+      "training guidance",
+      "Intervention",
+      null
+     ],
+     [
+      "athletic performance",
+      "Metric",
+      null
+     ],
+     [
+      "endurance athletes",
+      "Population",
+      "pop/trained-endurance"
+     ],
+     [
+      "standardized prescribed training",
+      "Intervention",
+      null
+     ]
+    ],
+    "gold_relations": [
+     [
+      "daily individual HRV monitoring and training guidance",
+      "increases",
+      "athletic performance",
+      "up"
+     ]
+    ],
+    "model_relations": [
+     [
+      "daily individual HRV monitoring",
+      "increases",
+      "athletic performance",
+      "up"
+     ],
+     [
+      "training guidance",
+      "increases",
+      "athletic performance",
+      "up"
+     ]
+    ]
+   },
+   {
+    "id": "GRA-09",
+    "gold_entities": [
+     [
+      "HRV",
+      "Metric",
+      "metric/hrv-nightly"
+     ],
+     [
+      "physiological responses to training",
+      "State",
+      null
+     ],
+     [
+      "endurance athletes",
+      "Population",
+      null
+     ]
+    ],
+    "model_entities": [
+     [
+      "HRV",
+      "Metric",
+      "metric/hrv-nightly"
+     ],
+     [
+      "physiological responses to training",
+      "Metric",
+      null
+     ],
+     [
+      "endurance athletes",
+      "Population",
+      "pop/trained-endurance"
+     ]
+    ],
+    "gold_relations": [],
+    "model_relations": []
+   },
+   {
+    "id": "GRA-10",
+    "gold_entities": [
+     [
+      "using daily HRV scores for training individualization and prescription",
+      "Intervention",
+      "intervention/hrv-guided-training"
+     ],
+     [
+      "performance",
+      "Metric",
+      null
+     ],
+     [
+      "endurance athletes",
+      "Population",
+      null
+     ]
+    ],
+    "model_entities": [
+     [
+      "daily HRV scores",
+      "Metric",
+      "metric/hrv-nightly"
+     ],
+     [
+      "training individualization and prescription",
+      "Intervention",
+      "intervention/hrv-guided-training"
+     ],
+     [
+      "performance",
+      "Metric",
+      null
+     ],
+     [
+      "endurance athletes",
+      "Population",
+      "pop/trained-endurance"
+     ]
+    ],
+    "gold_relations": [
+     [
+      "using daily HRV scores for training individualization and prescription",
+      "increases",
+      "performance",
+      "up"
+     ]
+    ],
+    "model_relations": [
+     [
+      "training individualization and prescription",
+      "increases",
+      "performance",
+      "up"
+     ]
+    ]
+   },
+   {
+    "id": "GRA-11",
+    "gold_entities": [
+     [
+      "Using daily HRV scores to control the training load and intensity",
+      "Intervention",
+      "intervention/hrv-guided-training"
+     ],
+     [
+      "VO2max",
+      "Metric",
+      "metric/vo2max"
+     ],
+     [
+      "endurance athletes",
+      "Population",
+      null
+     ]
+    ],
+    "model_entities": [
+     [
+      "daily HRV scores",
+      "Metric",
+      "metric/hrv-nightly"
+     ],
+     [
+      "training load",
+      "Metric",
+      "metric/training-load"
+     ],
+     [
+      "intensity",
+      "Metric",
+      null
+     ],
+     [
+      "VO2max",
+      "Metric",
+      "metric/vo2max"
+     ],
+     [
+      "endurance athletes",
+      "Population",
+      "pop/trained-endurance"
+     ]
+    ],
+    "gold_relations": [
+     [
+      "Using daily HRV scores to control the training load and intensity",
+      "increases",
+      "VO2max",
+      "up"
+     ]
+    ],
+    "model_relations": [
+     [
+      "daily HRV scores",
+      "increases",
+      "VO2max",
+      "up"
+     ]
+    ]
+   },
+   {
+    "id": "SHA-01",
+    "gold_entities": [
+     [
+      "Heart rate variability",
+      "Metric",
+      "metric/hrv-nightly"
+     ],
+     [
+      "HRV",
+      "Metric",
+      "metric/hrv-nightly"
+     ],
+     [
+      "interbeat intervals",
+      "Metric",
+      null
+     ],
+     [
+      "IBIs",
+      "Metric",
+      null
+     ]
+    ],
+    "model_entities": [
+     [
+      "Heart rate variability",
+      "Metric",
+      "metric/hrv-nightly"
+     ],
+     [
+      "HRV",
+      "Metric",
+      "metric/hrv-nightly"
+     ],
+     [
+      "interbeat intervals",
+      "Metric",
+      null
+     ],
+     [
+      "IBIs",
+      "Metric",
+      null
+     ]
+    ],
+    "gold_relations": [],
+    "model_relations": []
+   },
+   {
+    "id": "SHA-02",
+    "gold_entities": [
+     [
+      "HRV",
+      "Metric",
+      "metric/hrv-nightly"
+     ],
+     [
+      "health",
+      "State",
+      null
+     ],
+     [
+      "self-regulatory capacity",
+      "State",
+      null
+     ],
+     [
+      "adaptability",
+      "State",
+      null
+     ],
+     [
+      "resilience",
+      "State",
+      null
+     ]
+    ],
+    "model_entities": [
+     [
+      "HRV",
+      "Metric",
+      "metric/hrv-nightly"
+     ],
+     [
+      "health",
+      "State",
+      null
+     ],
+     [
+      "self-regulatory capacity",
+      "State",
+      null
+     ],
+     [
+      "adaptability",
+      "State",
+      null
+     ],
+     [
+      "resilience",
+      "State",
+      null
+     ]
+    ],
+    "gold_relations": [
+     [
+      "HRV",
+      "associatedWith",
+      "health",
+      null
+     ],
+     [
+      "HRV",
+      "associatedWith",
+      "self-regulatory capacity",
+      null
+     ],
+     [
+      "HRV",
+      "associatedWith",
+      "adaptability",
+      null
+     ],
+     [
+      "HRV",
+      "associatedWith",
+      "resilience",
+      null
+     ]
+    ],
+    "model_relations": [
+     [
+      "HRV",
+      "associatedWith",
+      "health",
+      "up"
+     ],
+     [
+      "HRV",
+      "associatedWith",
+      "self-regulatory capacity",
+      "up"
+     ],
+     [
+      "HRV",
+      "associatedWith",
+      "adaptability",
+      "up"
+     ],
+     [
+      "HRV",
+      "associatedWith",
+      "resilience",
+      "up"
+     ]
+    ]
+   },
+   {
+    "id": "SHA-03",
+    "gold_entities": [
+     [
+      "SDNN",
+      "Metric",
+      null
+     ]
+    ],
+    "model_entities": [
+     [
+      "patients",
+      "Population",
+      null
+     ],
+     [
+      "SDNN values",
+      "Metric",
+      null
+     ],
+     [
+      "unhealthy",
+      "State",
+      null
+     ],
+     [
+      "compromised health",
+      "State",
+      null
+     ],
+     [
+      "healthy",
+      "State",
+      null
+     ]
+    ],
+    "gold_relations": [
+     [
+      "SDNN",
+      "hasThreshold",
+      "< 50 ms",
+      null
+     ],
+     [
+      "SDNN",
+      "hasThreshold",
+      "50–100 ms",
+      null
+     ],
+     [
+      "SDNN",
+      "hasThreshold",
+      "> 100 ms",
+      null
+     ]
+    ],
+    "model_relations": [
+     [
+      "SDNN values",
+      "hasThreshold",
+      "< 50 ms",
+      null
+     ],
+     [
+      "SDNN values",
+      "hasThreshold",
+      "50–100 ms",
+      null
+     ],
+     [
+      "SDNN values",
+      "hasThreshold",
+      "> 100 ms",
+      null
+     ]
+    ]
+   },
+   {
+    "id": "SHA-04",
+    "gold_entities": [
+     [
+      "SDNN",
+      "Metric",
+      null
+     ],
+     [
+      "mortality",
+      "State",
+      null
+     ]
+    ],
+    "model_entities": [
+     [
+      "patients",
+      "Population",
+      null
+     ],
+     [
+      "SDNN",
+      "Metric",
+      null
+     ],
+     [
+      "mortality",
+      "State",
+      null
+     ]
+    ],
+    "gold_relations": [
+     [
+      "SDNN",
+      "associatedWith",
+      "mortality",
+      "down"
+     ]
+    ],
+    "model_relations": [
+     [
+      "SDNN",
+      "hasThreshold",
+      "> 100 ms",
+      null
+     ],
+     [
+      "SDNN",
+      "hasThreshold",
+      "< 50 ms",
+      null
+     ],
+     [
+      "SDNN",
+      "associatedWith",
+      "mortality",
+      "down"
+     ]
+    ]
+   },
+   {
+    "id": "SHA-05",
+    "gold_entities": [
+     [
+      "pNN50",
+      "Metric",
+      null
+     ],
+     [
+      "PNS activity",
+      "Metric",
+      null
+     ]
+    ],
+    "model_entities": [
+     [
+      "pNN50",
+      "Metric",
+      null
+     ],
+     [
+      "PNS activity",
+      "Metric",
+      null
+     ]
+    ],
+    "gold_relations": [
+     [
+      "pNN50",
+      "associatedWith",
+      "PNS activity",
+      "up"
+     ]
+    ],
+    "model_relations": [
+     [
+      "pNN50",
+      "associatedWith",
+      "PNS activity",
+      "up"
+     ]
+    ]
+   },
+   {
+    "id": "SHA-06",
+    "gold_entities": [
+     [
+      "root mean square of successive differences between normal heartbeats",
+      "Metric",
+      "metric/hrv-nightly"
+     ],
+     [
+      "RMSSD",
+      "Metric",
+      "metric/hrv-nightly"
+     ]
+    ],
+    "model_entities": [
+     [
+      "root mean square of successive differences between normal heartbeats",
+      "Metric",
+      null
+     ],
+     [
+      "RMSSD",
+      "Metric",
+      "metric/hrv-nightly"
+     ]
+    ],
+    "gold_relations": [],
+    "model_relations": []
+   },
+   {
+    "id": "SHA-07",
+    "gold_entities": [
+     [
+      "RMSSD",
+      "Metric",
+      "metric/hrv-nightly"
+     ],
+     [
+      "beat-to-beat variance in HR",
+      "Metric",
+      null
+     ],
+     [
+      "HRV",
+      "Metric",
+      "metric/hrv-nightly"
+     ]
+    ],
+    "model_entities": [
+     [
+      "RMSSD",
+      "Metric",
+      null
+     ],
+     [
+      "HR",
+      "Metric",
+      null
+     ],
+     [
+      "time-domain measure",
+      "Metric",
+      null
+     ],
+     [
+      "vagally mediated changes",
+      "Metric",
+      null
+     ],
+     [
+      "HRV",
+      "Metric",
+      "metric/hrv-nightly"
+     ]
+    ],
+    "gold_relations": [],
+    "model_relations": []
+   },
+   {
+    "id": "SHA-08",
+    "gold_entities": [
+     [
+      "RMSSD",
+      "Metric",
+      "metric/hrv-nightly"
+     ],
+     [
+      "SD1",
+      "Metric",
+      "metric/hrv-nightly"
+     ],
+     [
+      "short-term HRV",
+      "Metric",
+      "metric/hrv-nightly"
+     ]
+    ],
+    "model_entities": [
+     [
+      "RMSSD",
+      "Metric",
+      "metric/hrv-nightly"
+     ],
+     [
+      "SD1",
+      "Metric",
+      null
+     ],
+     [
+      "short-term HRV",
+      "Metric",
+      null
+     ]
+    ],
+    "gold_relations": [],
+    "model_relations": []
+   },
+   {
+    "id": "SHA-09",
+    "gold_entities": [
+     [
+      "Twenty-four-hour RMSSD",
+      "Metric",
+      "metric/hrv-nightly"
+     ],
+     [
+      "pNN50",
+      "Metric",
+      null
+     ],
+     [
+      "HF power",
+      "Metric",
+      null
+     ]
+    ],
+    "model_entities": [
+     [
+      "Twenty-four-hour RMSSD measurements",
+      "Metric",
+      null
+     ],
+     [
+      "pNN50",
+      "Metric",
+      null
+     ],
+     [
+      "HF power",
+      "Metric",
+      null
+     ]
+    ],
+    "gold_relations": [
+     [
+      "Twenty-four-hour RMSSD",
+      "associatedWith",
+      "pNN50",
+      "up"
+     ],
+     [
+      "Twenty-four-hour RMSSD",
+      "associatedWith",
+      "HF power",
+      "up"
+     ]
+    ],
+    "model_relations": [
+     [
+      "Twenty-four-hour RMSSD measurements",
+      "associatedWith",
+      "pNN50",
+      "up"
+     ],
+     [
+      "Twenty-four-hour RMSSD measurements",
+      "associatedWith",
+      "HF power",
+      "up"
+     ]
+    ]
+   },
+   {
+    "id": "SHA-10",
+    "gold_entities": [
+     [
+      "RMSSD",
+      "Metric",
+      "metric/hrv-nightly"
+     ],
+     [
+      "sudden unexplained death in epilepsy",
+      "State",
+      null
+     ]
+    ],
+    "model_entities": [
+     [
+      "RMSSD",
+      "Metric",
+      "metric/hrv-nightly"
+     ],
+     [
+      "scores on a risk inventory of sudden unexplained death in epilepsy",
+      "Metric",
+      null
+     ]
+    ],
+    "gold_relations": [
+     [
+      "RMSSD",
+      "associatedWith",
+      "sudden unexplained death in epilepsy",
+      "down"
+     ]
+    ],
+    "model_relations": [
+     [
+      "RMSSD",
+      "associatedWith",
+      "scores on a risk inventory of sudden unexplained death in epilepsy",
+      "down"
+     ]
+    ]
+   },
+   {
+    "id": "SHA-11",
+    "gold_entities": [
+     [
+      "vagal blockage",
+      "Intervention",
+      null
+     ],
+     [
+      "HF oscillations",
+      "Metric",
+      null
+     ],
+     [
+      "power in the LF range",
+      "Metric",
+      null
+     ]
+    ],
+    "model_entities": [
+     [
+      "Total vagal blockage",
+      "Intervention",
+      null
+     ],
+     [
+      "HF oscillations",
+      "Metric",
+      null
+     ],
+     [
+      "power in the LF range",
+      "Metric",
+      null
+     ]
+    ],
+    "gold_relations": [
+     [
+      "vagal blockage",
+      "associatedWith",
+      "HF oscillations",
+      "down"
+     ],
+     [
+      "vagal blockage",
+      "associatedWith",
+      "power in the LF range",
+      "down"
+     ]
+    ],
+    "model_relations": [
+     [
+      "Total vagal blockage",
+      "associatedWith",
+      "HF oscillations",
+      "down"
+     ],
+     [
+      "Total vagal blockage",
+      "associatedWith",
+      "power in the LF range",
+      "down"
+     ]
+    ]
+   },
+   {
+    "id": "SHA-12",
+    "gold_entities": [
+     [
+      "High-frequency power",
+      "Metric",
+      null
+     ],
+     [
+      "pNN50",
+      "Metric",
+      null
+     ],
+     [
+      "RMSSD",
+      "Metric",
+      "metric/hrv-nightly"
+     ]
+    ],
+    "model_entities": [
+     [
+      "High-frequency power",
+      "Metric",
+      null
+     ],
+     [
+      "pNN50",
+      "Metric",
+      null
+     ],
+     [
+      "RMSSD",
+      "Metric",
+      "metric/hrv-nightly"
+     ],
+     [
+      "time-domain measures",
+      "Metric",
+      null
+     ]
+    ],
+    "gold_relations": [
+     [
+      "High-frequency power",
+      "associatedWith",
+      "pNN50",
+      "up"
+     ],
+     [
+      "High-frequency power",
+      "associatedWith",
+      "RMSSD",
+      "up"
+     ]
+    ],
+    "model_relations": [
+     [
+      "High-frequency power",
+      "associatedWith",
+      "pNN50",
+      "up"
+     ],
+     [
+      "High-frequency power",
+      "associatedWith",
+      "RMSSD",
+      "up"
+     ]
+    ]
+   },
+   {
+    "id": "SHA-13",
+    "gold_entities": [
+     [
+      "HF power",
+      "Metric",
+      null
+     ],
+     [
+      "stress",
+      "State",
+      null
+     ],
+     [
+      "panic",
+      "State",
+      null
+     ],
+     [
+      "anxiety",
+      "State",
+      null
+     ],
+     [
+      "worry",
+      "State",
+      null
+     ]
+    ],
+    "model_entities": [
+     [
+      "HF power",
+      "Metric",
+      null
+     ],
+     [
+      "stress",
+      "State",
+      null
+     ],
+     [
+      "panic",
+      "State",
+      null
+     ],
+     [
+      "anxiety",
+      "State",
+      null
+     ],
+     [
+      "worry",
+      "State",
+      null
+     ]
+    ],
+    "gold_relations": [
+     [
+      "HF power",
+      "associatedWith",
+      "stress",
+      "down"
+     ],
+     [
+      "HF power",
+      "associatedWith",
+      "panic",
+      "down"
+     ],
+     [
+      "HF power",
+      "associatedWith",
+      "anxiety",
+      "down"
+     ],
+     [
+      "HF power",
+      "associatedWith",
+      "worry",
+      "down"
+     ]
+    ],
+    "model_relations": [
+     [
+      "HF power",
+      "associatedWith",
+      "stress",
+      "down"
+     ],
+     [
+      "HF power",
+      "associatedWith",
+      "panic",
+      "down"
+     ],
+     [
+      "HF power",
+      "associatedWith",
+      "anxiety",
+      "down"
+     ],
+     [
+      "HF power",
+      "associatedWith",
+      "worry",
+      "down"
+     ]
+    ]
+   },
+   {
+    "id": "SHA-14",
+    "gold_entities": [
+     [
+      "healthy individuals",
+      "Population",
+      null
+     ],
+     [
+      "RSA",
+      "Metric",
+      null
+     ],
+     [
+      "slow, deep breathing",
+      "Intervention",
+      null
+     ]
+    ],
+    "model_entities": [
+     [
+      "healthy individuals",
+      "Population",
+      null
+     ],
+     [
+      "RSA",
+      "Metric",
+      null
+     ],
+     [
+      "slow, deep breathing",
+      "Intervention",
+      null
+     ]
+    ],
+    "gold_relations": [
+     [
+      "slow, deep breathing",
+      "associatedWith",
+      "RSA",
+      "up"
+     ]
+    ],
+    "model_relations": [
+     [
+      "slow, deep breathing",
+      "associatedWith",
+      "RSA",
+      "up"
+     ]
+    ]
+   },
+   {
+    "id": "SHA-15",
+    "gold_entities": [
+     [
+      "LnHF power",
+      "Metric",
+      null
+     ],
+     [
+      "vagal tone",
+      "Metric",
+      null
+     ]
+    ],
+    "model_entities": [
+     [
+      "LnHF power",
+      "Metric",
+      null
+     ],
+     [
+      "vagal tone",
+      "Metric",
+      null
+     ]
+    ],
+    "gold_relations": [],
+    "model_relations": []
+   },
+   {
+    "id": "SHA-16",
+    "gold_entities": [
+     [
+      "Resting HRs",
+      "Metric",
+      "metric/resting-hr"
+     ],
+     [
+      "mortality",
+      "State",
+      null
+     ]
+    ],
+    "model_entities": [
+     [
+      "Resting HRs",
+      "Metric",
+      "metric/resting-hr"
+     ],
+     [
+      "mortality",
+      "State",
+      null
+     ]
+    ],
+    "gold_relations": [
+     [
+      "Resting HRs",
+      "associatedWith",
+      "mortality",
+      "up"
+     ],
+     [
+      "Resting HRs",
+      "hasThreshold",
+      "> 90 bpm",
+      null
+     ]
+    ],
+    "model_relations": [
+     [
+      "Resting HRs",
+      "hasThreshold",
+      "> 90 bpm",
+      null
+     ],
+     [
+      "Resting HRs",
+      "associatedWith",
+      "mortality",
+      "up"
+     ]
+    ]
+   },
+   {
+    "id": "SHA-17",
+    "gold_entities": [
+     [
+      "Time-domain measurements",
+      "Metric",
+      null
+     ],
+     [
+      "aerobic fitness",
+      "Metric",
+      "metric/vo2max"
+     ]
+    ],
+    "model_entities": [
+     [
+      "Time-domain measurements",
+      "Metric",
+      null
+     ],
+     [
+      "aerobic fitness",
+      "Metric",
+      null
+     ]
+    ],
+    "gold_relations": [
+     [
+      "aerobic fitness",
+      "associatedWith",
+      "Time-domain measurements",
+      "up"
+     ]
+    ],
+    "model_relations": [
+     [
+      "aerobic fitness",
+      "associatedWith",
+      "Time-domain measurements",
+      "up"
+     ]
+    ]
+   },
+   {
+    "id": "SHA-18",
+    "gold_entities": [
+     [
+      "HRV time-domain measurements",
+      "Metric",
+      null
+     ],
+     [
+      "health",
+      "State",
+      null
+     ]
+    ],
+    "model_entities": [
+     [
+      "HRV time-domain measurements",
+      "Metric",
+      null
+     ],
+     [
+      "decreased health",
+      "State",
+      null
+     ]
+    ],
+    "gold_relations": [
+     [
+      "health",
+      "associatedWith",
+      "HRV time-domain measurements",
+      "up"
+     ]
+    ],
+    "model_relations": [
+     [
+      "decreased health",
+      "associatedWith",
+      "HRV time-domain measurements",
+      "down"
+     ]
+    ]
+   },
+   {
+    "id": "SHA-19",
+    "gold_entities": [
+     [
+      "24 h SDNN",
+      "Metric",
+      null
+     ],
+     [
+      "heart attack",
+      "State",
+      null
+     ],
+     [
+      "5 min SDNN",
+      "Metric",
+      null
+     ]
+    ],
+    "model_entities": [
+     [
+      "24 h SDNN values",
+      "Metric",
+      null
+     ],
+     [
+      "heart attack",
+      "State",
+      null
+     ],
+     [
+      "5 min SDNN values",
+      "Metric",
+      null
+     ]
+    ],
+    "gold_relations": [
+     [
+      "24 h SDNN",
+      "associatedWith",
+      "heart attack",
+      null
+     ]
+    ],
+    "model_relations": [
+     [
+      "24 h SDNN values",
+      "associatedWith",
+      "heart attack",
+      "up"
+     ]
+    ]
+   },
+   {
+    "id": "SHA-20",
+    "gold_entities": [
+     [
+      "LF-band power",
+      "Metric",
+      null
+     ],
+     [
+      "RSA",
+      "Metric",
+      null
+     ],
+     [
+      "HRV biofeedback",
+      "Intervention",
+      null
+     ],
+     [
+      "PB",
+      "Intervention",
+      null
+     ]
+    ],
+    "model_entities": [
+     [
+      "LF-band power",
+      "Metric",
+      null
+     ],
+     [
+      "RSA",
+      "Metric",
+      null
+     ],
+     [
+      "HRV biofeedback trials",
+      "Intervention",
+      null
+     ],
+     [
+      "PB",
+      "Intervention",
+      null
+     ]
+    ],
+    "gold_relations": [
+     [
+      "PB",
+      "associatedWith",
+      "LF-band power",
+      "up"
+     ],
+     [
+      "PB",
+      "associatedWith",
+      "RSA",
+      "up"
+     ]
+    ],
+    "model_relations": [
+     [
+      "HRV biofeedback trials",
+      "associatedWith",
+      "LF-band power",
+      "up"
+     ],
+     [
+      "HRV biofeedback trials",
+      "associatedWith",
+      "RSA",
+      "up"
+     ]
+    ]
+   }
+  ]
+ },
+ "post_hoc_code_gate_relations": {
+  "triple_after_alignment": {
+   "tp": 32,
+   "pred": 55,
+   "gold": 51,
+   "precision": 0.582,
+   "recall": 0.627,
+   "f1": 0.604
+  },
+  "triple_span_overlap": {
+   "tp": 49,
+   "pred": 56,
+   "gold": 51,
+   "precision": 0.875,
+   "recall": 0.961,
+   "f1": 0.916
+  },
+  "predicate_accuracy_when_pair_found": {
+   "found": 45,
+   "predicate_right": 45,
+   "gold_non_threshold": 47,
+   "accuracy": 1.0
+  },
+  "causal_gate": {
+   "gated_sentences": 32,
+   "causal_in_gated": 0,
+   "relations_in_gated": 45,
+   "causal_in_allowed": 11,
+   "relations_in_allowed": 11
+  }
+ },
+ "alignment": {
+  "neo4j_claims_before_after": [
+   17,
+   17
+  ],
+  "gold_entities": 133,
+  "gold_with_concept": 57,
+  "coverage_gap": {
+   "no_concept_in_vocabulary": 76,
+   "of": 133,
+   "by_type": {
+    "Metric": {
+     "null": 35,
+     "all": 69
+    },
+    "Intervention": {
+     "null": 15,
+     "all": 34
+    },
+    "State": {
+     "null": 14,
+     "all": 14
+    },
+    "Population": {
+     "null": 12,
+     "all": 16
+    }
+   }
+  },
+  "fulltext_resolve_concepts": {
+   "top1_on_gold_with_concept": {
+    "right": 37,
+    "n": 57,
+    "accuracy": 0.649
+   },
+   "top1_excluding_populations": {
+    "right": 37,
+    "n": 53,
+    "accuracy": 0.698
+   },
+   "gold_in_top3": {
+    "right": 48,
+    "n": 57
+   },
+   "note": "the conceptLabels full-text index covers Concept nodes only; Population nodes are not indexed",
+   "false_link_on_gold_null": {
+    "linked_something": 15,
+    "n": 76
+   }
+  },
+  "llm_choice": {
+   "top1_on_gold_with_concept": {
+    "right": 56,
+    "n": 57,
+    "accuracy": 0.982
+   },
+   "top1_excluding_populations": {
+    "right": 52,
+    "n": 53,
+    "accuracy": 0.981
+   },
+   "false_link_on_gold_null": {
+    "linked_something": 5,
+    "n": 76
+   },
+   "unanswered": 0
+  },
+  "rows": [
+   {
+    "sentence_id": "MAN-01",
+    "text": "HRV-guided training",
+    "type": "Intervention",
+    "gold": "intervention/hrv-guided-training",
+    "fulltext_top1": "intervention/hrv-guided-training",
+    "fulltext_candidates": [
+     "intervention/hrv-guided-training",
+     "state/hrv-below-baseline",
+     "metric/hrv-nightly"
+    ],
+    "llm": "intervention/hrv-guided-training",
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "MAN-01",
+    "text": "vagal-related HRV indices",
+    "type": "Metric",
+    "gold": "metric/hrv-nightly",
+    "fulltext_top1": "state/hrv-below-baseline",
+    "fulltext_candidates": [
+     "state/hrv-below-baseline",
+     "intervention/hrv-guided-training",
+     "metric/hrv-nightly"
+    ],
+    "llm": "metric/hrv-nightly",
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "MAN-01",
+    "text": "resting HR",
+    "type": "Metric",
+    "gold": "metric/resting-hr",
+    "fulltext_top1": "metric/resting-hr",
+    "fulltext_candidates": [
+     "metric/resting-hr"
+    ],
+    "llm": "metric/resting-hr",
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "MAN-02",
+    "text": "HRV-guided training",
+    "type": "Intervention",
+    "gold": "intervention/hrv-guided-training",
+    "fulltext_top1": "intervention/hrv-guided-training",
+    "fulltext_candidates": [
+     "intervention/hrv-guided-training",
+     "state/hrv-below-baseline",
+     "metric/hrv-nightly"
+    ],
+    "llm": "intervention/hrv-guided-training",
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "MAN-02",
+    "text": "maximal aerobic capacity",
+    "type": "Metric",
+    "gold": null,
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": "metric/vo2max",
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "MAN-02",
+    "text": "aerobic capacity at second ventilatory threshold",
+    "type": "Metric",
+    "gold": null,
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "MAN-02",
+    "text": "endurance performance",
+    "type": "Metric",
+    "gold": null,
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "MAN-02",
+    "text": "predefined training",
+    "type": "Intervention",
+    "gold": null,
+    "fulltext_top1": "metric/training-load",
+    "fulltext_candidates": [
+     "metric/training-load",
+     "intervention/hrv-guided-training"
+    ],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "MAN-03",
+    "text": "HRV-guided training",
+    "type": "Intervention",
+    "gold": "intervention/hrv-guided-training",
+    "fulltext_top1": "intervention/hrv-guided-training",
+    "fulltext_candidates": [
+     "intervention/hrv-guided-training",
+     "state/hrv-below-baseline",
+     "metric/hrv-nightly"
+    ],
+    "llm": "intervention/hrv-guided-training",
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "MAN-03",
+    "text": "predefined training",
+    "type": "Intervention",
+    "gold": null,
+    "fulltext_top1": "metric/training-load",
+    "fulltext_candidates": [
+     "metric/training-load",
+     "intervention/hrv-guided-training"
+    ],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "MAN-03",
+    "text": "vagal-mediated HRV",
+    "type": "Metric",
+    "gold": "metric/hrv-nightly",
+    "fulltext_top1": "state/hrv-below-baseline",
+    "fulltext_candidates": [
+     "state/hrv-below-baseline",
+     "intervention/hrv-guided-training",
+     "metric/hrv-nightly"
+    ],
+    "llm": "metric/hrv-nightly",
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "MAN-04",
+    "text": "HRV-guided training",
+    "type": "Intervention",
+    "gold": "intervention/hrv-guided-training",
+    "fulltext_top1": "intervention/hrv-guided-training",
+    "fulltext_candidates": [
+     "intervention/hrv-guided-training",
+     "state/hrv-below-baseline",
+     "metric/hrv-nightly"
+    ],
+    "llm": "intervention/hrv-guided-training",
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "MAN-04",
+    "text": "predefined training",
+    "type": "Intervention",
+    "gold": null,
+    "fulltext_top1": "metric/training-load",
+    "fulltext_candidates": [
+     "metric/training-load",
+     "intervention/hrv-guided-training"
+    ],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "MAN-04",
+    "text": "fitness",
+    "type": "Metric",
+    "gold": null,
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "MAN-04",
+    "text": "performance",
+    "type": "Metric",
+    "gold": null,
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "MAN-06",
+    "text": "sedentary participants",
+    "type": "Population",
+    "gold": "pop/inactive-adult",
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": "pop/inactive-adult",
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "MAN-06",
+    "text": "physically active adults",
+    "type": "Population",
+    "gold": "pop/adult",
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": "pop/adult",
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "MAN-06",
+    "text": "recreationally trained athletes",
+    "type": "Population",
+    "gold": "pop/trained-endurance",
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": "pop/trained-endurance",
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "MAN-06",
+    "text": "high-level athletes",
+    "type": "Population",
+    "gold": null,
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "MAN-07",
+    "text": "RMSSD",
+    "type": "Metric",
+    "gold": "metric/hrv-nightly",
+    "fulltext_top1": "metric/hrv-nightly",
+    "fulltext_candidates": [
+     "metric/hrv-nightly"
+    ],
+    "llm": "metric/hrv-nightly",
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "MAN-07",
+    "text": "vagal-related HRV index",
+    "type": "Metric",
+    "gold": "metric/hrv-nightly",
+    "fulltext_top1": "state/hrv-below-baseline",
+    "fulltext_candidates": [
+     "state/hrv-below-baseline",
+     "intervention/hrv-guided-training",
+     "metric/hrv-nightly"
+    ],
+    "llm": "metric/hrv-nightly",
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "MAN-07",
+    "text": "HRV-guided training",
+    "type": "Intervention",
+    "gold": "intervention/hrv-guided-training",
+    "fulltext_top1": "intervention/hrv-guided-training",
+    "fulltext_candidates": [
+     "intervention/hrv-guided-training",
+     "state/hrv-below-baseline",
+     "metric/hrv-nightly"
+    ],
+    "llm": "intervention/hrv-guided-training",
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "MAN-07",
+    "text": "SD1",
+    "type": "Metric",
+    "gold": "metric/hrv-nightly",
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": "metric/hrv-nightly",
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "MAN-07",
+    "text": "HF",
+    "type": "Metric",
+    "gold": null,
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "MAN-08",
+    "text": "standing vagal-related HRV indices",
+    "type": "Metric",
+    "gold": "metric/hrv-nightly",
+    "fulltext_top1": "state/hrv-below-baseline",
+    "fulltext_candidates": [
+     "state/hrv-below-baseline",
+     "intervention/hrv-guided-training",
+     "metric/hrv-nightly"
+    ],
+    "llm": "metric/hrv-nightly",
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "MAN-08",
+    "text": "standing HR",
+    "type": "Metric",
+    "gold": "metric/resting-hr",
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "MAN-08",
+    "text": "HRV-guided training",
+    "type": "Intervention",
+    "gold": "intervention/hrv-guided-training",
+    "fulltext_top1": "intervention/hrv-guided-training",
+    "fulltext_candidates": [
+     "intervention/hrv-guided-training",
+     "state/hrv-below-baseline",
+     "metric/hrv-nightly"
+    ],
+    "llm": "intervention/hrv-guided-training",
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "MAN-08",
+    "text": "predefined training",
+    "type": "Intervention",
+    "gold": null,
+    "fulltext_top1": "metric/training-load",
+    "fulltext_candidates": [
+     "metric/training-load",
+     "intervention/hrv-guided-training"
+    ],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "MAN-09",
+    "text": "RMSSD/SD1",
+    "type": "Metric",
+    "gold": "metric/hrv-nightly",
+    "fulltext_top1": "metric/hrv-nightly",
+    "fulltext_candidates": [
+     "metric/hrv-nightly"
+    ],
+    "llm": "metric/hrv-nightly",
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "MAN-09",
+    "text": "HF",
+    "type": "Metric",
+    "gold": null,
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "MAN-09",
+    "text": "HRV-guided training",
+    "type": "Intervention",
+    "gold": "intervention/hrv-guided-training",
+    "fulltext_top1": "intervention/hrv-guided-training",
+    "fulltext_candidates": [
+     "intervention/hrv-guided-training",
+     "state/hrv-below-baseline",
+     "metric/hrv-nightly"
+    ],
+    "llm": "intervention/hrv-guided-training",
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "MAN-09",
+    "text": "predefined training",
+    "type": "Intervention",
+    "gold": null,
+    "fulltext_top1": "metric/training-load",
+    "fulltext_candidates": [
+     "metric/training-load",
+     "intervention/hrv-guided-training"
+    ],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "MAN-10",
+    "text": "VO2max",
+    "type": "Metric",
+    "gold": "metric/vo2max",
+    "fulltext_top1": "metric/vo2max",
+    "fulltext_candidates": [
+     "metric/vo2max"
+    ],
+    "llm": "metric/vo2max",
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "MAN-10",
+    "text": "HRV-guided training",
+    "type": "Intervention",
+    "gold": "intervention/hrv-guided-training",
+    "fulltext_top1": "intervention/hrv-guided-training",
+    "fulltext_candidates": [
+     "intervention/hrv-guided-training",
+     "state/hrv-below-baseline",
+     "metric/hrv-nightly"
+    ],
+    "llm": "intervention/hrv-guided-training",
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "MAN-10",
+    "text": "predefined training",
+    "type": "Intervention",
+    "gold": null,
+    "fulltext_top1": "metric/training-load",
+    "fulltext_candidates": [
+     "metric/training-load",
+     "intervention/hrv-guided-training"
+    ],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "MAN-11",
+    "text": "endurance performance",
+    "type": "Metric",
+    "gold": null,
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "MAN-11",
+    "text": "HRV-guided training",
+    "type": "Intervention",
+    "gold": "intervention/hrv-guided-training",
+    "fulltext_top1": "intervention/hrv-guided-training",
+    "fulltext_candidates": [
+     "intervention/hrv-guided-training",
+     "state/hrv-below-baseline",
+     "metric/hrv-nightly"
+    ],
+    "llm": "intervention/hrv-guided-training",
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "MAN-11",
+    "text": "predefined training",
+    "type": "Intervention",
+    "gold": null,
+    "fulltext_top1": "metric/training-load",
+    "fulltext_candidates": [
+     "metric/training-load",
+     "intervention/hrv-guided-training"
+    ],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "MAN-12",
+    "text": "HRV-guided training",
+    "type": "Intervention",
+    "gold": "intervention/hrv-guided-training",
+    "fulltext_top1": "intervention/hrv-guided-training",
+    "fulltext_candidates": [
+     "intervention/hrv-guided-training",
+     "state/hrv-below-baseline",
+     "metric/hrv-nightly"
+    ],
+    "llm": "intervention/hrv-guided-training",
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "MAN-12",
+    "text": "predefined training",
+    "type": "Intervention",
+    "gold": null,
+    "fulltext_top1": "metric/training-load",
+    "fulltext_candidates": [
+     "metric/training-load",
+     "intervention/hrv-guided-training"
+    ],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "MAN-12",
+    "text": "vagal-mediated HRV",
+    "type": "Metric",
+    "gold": "metric/hrv-nightly",
+    "fulltext_top1": "state/hrv-below-baseline",
+    "fulltext_candidates": [
+     "state/hrv-below-baseline",
+     "intervention/hrv-guided-training",
+     "metric/hrv-nightly"
+    ],
+    "llm": "metric/hrv-nightly",
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "MAN-12",
+    "text": "RMSSD/SD1",
+    "type": "Metric",
+    "gold": "metric/hrv-nightly",
+    "fulltext_top1": "metric/hrv-nightly",
+    "fulltext_candidates": [
+     "metric/hrv-nightly"
+    ],
+    "llm": "metric/hrv-nightly",
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "GRA-01",
+    "text": "HRV-guided training",
+    "type": "Intervention",
+    "gold": "intervention/hrv-guided-training",
+    "fulltext_top1": "intervention/hrv-guided-training",
+    "fulltext_candidates": [
+     "intervention/hrv-guided-training",
+     "state/hrv-below-baseline",
+     "metric/hrv-nightly"
+    ],
+    "llm": "intervention/hrv-guided-training",
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "GRA-01",
+    "text": "control training",
+    "type": "Intervention",
+    "gold": null,
+    "fulltext_top1": "metric/training-load",
+    "fulltext_candidates": [
+     "metric/training-load",
+     "intervention/hrv-guided-training"
+    ],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "GRA-01",
+    "text": "athletes",
+    "type": "Population",
+    "gold": null,
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "GRA-01",
+    "text": "VO2max",
+    "type": "Metric",
+    "gold": "metric/vo2max",
+    "fulltext_top1": "metric/vo2max",
+    "fulltext_candidates": [
+     "metric/vo2max"
+    ],
+    "llm": "metric/vo2max",
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "GRA-01",
+    "text": "HRV-guided training",
+    "type": "Intervention",
+    "gold": "intervention/hrv-guided-training",
+    "fulltext_top1": "intervention/hrv-guided-training",
+    "fulltext_candidates": [
+     "intervention/hrv-guided-training",
+     "state/hrv-below-baseline",
+     "metric/hrv-nightly"
+    ],
+    "llm": "intervention/hrv-guided-training",
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "GRA-02",
+    "text": "HRV-guided training",
+    "type": "Intervention",
+    "gold": "intervention/hrv-guided-training",
+    "fulltext_top1": "intervention/hrv-guided-training",
+    "fulltext_candidates": [
+     "intervention/hrv-guided-training",
+     "state/hrv-below-baseline",
+     "metric/hrv-nightly"
+    ],
+    "llm": "intervention/hrv-guided-training",
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "GRA-02",
+    "text": "endurance athlete performance",
+    "type": "Metric",
+    "gold": null,
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "GRA-02",
+    "text": "VO2max",
+    "type": "Metric",
+    "gold": "metric/vo2max",
+    "fulltext_top1": "metric/vo2max",
+    "fulltext_candidates": [
+     "metric/vo2max"
+    ],
+    "llm": "metric/vo2max",
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "GRA-02",
+    "text": "athlete",
+    "type": "Population",
+    "gold": null,
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "GRA-03",
+    "text": "professional athletes",
+    "type": "Population",
+    "gold": null,
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "GRA-03",
+    "text": "cyclists",
+    "type": "Population",
+    "gold": null,
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "GRA-03",
+    "text": "Nordic skiers",
+    "type": "Population",
+    "gold": null,
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "GRA-04",
+    "text": "VO2max",
+    "type": "Metric",
+    "gold": "metric/vo2max",
+    "fulltext_top1": "metric/vo2max",
+    "fulltext_candidates": [
+     "metric/vo2max"
+    ],
+    "llm": "metric/vo2max",
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "GRA-04",
+    "text": "HRV-guided training",
+    "type": "Intervention",
+    "gold": "intervention/hrv-guided-training",
+    "fulltext_top1": "intervention/hrv-guided-training",
+    "fulltext_candidates": [
+     "intervention/hrv-guided-training",
+     "state/hrv-below-baseline",
+     "metric/hrv-nightly"
+    ],
+    "llm": "intervention/hrv-guided-training",
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "GRA-05",
+    "text": "VO2max",
+    "type": "Metric",
+    "gold": "metric/vo2max",
+    "fulltext_top1": "metric/vo2max",
+    "fulltext_candidates": [
+     "metric/vo2max"
+    ],
+    "llm": "metric/vo2max",
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "GRA-05",
+    "text": "HRV-guided training",
+    "type": "Intervention",
+    "gold": "intervention/hrv-guided-training",
+    "fulltext_top1": "intervention/hrv-guided-training",
+    "fulltext_candidates": [
+     "intervention/hrv-guided-training",
+     "state/hrv-below-baseline",
+     "metric/hrv-nightly"
+    ],
+    "llm": "intervention/hrv-guided-training",
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "GRA-06",
+    "text": "HRV-guided training",
+    "type": "Intervention",
+    "gold": "intervention/hrv-guided-training",
+    "fulltext_top1": "intervention/hrv-guided-training",
+    "fulltext_candidates": [
+     "intervention/hrv-guided-training",
+     "state/hrv-below-baseline",
+     "metric/hrv-nightly"
+    ],
+    "llm": "intervention/hrv-guided-training",
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "GRA-06",
+    "text": "traditional training",
+    "type": "Intervention",
+    "gold": null,
+    "fulltext_top1": "metric/training-load",
+    "fulltext_candidates": [
+     "metric/training-load",
+     "intervention/hrv-guided-training"
+    ],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "GRA-06",
+    "text": "performance",
+    "type": "Metric",
+    "gold": null,
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "GRA-06",
+    "text": "VO2max",
+    "type": "Metric",
+    "gold": "metric/vo2max",
+    "fulltext_top1": "metric/vo2max",
+    "fulltext_candidates": [
+     "metric/vo2max"
+    ],
+    "llm": "metric/vo2max",
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "GRA-07",
+    "text": "amateur endurance athletes",
+    "type": "Population",
+    "gold": "pop/trained-endurance",
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": "pop/trained-endurance",
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "GRA-07",
+    "text": "women",
+    "type": "Population",
+    "gold": null,
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "GRA-08",
+    "text": "daily individual HRV monitoring and training guidance",
+    "type": "Intervention",
+    "gold": "intervention/hrv-guided-training",
+    "fulltext_top1": "intervention/hrv-guided-training",
+    "fulltext_candidates": [
+     "intervention/hrv-guided-training",
+     "state/hrv-below-baseline",
+     "metric/hrv-nightly"
+    ],
+    "llm": "intervention/hrv-guided-training",
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "GRA-08",
+    "text": "athletic performance",
+    "type": "Metric",
+    "gold": null,
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "GRA-08",
+    "text": "endurance athletes",
+    "type": "Population",
+    "gold": null,
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": "pop/trained-endurance",
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "GRA-08",
+    "text": "standardized prescribed training",
+    "type": "Intervention",
+    "gold": null,
+    "fulltext_top1": "metric/training-load",
+    "fulltext_candidates": [
+     "metric/training-load",
+     "intervention/hrv-guided-training"
+    ],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "GRA-09",
+    "text": "HRV",
+    "type": "Metric",
+    "gold": "metric/hrv-nightly",
+    "fulltext_top1": "state/hrv-below-baseline",
+    "fulltext_candidates": [
+     "state/hrv-below-baseline",
+     "intervention/hrv-guided-training",
+     "metric/hrv-nightly"
+    ],
+    "llm": "metric/hrv-nightly",
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "GRA-09",
+    "text": "physiological responses to training",
+    "type": "State",
+    "gold": null,
+    "fulltext_top1": "metric/training-load",
+    "fulltext_candidates": [
+     "metric/training-load",
+     "intervention/hrv-guided-training"
+    ],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "GRA-09",
+    "text": "endurance athletes",
+    "type": "Population",
+    "gold": null,
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": "pop/trained-endurance",
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "GRA-10",
+    "text": "using daily HRV scores for training individualization and prescription",
+    "type": "Intervention",
+    "gold": "intervention/hrv-guided-training",
+    "fulltext_top1": "intervention/hrv-guided-training",
+    "fulltext_candidates": [
+     "intervention/hrv-guided-training",
+     "state/hrv-below-baseline",
+     "metric/hrv-nightly"
+    ],
+    "llm": "intervention/hrv-guided-training",
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "GRA-10",
+    "text": "performance",
+    "type": "Metric",
+    "gold": null,
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "GRA-10",
+    "text": "endurance athletes",
+    "type": "Population",
+    "gold": null,
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": "pop/trained-endurance",
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "GRA-11",
+    "text": "Using daily HRV scores to control the training load and intensity",
+    "type": "Intervention",
+    "gold": "intervention/hrv-guided-training",
+    "fulltext_top1": "metric/training-load",
+    "fulltext_candidates": [
+     "metric/training-load",
+     "intervention/hrv-guided-training",
+     "state/hrv-below-baseline"
+    ],
+    "llm": "intervention/hrv-guided-training",
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "GRA-11",
+    "text": "VO2max",
+    "type": "Metric",
+    "gold": "metric/vo2max",
+    "fulltext_top1": "metric/vo2max",
+    "fulltext_candidates": [
+     "metric/vo2max"
+    ],
+    "llm": "metric/vo2max",
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "GRA-11",
+    "text": "endurance athletes",
+    "type": "Population",
+    "gold": null,
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": "pop/trained-endurance",
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "SHA-01",
+    "text": "Heart rate variability",
+    "type": "Metric",
+    "gold": "metric/hrv-nightly",
+    "fulltext_top1": "metric/hrv-nightly",
+    "fulltext_candidates": [
+     "metric/hrv-nightly",
+     "metric/resting-hr"
+    ],
+    "llm": "metric/hrv-nightly",
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "SHA-01",
+    "text": "HRV",
+    "type": "Metric",
+    "gold": "metric/hrv-nightly",
+    "fulltext_top1": "state/hrv-below-baseline",
+    "fulltext_candidates": [
+     "state/hrv-below-baseline",
+     "intervention/hrv-guided-training",
+     "metric/hrv-nightly"
+    ],
+    "llm": "metric/hrv-nightly",
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "SHA-01",
+    "text": "interbeat intervals",
+    "type": "Metric",
+    "gold": null,
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "SHA-01",
+    "text": "IBIs",
+    "type": "Metric",
+    "gold": null,
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "SHA-02",
+    "text": "HRV",
+    "type": "Metric",
+    "gold": "metric/hrv-nightly",
+    "fulltext_top1": "state/hrv-below-baseline",
+    "fulltext_candidates": [
+     "state/hrv-below-baseline",
+     "intervention/hrv-guided-training",
+     "metric/hrv-nightly"
+    ],
+    "llm": "metric/hrv-nightly",
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "SHA-02",
+    "text": "health",
+    "type": "State",
+    "gold": null,
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "SHA-02",
+    "text": "self-regulatory capacity",
+    "type": "State",
+    "gold": null,
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "SHA-02",
+    "text": "adaptability",
+    "type": "State",
+    "gold": null,
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "SHA-02",
+    "text": "resilience",
+    "type": "State",
+    "gold": null,
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "SHA-03",
+    "text": "SDNN",
+    "type": "Metric",
+    "gold": null,
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "SHA-04",
+    "text": "SDNN",
+    "type": "Metric",
+    "gold": null,
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "SHA-04",
+    "text": "mortality",
+    "type": "State",
+    "gold": null,
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "SHA-05",
+    "text": "pNN50",
+    "type": "Metric",
+    "gold": null,
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "SHA-05",
+    "text": "PNS activity",
+    "type": "Metric",
+    "gold": null,
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "SHA-06",
+    "text": "root mean square of successive differences between normal heartbeats",
+    "type": "Metric",
+    "gold": "metric/hrv-nightly",
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": "metric/hrv-nightly",
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "SHA-06",
+    "text": "RMSSD",
+    "type": "Metric",
+    "gold": "metric/hrv-nightly",
+    "fulltext_top1": "metric/hrv-nightly",
+    "fulltext_candidates": [
+     "metric/hrv-nightly"
+    ],
+    "llm": "metric/hrv-nightly",
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "SHA-07",
+    "text": "RMSSD",
+    "type": "Metric",
+    "gold": "metric/hrv-nightly",
+    "fulltext_top1": "metric/hrv-nightly",
+    "fulltext_candidates": [
+     "metric/hrv-nightly"
+    ],
+    "llm": "metric/hrv-nightly",
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "SHA-07",
+    "text": "beat-to-beat variance in HR",
+    "type": "Metric",
+    "gold": null,
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "SHA-07",
+    "text": "HRV",
+    "type": "Metric",
+    "gold": "metric/hrv-nightly",
+    "fulltext_top1": "state/hrv-below-baseline",
+    "fulltext_candidates": [
+     "state/hrv-below-baseline",
+     "intervention/hrv-guided-training",
+     "metric/hrv-nightly"
+    ],
+    "llm": "metric/hrv-nightly",
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "SHA-08",
+    "text": "RMSSD",
+    "type": "Metric",
+    "gold": "metric/hrv-nightly",
+    "fulltext_top1": "metric/hrv-nightly",
+    "fulltext_candidates": [
+     "metric/hrv-nightly"
+    ],
+    "llm": "metric/hrv-nightly",
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "SHA-08",
+    "text": "SD1",
+    "type": "Metric",
+    "gold": "metric/hrv-nightly",
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": "metric/hrv-nightly",
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "SHA-08",
+    "text": "short-term HRV",
+    "type": "Metric",
+    "gold": "metric/hrv-nightly",
+    "fulltext_top1": "state/hrv-below-baseline",
+    "fulltext_candidates": [
+     "state/hrv-below-baseline",
+     "intervention/hrv-guided-training",
+     "metric/hrv-nightly"
+    ],
+    "llm": "metric/hrv-nightly",
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "SHA-09",
+    "text": "Twenty-four-hour RMSSD",
+    "type": "Metric",
+    "gold": "metric/hrv-nightly",
+    "fulltext_top1": "metric/hrv-nightly",
+    "fulltext_candidates": [
+     "metric/hrv-nightly"
+    ],
+    "llm": "metric/hrv-nightly",
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "SHA-09",
+    "text": "pNN50",
+    "type": "Metric",
+    "gold": null,
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "SHA-09",
+    "text": "HF power",
+    "type": "Metric",
+    "gold": null,
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "SHA-10",
+    "text": "RMSSD",
+    "type": "Metric",
+    "gold": "metric/hrv-nightly",
+    "fulltext_top1": "metric/hrv-nightly",
+    "fulltext_candidates": [
+     "metric/hrv-nightly"
+    ],
+    "llm": "metric/hrv-nightly",
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "SHA-10",
+    "text": "sudden unexplained death in epilepsy",
+    "type": "State",
+    "gold": null,
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "SHA-11",
+    "text": "vagal blockage",
+    "type": "Intervention",
+    "gold": null,
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "SHA-11",
+    "text": "HF oscillations",
+    "type": "Metric",
+    "gold": null,
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "SHA-11",
+    "text": "power in the LF range",
+    "type": "Metric",
+    "gold": null,
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "SHA-12",
+    "text": "High-frequency power",
+    "type": "Metric",
+    "gold": null,
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "SHA-12",
+    "text": "pNN50",
+    "type": "Metric",
+    "gold": null,
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "SHA-12",
+    "text": "RMSSD",
+    "type": "Metric",
+    "gold": "metric/hrv-nightly",
+    "fulltext_top1": "metric/hrv-nightly",
+    "fulltext_candidates": [
+     "metric/hrv-nightly"
+    ],
+    "llm": "metric/hrv-nightly",
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "SHA-13",
+    "text": "HF power",
+    "type": "Metric",
+    "gold": null,
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "SHA-13",
+    "text": "stress",
+    "type": "State",
+    "gold": null,
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "SHA-13",
+    "text": "panic",
+    "type": "State",
+    "gold": null,
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "SHA-13",
+    "text": "anxiety",
+    "type": "State",
+    "gold": null,
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "SHA-13",
+    "text": "worry",
+    "type": "State",
+    "gold": null,
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "SHA-14",
+    "text": "healthy individuals",
+    "type": "Population",
+    "gold": null,
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "SHA-14",
+    "text": "RSA",
+    "type": "Metric",
+    "gold": null,
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "SHA-14",
+    "text": "slow, deep breathing",
+    "type": "Intervention",
+    "gold": null,
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "SHA-15",
+    "text": "LnHF power",
+    "type": "Metric",
+    "gold": null,
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "SHA-15",
+    "text": "vagal tone",
+    "type": "Metric",
+    "gold": null,
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "SHA-16",
+    "text": "Resting HRs",
+    "type": "Metric",
+    "gold": "metric/resting-hr",
+    "fulltext_top1": "metric/resting-hr",
+    "fulltext_candidates": [
+     "metric/resting-hr"
+    ],
+    "llm": "metric/resting-hr",
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "SHA-16",
+    "text": "mortality",
+    "type": "State",
+    "gold": null,
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "SHA-17",
+    "text": "Time-domain measurements",
+    "type": "Metric",
+    "gold": null,
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "SHA-17",
+    "text": "aerobic fitness",
+    "type": "Metric",
+    "gold": "metric/vo2max",
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": "metric/vo2max",
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "SHA-18",
+    "text": "HRV time-domain measurements",
+    "type": "Metric",
+    "gold": null,
+    "fulltext_top1": "state/hrv-below-baseline",
+    "fulltext_candidates": [
+     "state/hrv-below-baseline",
+     "intervention/hrv-guided-training",
+     "metric/hrv-nightly"
+    ],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "SHA-18",
+    "text": "health",
+    "type": "State",
+    "gold": null,
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "SHA-19",
+    "text": "24 h SDNN",
+    "type": "Metric",
+    "gold": null,
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "SHA-19",
+    "text": "heart attack",
+    "type": "State",
+    "gold": null,
+    "fulltext_top1": "metric/resting-hr",
+    "fulltext_candidates": [
+     "metric/resting-hr",
+     "metric/hrv-nightly"
+    ],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "SHA-19",
+    "text": "5 min SDNN",
+    "type": "Metric",
+    "gold": null,
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "SHA-20",
+    "text": "LF-band power",
+    "type": "Metric",
+    "gold": null,
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "SHA-20",
+    "text": "RSA",
+    "type": "Metric",
+    "gold": null,
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "SHA-20",
+    "text": "HRV biofeedback",
+    "type": "Intervention",
+    "gold": null,
+    "fulltext_top1": "state/hrv-below-baseline",
+    "fulltext_candidates": [
+     "state/hrv-below-baseline",
+     "intervention/hrv-guided-training",
+     "metric/hrv-nightly"
+    ],
+    "llm": null,
+    "llm_answered": true
+   },
+   {
+    "sentence_id": "SHA-20",
+    "text": "PB",
+    "type": "Intervention",
+    "gold": null,
+    "fulltext_top1": null,
+    "fulltext_candidates": [],
+    "llm": null,
+    "llm_answered": true
+   }
+  ]
+ },
+ "calls": [
+  {
+   "tag": "extract MAN-01",
+   "started_utc": "2026-12-08T17:19:51.702008+00:00",
+   "seconds": 1.71,
+   "model_returned": "deepseek-flash",
+   "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 2745,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 2745,
+    "completion_tokens": 181
+   },
+   "peak": false,
+   "usd": 0.00052035,
+   "parse_error": null
+  },
+  {
+   "tag": "extract MAN-02",
+   "started_utc": "2026-12-08T17:19:53.409440+00:00",
+   "seconds": 1.62,
+   "model_returned": "deepseek-flash",
+   "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 2789,
+    "prompt_cache_hit_tokens": 2432,
+    "prompt_cache_miss_tokens": 357,
+    "completion_tokens": 267
+   },
+   "peak": false,
+   "usd": 0.000221046,
+   "parse_error": null
+  },
+  {
+   "tag": "extract MAN-03",
+   "started_utc": "2026-12-08T17:19:55.033073+00:00",
+   "seconds": 1.46,
+   "model_returned": "deepseek-flash",
+   "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 2698,
+    "prompt_cache_hit_tokens": 2432,
+    "prompt_cache_miss_tokens": 266,
+    "completion_tokens": 192
+   },
+   "peak": false,
+   "usd": 0.00016239599999999998,
+   "parse_error": null
+  },
+  {
+   "tag": "extract MAN-04",
+   "started_utc": "2026-12-08T17:19:56.492745+00:00",
+   "seconds": 1.22,
+   "model_returned": "deepseek-flash",
+   "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 2703,
+    "prompt_cache_hit_tokens": 2432,
+    "prompt_cache_miss_tokens": 271,
+    "completion_tokens": 100
+   },
+   "peak": false,
+   "usd": 0.000107946,
+   "parse_error": null
+  },
+  {
+   "tag": "extract MAN-05",
+   "started_utc": "2026-12-08T17:19:57.709180+00:00",
+   "seconds": 1.42,
+   "model_returned": "deepseek-flash",
+   "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 2695,
+    "prompt_cache_hit_tokens": 2432,
+    "prompt_cache_miss_tokens": 263,
+    "completion_tokens": 9
+   },
+   "peak": false,
+   "usd": 5.214599999999999e-05,
+   "parse_error": null
+  },
+  {
+   "tag": "extract MAN-06",
+   "started_utc": "2026-12-08T17:19:59.131766+00:00",
+   "seconds": 1.49,
+   "model_returned": "deepseek-flash",
+   "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 2741,
+    "prompt_cache_hit_tokens": 2432,
+    "prompt_cache_miss_tokens": 309,
+    "completion_tokens": 131
+   },
+   "peak": false,
+   "usd": 0.00013224599999999998,
+   "parse_error": null
+  },
+  {
+   "tag": "extract MAN-07",
+   "started_utc": "2026-12-08T17:20:00.617032+00:00",
+   "seconds": 1.52,
+   "model_returned": "deepseek-flash",
+   "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 2763,
+    "prompt_cache_hit_tokens": 2432,
+    "prompt_cache_miss_tokens": 331,
+    "completion_tokens": 139
+   },
+   "peak": false,
+   "usd": 0.00014034600000000001,
+   "parse_error": null
+  },
+  {
+   "tag": "extract MAN-08",
+   "started_utc": "2026-12-08T17:20:02.137671+00:00",
+   "seconds": 1.71,
+   "model_returned": "deepseek-flash",
+   "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 2786,
+    "prompt_cache_hit_tokens": 2432,
+    "prompt_cache_miss_tokens": 354,
+    "completion_tokens": 193
+   },
+   "peak": false,
+   "usd": 0.000176196,
+   "parse_error": null
+  },
+  {
+   "tag": "extract MAN-09",
+   "started_utc": "2026-12-08T17:20:03.845816+00:00",
+   "seconds": 1.43,
+   "model_returned": "deepseek-flash",
+   "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 2758,
+    "prompt_cache_hit_tokens": 2432,
+    "prompt_cache_miss_tokens": 326,
+    "completion_tokens": 187
+   },
+   "peak": false,
+   "usd": 0.00016839600000000002,
+   "parse_error": null
+  },
+  {
+   "tag": "extract MAN-10",
+   "started_utc": "2026-12-08T17:20:05.278937+00:00",
+   "seconds": 1.54,
+   "model_returned": "deepseek-flash",
+   "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 2747,
+    "prompt_cache_hit_tokens": 2432,
+    "prompt_cache_miss_tokens": 315,
+    "completion_tokens": 129
+   },
+   "peak": false,
+   "usd": 0.000131946,
+   "parse_error": null
+  },
+  {
+   "tag": "extract MAN-11",
+   "started_utc": "2026-12-08T17:20:06.823231+00:00",
+   "seconds": 1.5,
+   "model_returned": "deepseek-flash",
+   "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 2709,
+    "prompt_cache_hit_tokens": 2432,
+    "prompt_cache_miss_tokens": 277,
+    "completion_tokens": 124
+   },
+   "peak": false,
+   "usd": 0.00012324599999999998,
+   "parse_error": null
+  },
+  {
+   "tag": "extract MAN-12",
+   "started_utc": "2026-12-08T17:20:08.323513+00:00",
+   "seconds": 1.56,
+   "model_returned": "deepseek-flash",
+   "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 2712,
+    "prompt_cache_hit_tokens": 2432,
+    "prompt_cache_miss_tokens": 280,
+    "completion_tokens": 205
+   },
+   "peak": false,
+   "usd": 0.000172296,
+   "parse_error": null
+  },
+  {
+   "tag": "extract GRA-01",
+   "started_utc": "2026-12-08T17:20:09.881762+00:00",
+   "seconds": 1.21,
+   "model_returned": "deepseek-flash",
+   "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 2717,
+    "prompt_cache_hit_tokens": 2432,
+    "prompt_cache_miss_tokens": 285,
+    "completion_tokens": 220
+   },
+   "peak": false,
+   "usd": 0.000182046,
+   "parse_error": null
+  },
+  {
+   "tag": "extract GRA-02",
+   "started_utc": "2026-12-08T17:20:11.087513+00:00",
+   "seconds": 1.88,
+   "model_returned": "deepseek-flash",
+   "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 2698,
+    "prompt_cache_hit_tokens": 2432,
+    "prompt_cache_miss_tokens": 266,
+    "completion_tokens": 170
+   },
+   "peak": false,
+   "usd": 0.00014919599999999999,
+   "parse_error": null
+  },
+  {
+   "tag": "extract GRA-03",
+   "started_utc": "2026-12-08T17:20:12.969783+00:00",
+   "seconds": 2.06,
+   "model_returned": "deepseek-flash",
+   "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 2718,
+    "prompt_cache_hit_tokens": 2432,
+    "prompt_cache_miss_tokens": 286,
+    "completion_tokens": 93
+   },
+   "peak": false,
+   "usd": 0.00010599599999999999,
+   "parse_error": null
+  },
+  {
+   "tag": "extract GRA-04",
+   "started_utc": "2026-12-08T17:20:15.033138+00:00",
+   "seconds": 1.42,
+   "model_returned": "deepseek-flash",
+   "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 2724,
+    "prompt_cache_hit_tokens": 2432,
+    "prompt_cache_miss_tokens": 292,
+    "completion_tokens": 108
+   },
+   "peak": false,
+   "usd": 0.00011589599999999999,
+   "parse_error": null
+  },
+  {
+   "tag": "extract GRA-05",
+   "started_utc": "2026-12-08T17:20:16.448849+00:00",
+   "seconds": 1.06,
+   "model_returned": "deepseek-flash",
+   "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 2696,
+    "prompt_cache_hit_tokens": 2432,
+    "prompt_cache_miss_tokens": 264,
+    "completion_tokens": 106
+   },
+   "peak": false,
+   "usd": 0.000110496,
+   "parse_error": null
+  },
+  {
+   "tag": "extract GRA-06",
+   "started_utc": "2026-12-08T17:20:17.512793+00:00",
+   "seconds": 1.53,
+   "model_returned": "deepseek-flash",
+   "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 2734,
+    "prompt_cache_hit_tokens": 2432,
+    "prompt_cache_miss_tokens": 302,
+    "completion_tokens": 185
+   },
+   "peak": false,
+   "usd": 0.000163596,
+   "parse_error": null
+  },
+  {
+   "tag": "extract GRA-07",
+   "started_utc": "2026-12-08T17:20:19.045875+00:00",
+   "seconds": 1.31,
+   "model_returned": "deepseek-flash",
+   "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 2714,
+    "prompt_cache_hit_tokens": 2432,
+    "prompt_cache_miss_tokens": 282,
+    "completion_tokens": 56
+   },
+   "peak": false,
+   "usd": 8.3196e-05,
+   "parse_error": null
+  },
+  {
+   "tag": "extract GRA-08",
+   "started_utc": "2026-12-08T17:20:20.354367+00:00",
+   "seconds": 1.65,
+   "model_returned": "deepseek-flash",
+   "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 2700,
+    "prompt_cache_hit_tokens": 2432,
+    "prompt_cache_miss_tokens": 268,
+    "completion_tokens": 213
+   },
+   "peak": false,
+   "usd": 0.000175296,
+   "parse_error": null
+  },
+  {
+   "tag": "extract GRA-09",
+   "started_utc": "2026-12-08T17:20:22.004352+00:00",
+   "seconds": 1.07,
+   "model_returned": "deepseek-flash",
+   "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 2692,
+    "prompt_cache_hit_tokens": 2432,
+    "prompt_cache_miss_tokens": 260,
+    "completion_tokens": 84
+   },
+   "peak": false,
+   "usd": 9.6696e-05,
+   "parse_error": null
+  },
+  {
+   "tag": "extract GRA-10",
+   "started_utc": "2026-12-08T17:20:23.076023+00:00",
+   "seconds": 1.31,
+   "model_returned": "deepseek-flash",
+   "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 2690,
+    "prompt_cache_hit_tokens": 2432,
+    "prompt_cache_miss_tokens": 258,
+    "completion_tokens": 156
+   },
+   "peak": false,
+   "usd": 0.000139596,
+   "parse_error": null
+  },
+  {
+   "tag": "extract GRA-11",
+   "started_utc": "2026-12-08T17:20:24.390891+00:00",
+   "seconds": 1.39,
+   "model_returned": "deepseek-flash",
+   "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 2692,
+    "prompt_cache_hit_tokens": 2432,
+    "prompt_cache_miss_tokens": 260,
+    "completion_tokens": 178
+   },
+   "peak": false,
+   "usd": 0.000153096,
+   "parse_error": null
+  },
+  {
+   "tag": "extract SHA-01",
+   "started_utc": "2026-12-08T17:20:25.778737+00:00",
+   "seconds": 2.4,
+   "model_returned": "deepseek-flash",
+   "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 2680,
+    "prompt_cache_hit_tokens": 2432,
+    "prompt_cache_miss_tokens": 248,
+    "completion_tokens": 102
+   },
+   "peak": false,
+   "usd": 0.000105696,
+   "parse_error": null
+  },
+  {
+   "tag": "extract SHA-02",
+   "started_utc": "2026-12-08T17:20:28.174347+00:00",
+   "seconds": 1.89,
+   "model_returned": "deepseek-flash",
+   "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 2677,
+    "prompt_cache_hit_tokens": 2432,
+    "prompt_cache_miss_tokens": 245,
+    "completion_tokens": 271
+   },
+   "peak": false,
+   "usd": 0.000206646,
+   "parse_error": null
+  },
+  {
+   "tag": "extract SHA-03",
+   "started_utc": "2026-12-08T17:20:30.060165+00:00",
+   "seconds": 1.73,
+   "model_returned": "deepseek-flash",
+   "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 2694,
+    "prompt_cache_hit_tokens": 2560,
+    "prompt_cache_miss_tokens": 134,
+    "completion_tokens": 234
+   },
+   "peak": false,
+   "usd": 0.00016818,
+   "parse_error": null
+  },
+  {
+   "tag": "extract SHA-04",
+   "started_utc": "2026-12-08T17:20:31.790884+00:00",
+   "seconds": 1.54,
+   "model_returned": "deepseek-flash",
+   "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 2691,
+    "prompt_cache_hit_tokens": 2432,
+    "prompt_cache_miss_tokens": 259,
+    "completion_tokens": 188
+   },
+   "peak": false,
+   "usd": 0.000158946,
+   "parse_error": null
+  },
+  {
+   "tag": "extract SHA-05",
+   "started_utc": "2026-12-08T17:20:33.327840+00:00",
+   "seconds": 1.66,
+   "model_returned": "deepseek-flash",
+   "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 2669,
+    "prompt_cache_hit_tokens": 2432,
+    "prompt_cache_miss_tokens": 237,
+    "completion_tokens": 92
+   },
+   "peak": false,
+   "usd": 9.804599999999999e-05,
+   "parse_error": null
+  },
+  {
+   "tag": "extract SHA-06",
+   "started_utc": "2026-12-08T17:20:34.985287+00:00",
+   "seconds": 0.88,
+   "model_returned": "deepseek-flash",
+   "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 2688,
+    "prompt_cache_hit_tokens": 2432,
+    "prompt_cache_miss_tokens": 256,
+    "completion_tokens": 65
+   },
+   "peak": false,
+   "usd": 8.4696e-05,
+   "parse_error": null
+  },
+  {
+   "tag": "extract SHA-07",
+   "started_utc": "2026-12-08T17:20:35.869570+00:00",
+   "seconds": 1.37,
+   "model_returned": "deepseek-flash",
+   "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 2690,
+    "prompt_cache_hit_tokens": 2432,
+    "prompt_cache_miss_tokens": 258,
+    "completion_tokens": 118
+   },
+   "peak": false,
+   "usd": 0.000116796,
+   "parse_error": null
+  },
+  {
+   "tag": "extract SHA-08",
+   "started_utc": "2026-12-08T17:20:37.239383+00:00",
+   "seconds": 1.56,
+   "model_returned": "deepseek-flash",
+   "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 2678,
+    "prompt_cache_hit_tokens": 2432,
+    "prompt_cache_miss_tokens": 246,
+    "completion_tokens": 78
+   },
+   "peak": false,
+   "usd": 9.0996e-05,
+   "parse_error": null
+  },
+  {
+   "tag": "extract SHA-09",
+   "started_utc": "2026-12-08T17:20:38.801537+00:00",
+   "seconds": 1.5,
+   "model_returned": "deepseek-flash",
+   "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 2675,
+    "prompt_cache_hit_tokens": 2432,
+    "prompt_cache_miss_tokens": 243,
+    "completion_tokens": 163
+   },
+   "peak": false,
+   "usd": 0.000141546,
+   "parse_error": null
+  },
+  {
+   "tag": "extract SHA-10",
+   "started_utc": "2026-12-08T17:20:40.304970+00:00",
+   "seconds": 1.44,
+   "model_returned": "deepseek-flash",
+   "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 2678,
+    "prompt_cache_hit_tokens": 2432,
+    "prompt_cache_miss_tokens": 246,
+    "completion_tokens": 115
+   },
+   "peak": false,
+   "usd": 0.00011319599999999999,
+   "parse_error": null
+  },
+  {
+   "tag": "extract SHA-11",
+   "started_utc": "2026-12-08T17:20:41.743390+00:00",
+   "seconds": 1.41,
+   "model_returned": "deepseek-flash",
+   "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 2672,
+    "prompt_cache_hit_tokens": 2432,
+    "prompt_cache_miss_tokens": 240,
+    "completion_tokens": 159
+   },
+   "peak": false,
+   "usd": 0.000138696,
+   "parse_error": null
+  },
+  {
+   "tag": "extract SHA-12",
+   "started_utc": "2026-12-08T17:20:43.152266+00:00",
+   "seconds": 2.9,
+   "model_returned": "deepseek-flash",
+   "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 2675,
+    "prompt_cache_hit_tokens": 2432,
+    "prompt_cache_miss_tokens": 243,
+    "completion_tokens": 179
+   },
+   "peak": false,
+   "usd": 0.00015114599999999998,
+   "parse_error": null
+  },
+  {
+   "tag": "extract SHA-13",
+   "started_utc": "2026-12-08T17:20:46.052682+00:00",
+   "seconds": 1.35,
+   "model_returned": "deepseek-flash",
+   "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 2669,
+    "prompt_cache_hit_tokens": 2432,
+    "prompt_cache_miss_tokens": 237,
+    "completion_tokens": 258
+   },
+   "peak": false,
+   "usd": 0.000197646,
+   "parse_error": null
+  },
+  {
+   "tag": "extract SHA-14",
+   "started_utc": "2026-12-08T17:20:47.399471+00:00",
+   "seconds": 1.63,
+   "model_returned": "deepseek-flash",
+   "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 2676,
+    "prompt_cache_hit_tokens": 2432,
+    "prompt_cache_miss_tokens": 244,
+    "completion_tokens": 116
+   },
+   "peak": false,
+   "usd": 0.000113496,
+   "parse_error": null
+  },
+  {
+   "tag": "extract SHA-15",
+   "started_utc": "2026-12-08T17:20:49.032456+00:00",
+   "seconds": 1.46,
+   "model_returned": "deepseek-flash",
+   "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 2687,
+    "prompt_cache_hit_tokens": 2432,
+    "prompt_cache_miss_tokens": 255,
+    "completion_tokens": 52
+   },
+   "peak": false,
+   "usd": 7.6746e-05,
+   "parse_error": null
+  },
+  {
+   "tag": "extract SHA-16",
+   "started_utc": "2026-12-08T17:20:50.494425+00:00",
+   "seconds": 1.43,
+   "model_returned": "deepseek-flash",
+   "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 2674,
+    "prompt_cache_hit_tokens": 2432,
+    "prompt_cache_miss_tokens": 242,
+    "completion_tokens": 140
+   },
+   "peak": false,
+   "usd": 0.000127596,
+   "parse_error": null
+  },
+  {
+   "tag": "extract SHA-17",
+   "started_utc": "2026-12-08T17:20:51.923059+00:00",
+   "seconds": 1.11,
+   "model_returned": "deepseek-flash",
+   "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 2667,
+    "prompt_cache_hit_tokens": 2432,
+    "prompt_cache_miss_tokens": 235,
+    "completion_tokens": 92
+   },
+   "peak": false,
+   "usd": 9.7746e-05,
+   "parse_error": null
+  },
+  {
+   "tag": "extract SHA-18",
+   "started_utc": "2026-12-08T17:20:53.029228+00:00",
+   "seconds": 1.66,
+   "model_returned": "deepseek-flash",
+   "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 2671,
+    "prompt_cache_hit_tokens": 2432,
+    "prompt_cache_miss_tokens": 239,
+    "completion_tokens": 96
+   },
+   "peak": false,
+   "usd": 0.000100746,
+   "parse_error": null
+  },
+  {
+   "tag": "extract SHA-19",
+   "started_utc": "2026-12-08T17:20:54.686370+00:00",
+   "seconds": 1.14,
+   "model_returned": "deepseek-flash",
+   "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 2680,
+    "prompt_cache_hit_tokens": 2432,
+    "prompt_cache_miss_tokens": 248,
+    "completion_tokens": 117
+   },
+   "peak": false,
+   "usd": 0.000114696,
+   "parse_error": null
+  },
+  {
+   "tag": "extract SHA-20",
+   "started_utc": "2026-12-08T17:20:55.821966+00:00",
+   "seconds": 1.32,
+   "model_returned": "deepseek-flash",
+   "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 2686,
+    "prompt_cache_hit_tokens": 2432,
+    "prompt_cache_miss_tokens": 254,
+    "completion_tokens": 178
+   },
+   "peak": false,
+   "usd": 0.000152196,
+   "parse_error": null
+  },
+  {
+   "tag": "link src/granero-2020",
+   "started_utc": "2026-12-08T17:20:57.145507+00:00",
+   "seconds": 1.88,
+   "model_returned": "deepseek-flash",
+   "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 3321,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 3321,
+    "completion_tokens": 469
+   },
+   "peak": false,
+   "usd": 0.00077955,
+   "parse_error": null
+  },
+  {
+   "tag": "link src/manresa-2021",
+   "started_utc": "2026-12-08T17:20:59.022404+00:00",
+   "seconds": 2.48,
+   "model_returned": "deepseek-flash",
+   "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 4915,
+    "prompt_cache_hit_tokens": 1280,
+    "prompt_cache_miss_tokens": 3635,
+    "completion_tokens": 559
+   },
+   "peak": false,
+   "usd": 0.00088449,
+   "parse_error": null
+  },
+  {
+   "tag": "link src/shaffer-2017",
+   "started_utc": "2026-12-08T17:21:01.502315+00:00",
+   "seconds": 2.23,
+   "model_returned": "deepseek-flash",
+   "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 3378,
+    "prompt_cache_hit_tokens": 1152,
+    "prompt_cache_miss_tokens": 2226,
+    "completion_tokens": 641
+   },
+   "peak": false,
+   "usd": 0.0007219559999999999,
+   "parse_error": null
+  }
+ ]
+}

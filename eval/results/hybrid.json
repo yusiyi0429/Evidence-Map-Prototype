@@ -1,0 +1,8498 @@
+{
+ "run_at": "2026-12-09T01:12:51+0800",
+ "questions": {
+  "path": "eval/data/hybrid/questions.jsonl",
+  "sha256": "165d3f7dba96e1e7fc95e3e1c0169bab707cde662ef279f68267feebf057cd0a",
+  "n": 30,
+  "status": "drafted by Claude, awaiting the user's review"
+ },
+ "corpus": {
+  "concepts": 26,
+  "passages": 17
+ },
+ "model": {
+  "name": "BAAI/bge-small-zh-v1.5",
+  "dim": 512,
+  "runtime": "fastembed (ONNX Runtime, CPU)",
+  "cache_dir": "/Users/yusiyi/.cache/fastembed/models--Qdrant--bge-small-zh-v1.5",
+  "disk_mb": 95.2,
+  "load_s": 0.03,
+  "doc_embed_s_all_variants": 0.055,
+  "query_instruction_variant": "为这个句子生成表示以用于检索相关文章："
+ },
+ "settings": {
+  "rrf_k": 60,
+  "weighted_alpha_vector": 0.5,
+  "ks": [
+   1,
+   3,
+   5
+  ],
+  "fulltext_limits": "resolve_concepts returns <= 8; search_passages called with k=20",
+  "vector_search": "exact cosine over all items (numpy); Neo4j's HNSW index would be approximate",
+  "concept_text_variants": {
+   "vector_label": "label_text (pref_label + alt_labels)",
+   "vector_def": "pref_label + definition (definition exists for 8 of 26 concepts; others pref_label only)"
+  }
+ },
+ "metrics": {
+  "concepts": {
+   "fulltext": {
+    "all_in_scope": {
+     "mrr": 0.56,
+     "recall@1": 0.307,
+     "recall@3": 0.46,
+     "recall@5": 0.473,
+     "hit@1": 0.56,
+     "hit@3": 0.56,
+     "hit@5": 0.56,
+     "n": 25
+    },
+    "overlap": {
+     "mrr": 1.0,
+     "recall@1": 0.583,
+     "recall@3": 0.933,
+     "recall@5": 0.967,
+     "hit@1": 1.0,
+     "hit@3": 1.0,
+     "hit@5": 1.0,
+     "n": 10
+    },
+    "paraphrase": {
+     "mrr": 0.1,
+     "recall@1": 0.05,
+     "recall@3": 0.05,
+     "recall@5": 0.05,
+     "hit@1": 0.1,
+     "hit@3": 0.1,
+     "hit@5": 0.1,
+     "n": 10
+    },
+    "english_mixed": {
+     "mrr": 0.6,
+     "recall@1": 0.267,
+     "recall@3": 0.333,
+     "recall@5": 0.333,
+     "hit@1": 0.6,
+     "hit@3": 0.6,
+     "hit@5": 0.6,
+     "n": 5
+    }
+   },
+   "vector_label": {
+    "all_in_scope": {
+     "mrr": 0.701,
+     "recall@1": 0.313,
+     "recall@3": 0.6,
+     "recall@5": 0.747,
+     "hit@1": 0.56,
+     "hit@3": 0.8,
+     "hit@5": 0.92,
+     "n": 25
+    },
+    "overlap": {
+     "mrr": 0.883,
+     "recall@1": 0.45,
+     "recall@3": 0.783,
+     "recall@5": 0.867,
+     "hit@1": 0.8,
+     "hit@3": 1.0,
+     "hit@5": 1.0,
+     "n": 10
+    },
+    "paraphrase": {
+     "mrr": 0.459,
+     "recall@1": 0.1,
+     "recall@3": 0.45,
+     "recall@5": 0.7,
+     "hit@1": 0.2,
+     "hit@3": 0.6,
+     "hit@5": 0.9,
+     "n": 10
+    },
+    "english_mixed": {
+     "mrr": 0.82,
+     "recall@1": 0.467,
+     "recall@3": 0.533,
+     "recall@5": 0.6,
+     "hit@1": 0.8,
+     "hit@3": 0.8,
+     "hit@5": 0.8,
+     "n": 5
+    }
+   },
+   "vector_def": {
+    "all_in_scope": {
+     "mrr": 0.703,
+     "recall@1": 0.36,
+     "recall@3": 0.547,
+     "recall@5": 0.6,
+     "hit@1": 0.6,
+     "hit@3": 0.76,
+     "hit@5": 0.76,
+     "n": 25
+    },
+    "overlap": {
+     "mrr": 0.791,
+     "recall@1": 0.417,
+     "recall@3": 0.65,
+     "recall@5": 0.733,
+     "hit@1": 0.7,
+     "hit@3": 0.9,
+     "hit@5": 0.9,
+     "n": 10
+    },
+    "paraphrase": {
+     "mrr": 0.55,
+     "recall@1": 0.25,
+     "recall@3": 0.45,
+     "recall@5": 0.5,
+     "hit@1": 0.4,
+     "hit@3": 0.6,
+     "hit@5": 0.6,
+     "n": 10
+    },
+    "english_mixed": {
+     "mrr": 0.833,
+     "recall@1": 0.467,
+     "recall@3": 0.533,
+     "recall@5": 0.533,
+     "hit@1": 0.8,
+     "hit@3": 0.8,
+     "hit@5": 0.8,
+     "n": 5
+    }
+   },
+   "rrf_fulltext+vector_label": {
+    "all_in_scope": {
+     "mrr": 0.756,
+     "recall@1": 0.367,
+     "recall@3": 0.64,
+     "recall@5": 0.773,
+     "hit@1": 0.64,
+     "hit@3": 0.8,
+     "hit@5": 0.92,
+     "n": 25
+    },
+    "overlap": {
+     "mrr": 1.0,
+     "recall@1": 0.583,
+     "recall@3": 0.933,
+     "recall@5": 0.967,
+     "hit@1": 1.0,
+     "hit@3": 1.0,
+     "hit@5": 1.0,
+     "n": 10
+    },
+    "paraphrase": {
+     "mrr": 0.481,
+     "recall@1": 0.1,
+     "recall@3": 0.4,
+     "recall@5": 0.7,
+     "hit@1": 0.2,
+     "hit@3": 0.6,
+     "hit@5": 0.9,
+     "n": 10
+    },
+    "english_mixed": {
+     "mrr": 0.82,
+     "recall@1": 0.467,
+     "recall@3": 0.533,
+     "recall@5": 0.533,
+     "hit@1": 0.8,
+     "hit@3": 0.8,
+     "hit@5": 0.8,
+     "n": 5
+    }
+   },
+   "weighted_fulltext+vector_label": {
+    "all_in_scope": {
+     "mrr": 0.756,
+     "recall@1": 0.367,
+     "recall@3": 0.627,
+     "recall@5": 0.773,
+     "hit@1": 0.64,
+     "hit@3": 0.8,
+     "hit@5": 0.92,
+     "n": 25
+    },
+    "overlap": {
+     "mrr": 1.0,
+     "recall@1": 0.583,
+     "recall@3": 0.9,
+     "recall@5": 0.967,
+     "hit@1": 1.0,
+     "hit@3": 1.0,
+     "hit@5": 1.0,
+     "n": 10
+    },
+    "paraphrase": {
+     "mrr": 0.481,
+     "recall@1": 0.1,
+     "recall@3": 0.4,
+     "recall@5": 0.7,
+     "hit@1": 0.2,
+     "hit@3": 0.6,
+     "hit@5": 0.9,
+     "n": 10
+    },
+    "english_mixed": {
+     "mrr": 0.82,
+     "recall@1": 0.467,
+     "recall@3": 0.533,
+     "recall@5": 0.533,
+     "hit@1": 0.8,
+     "hit@3": 0.8,
+     "hit@5": 0.8,
+     "n": 5
+    }
+   },
+   "paired_first_gold_rank": {
+    "fulltext vs vector_label": {
+     "a_better": 3,
+     "b_better": 11,
+     "tie": 11,
+     "sign_test_p": 0.057
+    },
+    "rrf_fulltext+vector_label vs fulltext": {
+     "a_better": 11,
+     "b_better": 0,
+     "tie": 14,
+     "sign_test_p": 0.001
+    },
+    "weighted_fulltext+vector_label vs fulltext": {
+     "a_better": 11,
+     "b_better": 0,
+     "tie": 14,
+     "sign_test_p": 0.001
+    },
+    "rrf_fulltext+vector_label vs vector_label": {
+     "a_better": 3,
+     "b_better": 2,
+     "tie": 20,
+     "sign_test_p": 1.0
+    },
+    "weighted_fulltext+vector_label vs vector_label": {
+     "a_better": 3,
+     "b_better": 2,
+     "tie": 20,
+     "sign_test_p": 1.0
+    }
+   }
+  },
+  "passages": {
+   "fulltext": {
+    "all_in_scope": {
+     "mrr": 0.413,
+     "recall@1": 0.173,
+     "recall@3": 0.373,
+     "recall@5": 0.373,
+     "hit@1": 0.36,
+     "hit@3": 0.48,
+     "hit@5": 0.48,
+     "n": 25
+    },
+    "overlap": {
+     "mrr": 0.7,
+     "recall@1": 0.317,
+     "recall@3": 0.733,
+     "recall@5": 0.733,
+     "hit@1": 0.6,
+     "hit@3": 0.8,
+     "hit@5": 0.8,
+     "n": 10
+    },
+    "paraphrase": {
+     "mrr": 0.3,
+     "recall@1": 0.117,
+     "recall@3": 0.15,
+     "recall@5": 0.15,
+     "hit@1": 0.3,
+     "hit@3": 0.3,
+     "hit@5": 0.3,
+     "n": 10
+    },
+    "english_mixed": {
+     "mrr": 0.067,
+     "recall@1": 0.0,
+     "recall@3": 0.1,
+     "recall@5": 0.1,
+     "hit@1": 0.0,
+     "hit@3": 0.2,
+     "hit@5": 0.2,
+     "n": 5
+    }
+   },
+   "vector": {
+    "all_in_scope": {
+     "mrr": 0.689,
+     "recall@1": 0.32,
+     "recall@3": 0.693,
+     "recall@5": 0.847,
+     "hit@1": 0.52,
+     "hit@3": 0.8,
+     "hit@5": 0.92,
+     "n": 25
+    },
+    "overlap": {
+     "mrr": 0.82,
+     "recall@1": 0.433,
+     "recall@3": 0.833,
+     "recall@5": 0.933,
+     "hit@1": 0.7,
+     "hit@3": 0.9,
+     "hit@5": 1.0,
+     "n": 10
+    },
+    "paraphrase": {
+     "mrr": 0.614,
+     "recall@1": 0.217,
+     "recall@3": 0.65,
+     "recall@5": 0.833,
+     "hit@1": 0.4,
+     "hit@3": 0.8,
+     "hit@5": 0.9,
+     "n": 10
+    },
+    "english_mixed": {
+     "mrr": 0.579,
+     "recall@1": 0.3,
+     "recall@3": 0.5,
+     "recall@5": 0.7,
+     "hit@1": 0.4,
+     "hit@3": 0.6,
+     "hit@5": 0.8,
+     "n": 5
+    }
+   },
+   "vector_instruction": {
+    "all_in_scope": {
+     "mrr": 0.718,
+     "recall@1": 0.387,
+     "recall@3": 0.673,
+     "recall@5": 0.847,
+     "hit@1": 0.6,
+     "hit@3": 0.76,
+     "hit@5": 0.92,
+     "n": 25
+    },
+    "overlap": {
+     "mrr": 0.87,
+     "recall@1": 0.533,
+     "recall@3": 0.833,
+     "recall@5": 0.933,
+     "hit@1": 0.8,
+     "hit@3": 0.9,
+     "hit@5": 1.0,
+     "n": 10
+    },
+    "paraphrase": {
+     "mrr": 0.598,
+     "recall@1": 0.233,
+     "recall@3": 0.6,
+     "recall@5": 0.833,
+     "hit@1": 0.4,
+     "hit@3": 0.7,
+     "hit@5": 0.9,
+     "n": 10
+    },
+    "english_mixed": {
+     "mrr": 0.655,
+     "recall@1": 0.4,
+     "recall@3": 0.5,
+     "recall@5": 0.7,
+     "hit@1": 0.6,
+     "hit@3": 0.6,
+     "hit@5": 0.8,
+     "n": 5
+    }
+   },
+   "rrf_fulltext+vector": {
+    "all_in_scope": {
+     "mrr": 0.729,
+     "recall@1": 0.347,
+     "recall@3": 0.713,
+     "recall@5": 0.847,
+     "hit@1": 0.6,
+     "hit@3": 0.8,
+     "hit@5": 0.92,
+     "n": 25
+    },
+    "overlap": {
+     "mrr": 0.87,
+     "recall@1": 0.467,
+     "recall@3": 0.833,
+     "recall@5": 0.933,
+     "hit@1": 0.8,
+     "hit@3": 0.9,
+     "hit@5": 1.0,
+     "n": 10
+    },
+    "paraphrase": {
+     "mrr": 0.714,
+     "recall@1": 0.3,
+     "recall@3": 0.7,
+     "recall@5": 0.833,
+     "hit@1": 0.6,
+     "hit@3": 0.8,
+     "hit@5": 0.9,
+     "n": 10
+    },
+    "english_mixed": {
+     "mrr": 0.479,
+     "recall@1": 0.2,
+     "recall@3": 0.5,
+     "recall@5": 0.7,
+     "hit@1": 0.2,
+     "hit@3": 0.6,
+     "hit@5": 0.8,
+     "n": 5
+    }
+   },
+   "rrf_fulltext+vector_instruction": {
+    "all_in_scope": {
+     "mrr": 0.745,
+     "recall@1": 0.393,
+     "recall@3": 0.687,
+     "recall@5": 0.847,
+     "hit@1": 0.64,
+     "hit@3": 0.76,
+     "hit@5": 0.92,
+     "n": 25
+    },
+    "overlap": {
+     "mrr": 0.92,
+     "recall@1": 0.567,
+     "recall@3": 0.833,
+     "recall@5": 0.933,
+     "hit@1": 0.9,
+     "hit@3": 0.9,
+     "hit@5": 1.0,
+     "n": 10
+    },
+    "paraphrase": {
+     "mrr": 0.664,
+     "recall@1": 0.267,
+     "recall@3": 0.633,
+     "recall@5": 0.833,
+     "hit@1": 0.5,
+     "hit@3": 0.7,
+     "hit@5": 0.9,
+     "n": 10
+    },
+    "english_mixed": {
+     "mrr": 0.555,
+     "recall@1": 0.3,
+     "recall@3": 0.5,
+     "recall@5": 0.7,
+     "hit@1": 0.4,
+     "hit@3": 0.6,
+     "hit@5": 0.8,
+     "n": 5
+    }
+   },
+   "weighted_fulltext+vector": {
+    "all_in_scope": {
+     "mrr": 0.769,
+     "recall@1": 0.407,
+     "recall@3": 0.713,
+     "recall@5": 0.847,
+     "hit@1": 0.68,
+     "hit@3": 0.8,
+     "hit@5": 0.92,
+     "n": 25
+    },
+    "overlap": {
+     "mrr": 0.92,
+     "recall@1": 0.567,
+     "recall@3": 0.833,
+     "recall@5": 0.933,
+     "hit@1": 0.9,
+     "hit@3": 0.9,
+     "hit@5": 1.0,
+     "n": 10
+    },
+    "paraphrase": {
+     "mrr": 0.714,
+     "recall@1": 0.3,
+     "recall@3": 0.7,
+     "recall@5": 0.833,
+     "hit@1": 0.6,
+     "hit@3": 0.8,
+     "hit@5": 0.9,
+     "n": 10
+    },
+    "english_mixed": {
+     "mrr": 0.579,
+     "recall@1": 0.3,
+     "recall@3": 0.5,
+     "recall@5": 0.7,
+     "hit@1": 0.4,
+     "hit@3": 0.6,
+     "hit@5": 0.8,
+     "n": 5
+    }
+   },
+   "paired_first_gold_rank": {
+    "fulltext vs vector": {
+     "a_better": 4,
+     "b_better": 16,
+     "tie": 5,
+     "sign_test_p": 0.012
+    },
+    "rrf_fulltext+vector vs fulltext": {
+     "a_better": 15,
+     "b_better": 0,
+     "tie": 10,
+     "sign_test_p": 0.0
+    },
+    "rrf_fulltext+vector_instruction vs fulltext": {
+     "a_better": 16,
+     "b_better": 0,
+     "tie": 9,
+     "sign_test_p": 0.0
+    },
+    "weighted_fulltext+vector vs fulltext": {
+     "a_better": 16,
+     "b_better": 0,
+     "tie": 9,
+     "sign_test_p": 0.0
+    },
+    "rrf_fulltext+vector vs vector": {
+     "a_better": 4,
+     "b_better": 2,
+     "tie": 19,
+     "sign_test_p": 0.688
+    },
+    "rrf_fulltext+vector_instruction vs vector": {
+     "a_better": 7,
+     "b_better": 5,
+     "tie": 13,
+     "sign_test_p": 0.774
+    },
+    "weighted_fulltext+vector vs vector": {
+     "a_better": 4,
+     "b_better": 0,
+     "tie": 21,
+     "sign_test_p": 0.125
+    }
+   }
+  }
+ },
+ "out_of_scope_thresholds": {
+  "concepts": {
+   "fulltext": [
+    {
+     "threshold": 0.0,
+     "oos_false_positive_rate": 0.4,
+     "in_scope_abstain_rate": 0.24
+    },
+    {
+     "threshold": 0.5,
+     "oos_false_positive_rate": 0.4,
+     "in_scope_abstain_rate": 0.24
+    },
+    {
+     "threshold": 1.0,
+     "oos_false_positive_rate": 0.4,
+     "in_scope_abstain_rate": 0.24
+    },
+    {
+     "threshold": 1.5,
+     "oos_false_positive_rate": 0.0,
+     "in_scope_abstain_rate": 0.52
+    },
+    {
+     "threshold": 2.0,
+     "oos_false_positive_rate": 0.0,
+     "in_scope_abstain_rate": 0.6
+    }
+   ],
+   "vector_label": [
+    {
+     "threshold": 0.3,
+     "oos_false_positive_rate": 1.0,
+     "in_scope_abstain_rate": 0.0
+    },
+    {
+     "threshold": 0.4,
+     "oos_false_positive_rate": 0.8,
+     "in_scope_abstain_rate": 0.0
+    },
+    {
+     "threshold": 0.5,
+     "oos_false_positive_rate": 0.4,
+     "in_scope_abstain_rate": 0.16
+    },
+    {
+     "threshold": 0.6,
+     "oos_false_positive_rate": 0.0,
+     "in_scope_abstain_rate": 0.48
+    },
+    {
+     "threshold": 0.7,
+     "oos_false_positive_rate": 0.0,
+     "in_scope_abstain_rate": 0.84
+    }
+   ],
+   "hybrid (fulltext any hit OR vector top >= t)": [
+    {
+     "threshold": 0.3,
+     "oos_false_positive_rate": 1.0,
+     "in_scope_abstain_rate": 0.0
+    },
+    {
+     "threshold": 0.4,
+     "oos_false_positive_rate": 0.8,
+     "in_scope_abstain_rate": 0.0
+    },
+    {
+     "threshold": 0.5,
+     "oos_false_positive_rate": 0.4,
+     "in_scope_abstain_rate": 0.08
+    },
+    {
+     "threshold": 0.6,
+     "oos_false_positive_rate": 0.4,
+     "in_scope_abstain_rate": 0.16
+    },
+    {
+     "threshold": 0.7,
+     "oos_false_positive_rate": 0.4,
+     "in_scope_abstain_rate": 0.24
+    }
+   ]
+  },
+  "passages": {
+   "fulltext": [
+    {
+     "threshold": 0.0,
+     "oos_false_positive_rate": 0.0,
+     "in_scope_abstain_rate": 0.48
+    },
+    {
+     "threshold": 0.5,
+     "oos_false_positive_rate": 0.0,
+     "in_scope_abstain_rate": 0.48
+    },
+    {
+     "threshold": 1.0,
+     "oos_false_positive_rate": 0.0,
+     "in_scope_abstain_rate": 0.6
+    },
+    {
+     "threshold": 1.5,
+     "oos_false_positive_rate": 0.0,
+     "in_scope_abstain_rate": 0.88
+    },
+    {
+     "threshold": 2.0,
+     "oos_false_positive_rate": 0.0,
+     "in_scope_abstain_rate": 0.88
+    }
+   ],
+   "vector": [
+    {
+     "threshold": 0.3,
+     "oos_false_positive_rate": 1.0,
+     "in_scope_abstain_rate": 0.0
+    },
+    {
+     "threshold": 0.4,
+     "oos_false_positive_rate": 0.8,
+     "in_scope_abstain_rate": 0.0
+    },
+    {
+     "threshold": 0.5,
+     "oos_false_positive_rate": 0.4,
+     "in_scope_abstain_rate": 0.16
+    },
+    {
+     "threshold": 0.6,
+     "oos_false_positive_rate": 0.0,
+     "in_scope_abstain_rate": 0.56
+    },
+    {
+     "threshold": 0.7,
+     "oos_false_positive_rate": 0.0,
+     "in_scope_abstain_rate": 0.92
+    }
+   ],
+   "hybrid (fulltext any hit OR vector top >= t)": [
+    {
+     "threshold": 0.3,
+     "oos_false_positive_rate": 1.0,
+     "in_scope_abstain_rate": 0.0
+    },
+    {
+     "threshold": 0.4,
+     "oos_false_positive_rate": 0.8,
+     "in_scope_abstain_rate": 0.0
+    },
+    {
+     "threshold": 0.5,
+     "oos_false_positive_rate": 0.4,
+     "in_scope_abstain_rate": 0.16
+    },
+    {
+     "threshold": 0.6,
+     "oos_false_positive_rate": 0.0,
+     "in_scope_abstain_rate": 0.32
+    },
+    {
+     "threshold": 0.7,
+     "oos_false_positive_rate": 0.0,
+     "in_scope_abstain_rate": 0.48
+    }
+   ]
+  }
+ },
+ "top_score_by_category": {
+  "concepts": {
+   "fulltext": {
+    "overlap": [
+     2.401,
+     4.992,
+     4.374,
+     1.629,
+     5.771,
+     4.091,
+     2.401,
+     3.586,
+     3.013,
+     6.241
+    ],
+    "paraphrase": [
+     1.105,
+     0.0,
+     1.236,
+     1.077,
+     1.077,
+     0.0,
+     0.0,
+     0.0,
+     1.077,
+     1.314
+    ],
+    "english_mixed": [
+     3.711,
+     1.105,
+     1.629,
+     0.0,
+     0.0
+    ],
+    "out_of_scope": [
+     1.077,
+     0.0,
+     1.077,
+     0.0,
+     0.0
+    ]
+   },
+   "vector_label": {
+    "overlap": [
+     0.695,
+     0.682,
+     0.649,
+     0.589,
+     0.814,
+     0.6,
+     0.69,
+     0.708,
+     0.738,
+     0.769
+    ],
+    "paraphrase": [
+     0.612,
+     0.492,
+     0.496,
+     0.499,
+     0.634,
+     0.538,
+     0.601,
+     0.55,
+     0.537,
+     0.569
+    ],
+    "english_mixed": [
+     0.694,
+     0.55,
+     0.568,
+     0.496,
+     0.699
+    ],
+    "out_of_scope": [
+     0.523,
+     0.395,
+     0.59,
+     0.403,
+     0.455
+    ]
+   }
+  },
+  "passages": {
+   "fulltext": {
+    "overlap": [
+     1.083,
+     0.0,
+     1.465,
+     0.579,
+     1.018,
+     3.21,
+     1.12,
+     3.327,
+     1.12,
+     6.048
+    ],
+    "paraphrase": [
+     0.84,
+     1.25,
+     1.083,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "english_mixed": [
+     0.0,
+     0.0,
+     0.579,
+     0.0,
+     0.0
+    ],
+    "out_of_scope": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "vector": {
+    "overlap": [
+     0.67,
+     0.579,
+     0.69,
+     0.674,
+     0.69,
+     0.608,
+     0.547,
+     0.71,
+     0.515,
+     0.797
+    ],
+    "paraphrase": [
+     0.56,
+     0.566,
+     0.548,
+     0.545,
+     0.615,
+     0.489,
+     0.608,
+     0.563,
+     0.591,
+     0.624
+    ],
+    "english_mixed": [
+     0.448,
+     0.473,
+     0.561,
+     0.471,
+     0.652
+    ],
+    "out_of_scope": [
+     0.503,
+     0.45,
+     0.541,
+     0.369,
+     0.481
+    ]
+   }
+  }
+ },
+ "latency": {
+  "ft_resolve_concepts": {
+   "p50_ms": 1.276,
+   "p95_ms": 1.807,
+   "n": 30
+  },
+  "ft_search_passages": {
+   "p50_ms": 0.919,
+   "p95_ms": 1.54,
+   "n": 30
+  },
+  "query_embed": {
+   "p50_ms": 0.946,
+   "p95_ms": 1.012,
+   "n": 30
+  },
+  "query_embed_with_instruction": {
+   "p50_ms": 1.3,
+   "p95_ms": 1.41,
+   "n": 30
+  },
+  "vector_scan_concepts": {
+   "p50_ms": 0.021,
+   "p95_ms": 0.034,
+   "n": 30
+  },
+  "vector_scan_passages": {
+   "p50_ms": 0.007,
+   "p95_ms": 0.009,
+   "n": 30
+  },
+  "rrf_fusion": {
+   "p50_ms": 0.012,
+   "p95_ms": 0.021,
+   "n": 30
+  }
+ },
+ "per_question": [
+  {
+   "id": "q01",
+   "category": "overlap",
+   "text": "晚上老是睡不着",
+   "gold_concepts": [
+    "metric/sleep-onset-latency"
+   ],
+   "gold_passages": [
+    "psg-clm-0030",
+    "psg-clm-0033",
+    "psg-clm-0031"
+   ],
+   "lexical_overlap": {
+    "alias_substring_concepts": [
+     "metric/sleep-onset-latency"
+    ],
+    "shared_bigrams_with_any_label": [
+     "不着",
+     "晚上",
+     "睡不"
+    ]
+   },
+   "concepts": {
+    "fulltext": [
+     [
+      "metric/sleep-onset-latency",
+      2.4009
+     ],
+     [
+      "behavior/late-vigorous-training",
+      1.4255
+     ],
+     [
+      "behavior/caffeine-late",
+      0.9098
+     ]
+    ],
+    "vector_label": [
+     [
+      "state/sleep-debt",
+      0.6948
+     ],
+     [
+      "intervention/sleep-extension",
+      0.6747
+     ],
+     [
+      "metric/sleep-onset-latency",
+      0.6328
+     ],
+     [
+      "metric/sleep-duration",
+      0.6215
+     ],
+     [
+      "goal/sleep-quality",
+      0.6175
+     ]
+    ],
+    "vector_def": [
+     [
+      "state/sleep-debt",
+      0.6395
+     ],
+     [
+      "goal/sleep-quality",
+      0.6286
+     ],
+     [
+      "intervention/sleep-extension",
+      0.6224
+     ],
+     [
+      "behavior/caffeine-late",
+      0.5796
+     ],
+     [
+      "behavior/alcohol-evening",
+      0.5734
+     ]
+    ],
+    "rrf_fulltext+vector_label": [
+     [
+      "metric/sleep-onset-latency",
+      0.0323
+     ],
+     [
+      "behavior/late-vigorous-training",
+      0.0308
+     ],
+     [
+      "behavior/caffeine-late",
+      0.0304
+     ],
+     [
+      "state/sleep-debt",
+      0.0164
+     ],
+     [
+      "intervention/sleep-extension",
+      0.0161
+     ]
+    ],
+    "weighted_fulltext+vector_label": [
+     [
+      "metric/sleep-onset-latency",
+      0.9358
+     ],
+     [
+      "behavior/late-vigorous-training",
+      0.633
+     ],
+     [
+      "behavior/caffeine-late",
+      0.5158
+     ],
+     [
+      "state/sleep-debt",
+      0.5
+     ],
+     [
+      "intervention/sleep-extension",
+      0.4791
+     ]
+    ]
+   },
+   "passages": {
+    "fulltext": [
+     [
+      "psg-clm-0031",
+      1.083
+     ]
+    ],
+    "vector": [
+     [
+      "psg-clm-0020",
+      0.6701
+     ],
+     [
+      "psg-clm-0031",
+      0.632
+     ],
+     [
+      "psg-clm-0032",
+      0.5994
+     ],
+     [
+      "psg-clm-0024",
+      0.5673
+     ],
+     [
+      "psg-clm-0001",
+      0.5647
+     ]
+    ],
+    "vector_instruction": [
+     [
+      "psg-clm-0020",
+      0.6355
+     ],
+     [
+      "psg-clm-0031",
+      0.6285
+     ],
+     [
+      "psg-clm-0032",
+      0.5989
+     ],
+     [
+      "psg-clm-0024",
+      0.5929
+     ],
+     [
+      "psg-clm-0001",
+      0.568
+     ]
+    ],
+    "rrf_fulltext+vector": [
+     [
+      "psg-clm-0031",
+      0.0325
+     ],
+     [
+      "psg-clm-0020",
+      0.0164
+     ],
+     [
+      "psg-clm-0032",
+      0.0159
+     ],
+     [
+      "psg-clm-0024",
+      0.0156
+     ],
+     [
+      "psg-clm-0001",
+      0.0154
+     ]
+    ],
+    "rrf_fulltext+vector_instruction": [
+     [
+      "psg-clm-0031",
+      0.0325
+     ],
+     [
+      "psg-clm-0020",
+      0.0164
+     ],
+     [
+      "psg-clm-0032",
+      0.0159
+     ],
+     [
+      "psg-clm-0024",
+      0.0156
+     ],
+     [
+      "psg-clm-0001",
+      0.0154
+     ]
+    ],
+    "weighted_fulltext+vector": [
+     [
+      "psg-clm-0031",
+      0.9549
+     ],
+     [
+      "psg-clm-0020",
+      0.5
+     ],
+     [
+      "psg-clm-0032",
+      0.4165
+     ],
+     [
+      "psg-clm-0024",
+      0.3784
+     ],
+     [
+      "psg-clm-0001",
+      0.3754
+     ]
+    ]
+   },
+   "first_gold_rank": {
+    "concepts": {
+     "fulltext": 1,
+     "vector_label": 3,
+     "vector_def": 13,
+     "rrf_fulltext+vector_label": 1,
+     "weighted_fulltext+vector_label": 1
+    },
+    "passages": {
+     "fulltext": 1,
+     "vector": 2,
+     "vector_instruction": 2,
+     "rrf_fulltext+vector": 1,
+     "rrf_fulltext+vector_instruction": 1,
+     "weighted_fulltext+vector": 1
+    }
+   }
+  },
+  {
+   "id": "q02",
+   "category": "overlap",
+   "text": "最近心率变异降了是不是练多了",
+   "gold_concepts": [
+    "metric/hrv-nightly",
+    "state/hrv-below-baseline",
+    "state/load-increase"
+   ],
+   "gold_passages": [
+    "psg-clm-0021",
+    "psg-clm-0023"
+   ],
+   "lexical_overlap": {
+    "alias_substring_concepts": [
+     "metric/hrv-nightly",
+     "state/load-increase"
+    ],
+    "shared_bigrams_with_any_label": [
+     "变异",
+     "多了",
+     "心率",
+     "率变",
+     "练多"
+    ]
+   },
+   "concepts": {
+    "fulltext": [
+     [
+      "metric/hrv-nightly",
+      4.9922
+     ],
+     [
+      "state/load-increase",
+      2.8041
+     ],
+     [
+      "metric/resting-hr",
+      1.5545
+     ]
+    ],
+    "vector_label": [
+     [
+      "metric/hrv-nightly",
+      0.6823
+     ],
+     [
+      "state/load-increase",
+      0.6351
+     ],
+     [
+      "metric/resting-hr",
+      0.6268
+     ],
+     [
+      "intervention/reduce-intensity",
+      0.595
+     ],
+     [
+      "state/exercise-symptoms",
+      0.5695
+     ]
+    ],
+    "vector_def": [
+     [
+      "state/exercise-symptoms",
+      0.6099
+     ],
+     [
+      "metric/hrv-nightly",
+      0.5696
+     ],
+     [
+      "state/load-increase",
+      0.564
+     ],
+     [
+      "metric/resting-hr",
+      0.5374
+     ],
+     [
+      "intervention/reduce-intensity",
+      0.5225
+     ]
+    ],
+    "rrf_fulltext+vector_label": [
+     [
+      "metric/hrv-nightly",
+      0.0328
+     ],
+     [
+      "state/load-increase",
+      0.0323
+     ],
+     [
+      "metric/resting-hr",
+      0.0317
+     ],
+     [
+      "intervention/reduce-intensity",
+      0.0156
+     ],
+     [
+      "state/exercise-symptoms",
+      0.0154
+     ]
+    ],
+    "weighted_fulltext+vector_label": [
+     [
+      "metric/hrv-nightly",
+      1.0
+     ],
+     [
+      "state/load-increase",
+      0.7194
+     ],
+     [
+      "metric/resting-hr",
+      0.5835
+     ],
+     [
+      "intervention/reduce-intensity",
+      0.3863
+     ],
+     [
+      "state/exercise-symptoms",
+      0.3532
+     ]
+    ]
+   },
+   "passages": {
+    "fulltext": [],
+    "vector": [
+     [
+      "psg-clm-0021",
+      0.5794
+     ],
+     [
+      "psg-clm-0023",
+      0.5493
+     ],
+     [
+      "psg-clm-0012",
+      0.5439
+     ],
+     [
+      "psg-clm-0033",
+      0.5426
+     ],
+     [
+      "psg-clm-0005",
+      0.5223
+     ]
+    ],
+    "vector_instruction": [
+     [
+      "psg-clm-0021",
+      0.5546
+     ],
+     [
+      "psg-clm-0033",
+      0.5278
+     ],
+     [
+      "psg-clm-0023",
+      0.5119
+     ],
+     [
+      "psg-clm-0005",
+      0.5117
+     ],
+     [
+      "psg-clm-0004",
+      0.5031
+     ]
+    ],
+    "rrf_fulltext+vector": [
+     [
+      "psg-clm-0021",
+      0.0164
+     ],
+     [
+      "psg-clm-0023",
+      0.0161
+     ],
+     [
+      "psg-clm-0012",
+      0.0159
+     ],
+     [
+      "psg-clm-0033",
+      0.0156
+     ],
+     [
+      "psg-clm-0005",
+      0.0154
+     ]
+    ],
+    "rrf_fulltext+vector_instruction": [
+     [
+      "psg-clm-0021",
+      0.0164
+     ],
+     [
+      "psg-clm-0033",
+      0.0161
+     ],
+     [
+      "psg-clm-0023",
+      0.0159
+     ],
+     [
+      "psg-clm-0005",
+      0.0156
+     ],
+     [
+      "psg-clm-0004",
+      0.0154
+     ]
+    ],
+    "weighted_fulltext+vector": [
+     [
+      "psg-clm-0021",
+      0.5
+     ],
+     [
+      "psg-clm-0023",
+      0.3973
+     ],
+     [
+      "psg-clm-0012",
+      0.3788
+     ],
+     [
+      "psg-clm-0033",
+      0.3743
+     ],
+     [
+      "psg-clm-0005",
+      0.3054
+     ]
+    ]
+   },
+   "first_gold_rank": {
+    "concepts": {
+     "fulltext": 1,
+     "vector_label": 1,
+     "vector_def": 2,
+     "rrf_fulltext+vector_label": 1,
+     "weighted_fulltext+vector_label": 1
+    },
+    "passages": {
+     "fulltext": null,
+     "vector": 1,
+     "vector_instruction": 1,
+     "rrf_fulltext+vector": 1,
+     "rrf_fulltext+vector_instruction": 1,
+     "weighted_fulltext+vector": 1
+    }
+   }
+  },
+  {
+   "id": "q03",
+   "category": "overlap",
+   "text": "喝咖啡会影响睡眠质量吗",
+   "gold_concepts": [
+    "behavior/caffeine-late",
+    "goal/sleep-quality"
+   ],
+   "gold_passages": [
+    "psg-clm-0030",
+    "psg-clm-0031"
+   ],
+   "lexical_overlap": {
+    "alias_substring_concepts": [
+     "behavior/caffeine-late",
+     "goal/sleep-quality"
+    ],
+    "shared_bigrams_with_any_label": [
+     "咖啡",
+     "喝咖",
+     "眠质",
+     "睡眠",
+     "质量"
+    ]
+   },
+   "concepts": {
+    "fulltext": [
+     [
+      "goal/sleep-quality",
+      4.3739
+     ],
+     [
+      "behavior/caffeine-late",
+      3.1911
+     ],
+     [
+      "intervention/caffeine-cutoff",
+      2.663
+     ],
+     [
+      "state/sleep-debt",
+      1.1976
+     ],
+     [
+      "metric/sleep-duration",
+      1.1646
+     ]
+    ],
+    "vector_label": [
+     [
+      "behavior/caffeine-late",
+      0.6493
+     ],
+     [
+      "goal/sleep-quality",
+      0.6298
+     ],
+     [
+      "metric/sleep-duration",
+      0.5672
+     ],
+     [
+      "intervention/caffeine-cutoff",
+      0.5667
+     ],
+     [
+      "intervention/sleep-extension",
+      0.5494
+     ]
+    ],
+    "vector_def": [
+     [
+      "behavior/caffeine-late",
+      0.6596
+     ],
+     [
+      "goal/sleep-quality",
+      0.595
+     ],
+     [
+      "intervention/sleep-extension",
+      0.5643
+     ],
+     [
+      "state/sleep-debt",
+      0.5633
+     ],
+     [
+      "intervention/caffeine-cutoff",
+      0.5419
+     ]
+    ],
+    "rrf_fulltext+vector_label": [
+     [
+      "goal/sleep-quality",
+      0.0325
+     ],
+     [
+      "behavior/caffeine-late",
+      0.0325
+     ],
+     [
+      "intervention/caffeine-cutoff",
+      0.0315
+     ],
+     [
+      "metric/sleep-duration",
+      0.0313
+     ],
+     [
+      "state/sleep-debt",
+      0.0308
+     ]
+    ],
+    "weighted_fulltext+vector_label": [
+     [
+      "goal/sleep-quality",
+      0.98
+     ],
+     [
+      "behavior/caffeine-late",
+      0.8648
+     ],
+     [
+      "intervention/caffeine-cutoff",
+      0.7195
+     ],
+     [
+      "metric/sleep-duration",
+      0.5487
+     ],
+     [
+      "intervention/sleep-extension",
+      0.512
+     ]
+    ]
+   },
+   "passages": {
+    "fulltext": [
+     [
+      "psg-clm-0031",
+      1.4645
+     ],
+     [
+      "psg-clm-0030",
+      1.0122
+     ],
+     [
+      "psg-clm-0024",
+      0.8515
+     ],
+     [
+      "psg-clm-0020",
+      0.7881
+     ],
+     [
+      "psg-clm-0032",
+      0.6972
+     ]
+    ],
+    "vector": [
+     [
+      "psg-clm-0030",
+      0.6896
+     ],
+     [
+      "psg-clm-0031",
+      0.6634
+     ],
+     [
+      "psg-clm-0032",
+      0.559
+     ],
+     [
+      "psg-clm-0020",
+      0.5551
+     ],
+     [
+      "psg-clm-0022",
+      0.497
+     ]
+    ],
+    "vector_instruction": [
+     [
+      "psg-clm-0030",
+      0.6755
+     ],
+     [
+      "psg-clm-0031",
+      0.6571
+     ],
+     [
+      "psg-clm-0032",
+      0.5445
+     ],
+     [
+      "psg-clm-0020",
+      0.517
+     ],
+     [
+      "psg-clm-0001",
+      0.4938
+     ]
+    ],
+    "rrf_fulltext+vector": [
+     [
+      "psg-clm-0031",
+      0.0325
+     ],
+     [
+      "psg-clm-0030",
+      0.0325
+     ],
+     [
+      "psg-clm-0032",
+      0.0313
+     ],
+     [
+      "psg-clm-0020",
+      0.0312
+     ],
+     [
+      "psg-clm-0024",
+      0.0308
+     ]
+    ],
+    "rrf_fulltext+vector_instruction": [
+     [
+      "psg-clm-0031",
+      0.0325
+     ],
+     [
+      "psg-clm-0030",
+      0.0325
+     ],
+     [
+      "psg-clm-0032",
+      0.0313
+     ],
+     [
+      "psg-clm-0020",
+      0.0312
+     ],
+     [
+      "psg-clm-0024",
+      0.031
+     ]
+    ],
+    "weighted_fulltext+vector": [
+     [
+      "psg-clm-0031",
+      0.9647
+     ],
+     [
+      "psg-clm-0030",
+      0.8456
+     ],
+     [
+      "psg-clm-0020",
+      0.5879
+     ],
+     [
+      "psg-clm-0032",
+      0.5621
+     ],
+     [
+      "psg-clm-0024",
+      0.5211
+     ]
+    ]
+   },
+   "first_gold_rank": {
+    "concepts": {
+     "fulltext": 1,
+     "vector_label": 1,
+     "vector_def": 1,
+     "rrf_fulltext+vector_label": 1,
+     "weighted_fulltext+vector_label": 1
+    },
+    "passages": {
+     "fulltext": 1,
+     "vector": 1,
+     "vector_instruction": 1,
+     "rrf_fulltext+vector": 1,
+     "rrf_fulltext+vector_instruction": 1,
+     "weighted_fulltext+vector": 1
+    }
+   }
+  },
+  {
+   "id": "q04",
+   "category": "overlap",
+   "text": "喝酒以后 HRV 会变低吗",
+   "gold_concepts": [
+    "behavior/alcohol-evening",
+    "metric/hrv-nightly",
+    "state/hrv-below-baseline"
+   ],
+   "gold_passages": [
+    "psg-clm-0022"
+   ],
+   "lexical_overlap": {
+    "alias_substring_concepts": [
+     "behavior/alcohol-evening",
+     "intervention/hrv-guided-training",
+     "metric/hrv-nightly",
+     "state/hrv-below-baseline"
+    ],
+    "shared_bigrams_with_any_label": [
+     "喝酒"
+    ]
+   },
+   "concepts": {
+    "fulltext": [
+     [
+      "state/hrv-below-baseline",
+      1.6294
+     ],
+     [
+      "behavior/alcohol-evening",
+      1.6196
+     ],
+     [
+      "intervention/hrv-guided-training",
+      1.4838
+     ],
+     [
+      "metric/hrv-nightly",
+      1.2499
+     ]
+    ],
+    "vector_label": [
+     [
+      "state/hrv-below-baseline",
+      0.5886
+     ],
+     [
+      "behavior/alcohol-evening",
+      0.5635
+     ],
+     [
+      "behavior/caffeine-late",
+      0.4648
+     ],
+     [
+      "metric/rpe",
+      0.4587
+     ],
+     [
+      "intervention/reduce-intensity",
+      0.449
+     ]
+    ],
+    "vector_def": [
+     [
+      "state/hrv-below-baseline",
+      0.5386
+     ],
+     [
+      "intervention/reduce-intensity",
+      0.517
+     ],
+     [
+      "behavior/alcohol-evening",
+      0.5024
+     ],
+     [
+      "intervention/gradual-progression",
+      0.4667
+     ],
+     [
+      "behavior/caffeine-late",
+      0.4422
+     ]
+    ],
+    "rrf_fulltext+vector_label": [
+     [
+      "state/hrv-below-baseline",
+      0.0328
+     ],
+     [
+      "behavior/alcohol-evening",
+      0.0323
+     ],
+     [
+      "metric/hrv-nightly",
+      0.0297
+     ],
+     [
+      "intervention/hrv-guided-training",
+      0.0278
+     ],
+     [
+      "behavior/caffeine-late",
+      0.0159
+     ]
+    ],
+    "weighted_fulltext+vector_label": [
+     [
+      "state/hrv-below-baseline",
+      1.0
+     ],
+     [
+      "behavior/alcohol-evening",
+      0.9553
+     ],
+     [
+      "metric/hrv-nightly",
+      0.5914
+     ],
+     [
+      "intervention/hrv-guided-training",
+      0.5063
+     ],
+     [
+      "behavior/caffeine-late",
+      0.2937
+     ]
+    ]
+   },
+   "passages": {
+    "fulltext": [
+     [
+      "psg-clm-0020",
+      0.5791
+     ],
+     [
+      "psg-clm-0022",
+      0.5791
+     ],
+     [
+      "psg-clm-0021",
+      0.5122
+     ],
+     [
+      "psg-clm-0005",
+      0.4592
+     ],
+     [
+      "psg-clm-0003",
+      0.4514
+     ]
+    ],
+    "vector": [
+     [
+      "psg-clm-0022",
+      0.674
+     ],
+     [
+      "psg-clm-0020",
+      0.5476
+     ],
+     [
+      "psg-clm-0021",
+      0.5411
+     ],
+     [
+      "psg-clm-0030",
+      0.4862
+     ],
+     [
+      "psg-clm-0031",
+      0.4647
+     ]
+    ],
+    "vector_instruction": [
+     [
+      "psg-clm-0022",
+      0.6594
+     ],
+     [
+      "psg-clm-0021",
+      0.5234
+     ],
+     [
+      "psg-clm-0020",
+      0.5202
+     ],
+     [
+      "psg-clm-0030",
+      0.4718
+     ],
+     [
+      "psg-clm-0031",
+      0.4684
+     ]
+    ],
+    "rrf_fulltext+vector": [
+     [
+      "psg-clm-0020",
+      0.0325
+     ],
+     [
+      "psg-clm-0022",
+      0.0325
+     ],
+     [
+      "psg-clm-0021",
+      0.0317
+     ],
+     [
+      "psg-clm-0005",
+      0.0308
+     ],
+     [
+      "psg-clm-0003",
+      0.0301
+     ]
+    ],
+    "rrf_fulltext+vector_instruction": [
+     [
+      "psg-clm-0022",
+      0.0325
+     ],
+     [
+      "psg-clm-0020",
+      0.0323
+     ],
+     [
+      "psg-clm-0021",
+      0.032
+     ],
+     [
+      "psg-clm-0005",
+      0.0308
+     ],
+     [
+      "psg-clm-0003",
+      0.0303
+     ]
+    ],
+    "weighted_fulltext+vector": [
+     [
+      "psg-clm-0022",
+      1.0
+     ],
+     [
+      "psg-clm-0020",
+      0.8094
+     ],
+     [
+      "psg-clm-0021",
+      0.7419
+     ],
+     [
+      "psg-clm-0005",
+      0.56
+     ],
+     [
+      "psg-clm-0003",
+      0.502
+     ]
+    ]
+   },
+   "first_gold_rank": {
+    "concepts": {
+     "fulltext": 1,
+     "vector_label": 1,
+     "vector_def": 1,
+     "rrf_fulltext+vector_label": 1,
+     "weighted_fulltext+vector_label": 1
+    },
+    "passages": {
+     "fulltext": 2,
+     "vector": 1,
+     "vector_instruction": 1,
+     "rrf_fulltext+vector": 2,
+     "rrf_fulltext+vector_instruction": 1,
+     "weighted_fulltext+vector": 1
+    }
+   }
+  },
+  {
+   "id": "q05",
+   "category": "overlap",
+   "text": "每周运动多少才够",
+   "gold_concepts": [
+    "metric/pa-volume"
+   ],
+   "gold_passages": [
+    "psg-clm-0002"
+   ],
+   "lexical_overlap": {
+    "alias_substring_concepts": [
+     "metric/pa-volume"
+    ],
+    "shared_bigrams_with_any_label": [
+     "动多",
+     "周运",
+     "多少",
+     "每周",
+     "运动"
+    ]
+   },
+   "concepts": {
+    "fulltext": [
+     [
+      "metric/pa-volume",
+      5.7714
+     ],
+     [
+      "goal/start-exercise",
+      1.2259
+     ],
+     [
+      "state/exercise-symptoms",
+      0.7442
+     ],
+     [
+      "intervention/gradual-progression",
+      0.6674
+     ]
+    ],
+    "vector_label": [
+     [
+      "metric/pa-volume",
+      0.8144
+     ],
+     [
+      "goal/start-exercise",
+      0.5805
+     ],
+     [
+      "metric/training-load",
+      0.578
+     ],
+     [
+      "state/load-increase",
+      0.5686
+     ],
+     [
+      "intervention/gradual-progression",
+      0.5461
+     ]
+    ],
+    "vector_def": [
+     [
+      "metric/pa-volume",
+      0.7324
+     ],
+     [
+      "goal/start-exercise",
+      0.5797
+     ],
+     [
+      "metric/vo2max",
+      0.5796
+     ],
+     [
+      "state/load-increase",
+      0.5774
+     ],
+     [
+      "metric/training-load",
+      0.5706
+     ]
+    ],
+    "rrf_fulltext+vector_label": [
+     [
+      "metric/pa-volume",
+      0.0328
+     ],
+     [
+      "goal/start-exercise",
+      0.0323
+     ],
+     [
+      "intervention/gradual-progression",
+      0.031
+     ],
+     [
+      "state/exercise-symptoms",
+      0.0296
+     ],
+     [
+      "metric/training-load",
+      0.0159
+     ]
+    ],
+    "weighted_fulltext+vector_label": [
+     [
+      "metric/pa-volume",
+      1.0
+     ],
+     [
+      "goal/start-exercise",
+      0.3691
+     ],
+     [
+      "intervention/gradual-progression",
+      0.2858
+     ],
+     [
+      "metric/training-load",
+      0.2604
+     ],
+     [
+      "state/load-increase",
+      0.2509
+     ]
+    ]
+   },
+   "passages": {
+    "fulltext": [
+     [
+      "psg-clm-0010",
+      1.0178
+     ],
+     [
+      "psg-clm-0002",
+      0.9152
+     ],
+     [
+      "psg-clm-0012",
+      0.6797
+     ],
+     [
+      "psg-clm-0011",
+      0.6391
+     ]
+    ],
+    "vector": [
+     [
+      "psg-clm-0002",
+      0.6897
+     ],
+     [
+      "psg-clm-0012",
+      0.6261
+     ],
+     [
+      "psg-clm-0011",
+      0.5829
+     ],
+     [
+      "psg-clm-0001",
+      0.562
+     ],
+     [
+      "psg-clm-0023",
+      0.5523
+     ]
+    ],
+    "vector_instruction": [
+     [
+      "psg-clm-0002",
+      0.6625
+     ],
+     [
+      "psg-clm-0012",
+      0.5651
+     ],
+     [
+      "psg-clm-0011",
+      0.5512
+     ],
+     [
+      "psg-clm-0001",
+      0.5129
+     ],
+     [
+      "psg-clm-0004",
+      0.5117
+     ]
+    ],
+    "rrf_fulltext+vector": [
+     [
+      "psg-clm-0002",
+      0.0325
+     ],
+     [
+      "psg-clm-0012",
+      0.032
+     ],
+     [
+      "psg-clm-0011",
+      0.0315
+     ],
+     [
+      "psg-clm-0010",
+      0.0307
+     ],
+     [
+      "psg-clm-0001",
+      0.0156
+     ]
+    ],
+    "rrf_fulltext+vector_instruction": [
+     [
+      "psg-clm-0002",
+      0.0325
+     ],
+     [
+      "psg-clm-0012",
+      0.032
+     ],
+     [
+      "psg-clm-0011",
+      0.0315
+     ],
+     [
+      "psg-clm-0010",
+      0.0307
+     ],
+     [
+      "psg-clm-0001",
+      0.0156
+     ]
+    ],
+    "weighted_fulltext+vector": [
+     [
+      "psg-clm-0002",
+      0.9496
+     ],
+     [
+      "psg-clm-0012",
+      0.7444
+     ],
+     [
+      "psg-clm-0010",
+      0.7405
+     ],
+     [
+      "psg-clm-0011",
+      0.6637
+     ],
+     [
+      "psg-clm-0001",
+      0.3204
+     ]
+    ]
+   },
+   "first_gold_rank": {
+    "concepts": {
+     "fulltext": 1,
+     "vector_label": 1,
+     "vector_def": 1,
+     "rrf_fulltext+vector_label": 1,
+     "weighted_fulltext+vector_label": 1
+    },
+    "passages": {
+     "fulltext": 2,
+     "vector": 1,
+     "vector_instruction": 1,
+     "rrf_fulltext+vector": 1,
+     "rrf_fulltext+vector_instruction": 1,
+     "weighted_fulltext+vector": 1
+    }
+   }
+  },
+  {
+   "id": "q06",
+   "category": "overlap",
+   "text": "刚开始运动可以直接做 HIIT 吗",
+   "gold_concepts": [
+    "intervention/hiit",
+    "goal/start-exercise",
+    "intervention/gradual-progression"
+   ],
+   "gold_passages": [
+    "psg-clm-0011",
+    "psg-clm-0012"
+   ],
+   "lexical_overlap": {
+    "alias_substring_concepts": [
+     "goal/start-exercise",
+     "intervention/gradual-progression",
+     "intervention/hiit"
+    ],
+    "shared_bigrams_with_any_label": [
+     "刚开",
+     "始运",
+     "开始",
+     "运动"
+    ]
+   },
+   "concepts": {
+    "fulltext": [
+     [
+      "goal/start-exercise",
+      4.0914
+     ],
+     [
+      "intervention/gradual-progression",
+      3.5168
+     ],
+     [
+      "intervention/hiit",
+      1.1352
+     ],
+     [
+      "metric/pa-volume",
+      0.9726
+     ],
+     [
+      "state/exercise-symptoms",
+      0.7442
+     ]
+    ],
+    "vector_label": [
+     [
+      "goal/start-exercise",
+      0.5996
+     ],
+     [
+      "intervention/gradual-progression",
+      0.5629
+     ],
+     [
+      "intervention/hrv-guided-training",
+      0.517
+     ],
+     [
+      "metric/training-load",
+      0.4897
+     ],
+     [
+      "metric/pa-volume",
+      0.4889
+     ]
+    ],
+    "vector_def": [
+     [
+      "goal/start-exercise",
+      0.5483
+     ],
+     [
+      "intervention/hrv-guided-training",
+      0.4914
+     ],
+     [
+      "state/hrv-below-baseline",
+      0.4671
+     ],
+     [
+      "metric/training-load",
+      0.4621
+     ],
+     [
+      "state/exercise-symptoms",
+      0.4468
+     ]
+    ],
+    "rrf_fulltext+vector_label": [
+     [
+      "goal/start-exercise",
+      0.0328
+     ],
+     [
+      "intervention/gradual-progression",
+      0.0323
+     ],
+     [
+      "intervention/hiit",
+      0.031
+     ],
+     [
+      "metric/pa-volume",
+      0.031
+     ],
+     [
+      "state/exercise-symptoms",
+      0.0291
+     ]
+    ],
+    "weighted_fulltext+vector_label": [
+     [
+      "goal/start-exercise",
+      1.0
+     ],
+     [
+      "intervention/gradual-progression",
+      0.8689
+     ],
+     [
+      "metric/pa-volume",
+      0.4355
+     ],
+     [
+      "intervention/hiit",
+      0.4324
+     ],
+     [
+      "intervention/hrv-guided-training",
+      0.3633
+     ]
+    ]
+   },
+   "passages": {
+    "fulltext": [
+     [
+      "psg-clm-0012",
+      3.2102
+     ],
+     [
+      "psg-clm-0011",
+      2.0487
+     ],
+     [
+      "psg-clm-0010",
+      1.7561
+     ]
+    ],
+    "vector": [
+     [
+      "psg-clm-0011",
+      0.6082
+     ],
+     [
+      "psg-clm-0012",
+      0.6049
+     ],
+     [
+      "psg-clm-0010",
+      0.571
+     ],
+     [
+      "psg-clm-0005",
+      0.4982
+     ],
+     [
+      "psg-clm-0002",
+      0.4963
+     ]
+    ],
+    "vector_instruction": [
+     [
+      "psg-clm-0011",
+      0.5906
+     ],
+     [
+      "psg-clm-0012",
+      0.5758
+     ],
+     [
+      "psg-clm-0010",
+      0.5578
+     ],
+     [
+      "psg-clm-0005",
+      0.4893
+     ],
+     [
+      "psg-clm-0002",
+      0.4888
+     ]
+    ],
+    "rrf_fulltext+vector": [
+     [
+      "psg-clm-0012",
+      0.0325
+     ],
+     [
+      "psg-clm-0011",
+      0.0325
+     ],
+     [
+      "psg-clm-0010",
+      0.0317
+     ],
+     [
+      "psg-clm-0005",
+      0.0156
+     ],
+     [
+      "psg-clm-0002",
+      0.0154
+     ]
+    ],
+    "rrf_fulltext+vector_instruction": [
+     [
+      "psg-clm-0012",
+      0.0325
+     ],
+     [
+      "psg-clm-0011",
+      0.0325
+     ],
+     [
+      "psg-clm-0010",
+      0.0317
+     ],
+     [
+      "psg-clm-0005",
+      0.0156
+     ],
+     [
+      "psg-clm-0002",
+      0.0154
+     ]
+    ],
+    "weighted_fulltext+vector": [
+     [
+      "psg-clm-0012",
+      0.9939
+     ],
+     [
+      "psg-clm-0011",
+      0.8191
+     ],
+     [
+      "psg-clm-0010",
+      0.7045
+     ],
+     [
+      "psg-clm-0005",
+      0.2958
+     ],
+     [
+      "psg-clm-0002",
+      0.2922
+     ]
+    ]
+   },
+   "first_gold_rank": {
+    "concepts": {
+     "fulltext": 1,
+     "vector_label": 1,
+     "vector_def": 1,
+     "rrf_fulltext+vector_label": 1,
+     "weighted_fulltext+vector_label": 1
+    },
+    "passages": {
+     "fulltext": 1,
+     "vector": 1,
+     "vector_instruction": 1,
+     "rrf_fulltext+vector": 1,
+     "rrf_fulltext+vector_instruction": 1,
+     "weighted_fulltext+vector": 1
+    }
+   }
+  },
+  {
+   "id": "q07",
+   "category": "overlap",
+   "text": "跑步时胸闷头晕还能继续练吗",
+   "gold_concepts": [
+    "state/exercise-symptoms"
+   ],
+   "gold_passages": [
+    "psg-clm-0010"
+   ],
+   "lexical_overlap": {
+    "alias_substring_concepts": [
+     "state/exercise-symptoms"
+    ],
+    "shared_bigrams_with_any_label": [
+     "头晕",
+     "胸闷"
+    ]
+   },
+   "concepts": {
+    "fulltext": [
+     [
+      "state/exercise-symptoms",
+      2.4009
+     ]
+    ],
+    "vector_label": [
+     [
+      "state/exercise-symptoms",
+      0.69
+     ],
+     [
+      "metric/rpe",
+      0.5106
+     ],
+     [
+      "state/load-increase",
+      0.4988
+     ],
+     [
+      "intervention/sleep-extension",
+      0.4731
+     ],
+     [
+      "state/sleep-debt",
+      0.4636
+     ]
+    ],
+    "vector_def": [
+     [
+      "state/exercise-symptoms",
+      0.5645
+     ],
+     [
+      "state/load-increase",
+      0.5127
+     ],
+     [
+      "goal/recovery",
+      0.4708
+     ],
+     [
+      "metric/training-load",
+      0.4652
+     ],
+     [
+      "behavior/late-vigorous-training",
+      0.4569
+     ]
+    ],
+    "rrf_fulltext+vector_label": [
+     [
+      "state/exercise-symptoms",
+      0.0328
+     ],
+     [
+      "metric/rpe",
+      0.0161
+     ],
+     [
+      "state/load-increase",
+      0.0159
+     ],
+     [
+      "intervention/sleep-extension",
+      0.0156
+     ],
+     [
+      "state/sleep-debt",
+      0.0154
+     ]
+    ],
+    "weighted_fulltext+vector_label": [
+     [
+      "state/exercise-symptoms",
+      1.0
+     ],
+     [
+      "metric/rpe",
+      0.2468
+     ],
+     [
+      "state/load-increase",
+      0.2301
+     ],
+     [
+      "intervention/sleep-extension",
+      0.1939
+     ],
+     [
+      "state/sleep-debt",
+      0.1805
+     ]
+    ]
+   },
+   "passages": {
+    "fulltext": [
+     [
+      "psg-clm-0010",
+      1.1203
+     ]
+    ],
+    "vector": [
+     [
+      "psg-clm-0023",
+      0.5468
+     ],
+     [
+      "psg-clm-0010",
+      0.5458
+     ],
+     [
+      "psg-clm-0012",
+      0.5109
+     ],
+     [
+      "psg-clm-0024",
+      0.4883
+     ],
+     [
+      "psg-clm-0033",
+      0.4765
+     ]
+    ],
+    "vector_instruction": [
+     [
+      "psg-clm-0010",
+      0.5681
+     ],
+     [
+      "psg-clm-0023",
+      0.5641
+     ],
+     [
+      "psg-clm-0024",
+      0.529
+     ],
+     [
+      "psg-clm-0012",
+      0.5214
+     ],
+     [
+      "psg-clm-0033",
+      0.5141
+     ]
+    ],
+    "rrf_fulltext+vector": [
+     [
+      "psg-clm-0010",
+      0.0325
+     ],
+     [
+      "psg-clm-0023",
+      0.0164
+     ],
+     [
+      "psg-clm-0012",
+      0.0159
+     ],
+     [
+      "psg-clm-0024",
+      0.0156
+     ],
+     [
+      "psg-clm-0033",
+      0.0154
+     ]
+    ],
+    "rrf_fulltext+vector_instruction": [
+     [
+      "psg-clm-0010",
+      0.0328
+     ],
+     [
+      "psg-clm-0023",
+      0.0161
+     ],
+     [
+      "psg-clm-0024",
+      0.0159
+     ],
+     [
+      "psg-clm-0012",
+      0.0156
+     ],
+     [
+      "psg-clm-0033",
+      0.0154
+     ]
+    ],
+    "weighted_fulltext+vector": [
+     [
+      "psg-clm-0010",
+      0.9977
+     ],
+     [
+      "psg-clm-0023",
+      0.5
+     ],
+     [
+      "psg-clm-0012",
+      0.4189
+     ],
+     [
+      "psg-clm-0024",
+      0.3679
+     ],
+     [
+      "psg-clm-0033",
+      0.3412
+     ]
+    ]
+   },
+   "first_gold_rank": {
+    "concepts": {
+     "fulltext": 1,
+     "vector_label": 1,
+     "vector_def": 1,
+     "rrf_fulltext+vector_label": 1,
+     "weighted_fulltext+vector_label": 1
+    },
+    "passages": {
+     "fulltext": 1,
+     "vector": 2,
+     "vector_instruction": 1,
+     "rrf_fulltext+vector": 1,
+     "rrf_fulltext+vector_instruction": 1,
+     "weighted_fulltext+vector": 1
+    }
+   }
+  },
+  {
+   "id": "q08",
+   "category": "overlap",
+   "text": "睡眠不足会影响恢复吗",
+   "gold_concepts": [
+    "state/sleep-debt",
+    "metric/sleep-duration",
+    "goal/recovery"
+   ],
+   "gold_passages": [
+    "psg-clm-0024",
+    "psg-clm-0020"
+   ],
+   "lexical_overlap": {
+    "alias_substring_concepts": [
+     "goal/recovery",
+     "metric/sleep-duration",
+     "state/sleep-debt"
+    ],
+    "shared_bigrams_with_any_label": [
+     "不足",
+     "恢复",
+     "眠不",
+     "睡眠"
+    ]
+   },
+   "concepts": {
+    "fulltext": [
+     [
+      "state/sleep-debt",
+      3.5863
+     ],
+     [
+      "metric/sleep-duration",
+      2.9843
+     ],
+     [
+      "goal/recovery",
+      2.1846
+     ],
+     [
+      "goal/sleep-quality",
+      1.2557
+     ],
+     [
+      "intervention/sleep-extension",
+      1.004
+     ]
+    ],
+    "vector_label": [
+     [
+      "goal/sleep-quality",
+      0.708
+     ],
+     [
+      "state/sleep-debt",
+      0.6869
+     ],
+     [
+      "intervention/sleep-extension",
+      0.6608
+     ],
+     [
+      "metric/sleep-duration",
+      0.6385
+     ],
+     [
+      "state/irregular-schedule",
+      0.576
+     ]
+    ],
+    "vector_def": [
+     [
+      "goal/sleep-quality",
+      0.7187
+     ],
+     [
+      "intervention/sleep-extension",
+      0.6413
+     ],
+     [
+      "state/sleep-debt",
+      0.6406
+     ],
+     [
+      "goal/recovery",
+      0.5373
+     ],
+     [
+      "intervention/reduce-intensity",
+      0.5364
+     ]
+    ],
+    "rrf_fulltext+vector_label": [
+     [
+      "state/sleep-debt",
+      0.0325
+     ],
+     [
+      "goal/sleep-quality",
+      0.032
+     ],
+     [
+      "metric/sleep-duration",
+      0.0318
+     ],
+     [
+      "intervention/sleep-extension",
+      0.0313
+     ],
+     [
+      "goal/recovery",
+      0.0302
+     ]
+    ],
+    "weighted_fulltext+vector_label": [
+     [
+      "state/sleep-debt",
+      0.973
+     ],
+     [
+      "metric/sleep-duration",
+      0.827
+     ],
+     [
+      "goal/sleep-quality",
+      0.6751
+     ],
+     [
+      "intervention/sleep-extension",
+      0.5795
+     ],
+     [
+      "goal/recovery",
+      0.5146
+     ]
+    ]
+   },
+   "passages": {
+    "fulltext": [
+     [
+      "psg-clm-0024",
+      3.3272
+     ],
+     [
+      "psg-clm-0020",
+      2.8414
+     ],
+     [
+      "psg-clm-0023",
+      1.6284
+     ],
+     [
+      "psg-clm-0032",
+      0.6972
+     ],
+     [
+      "psg-clm-0031",
+      0.6042
+     ]
+    ],
+    "vector": [
+     [
+      "psg-clm-0024",
+      0.7101
+     ],
+     [
+      "psg-clm-0020",
+      0.6928
+     ],
+     [
+      "psg-clm-0032",
+      0.6694
+     ],
+     [
+      "psg-clm-0023",
+      0.6075
+     ],
+     [
+      "psg-clm-0031",
+      0.5883
+     ]
+    ],
+    "vector_instruction": [
+     [
+      "psg-clm-0024",
+      0.7232
+     ],
+     [
+      "psg-clm-0020",
+      0.6622
+     ],
+     [
+      "psg-clm-0032",
+      0.6601
+     ],
+     [
+      "psg-clm-0031",
+      0.5991
+     ],
+     [
+      "psg-clm-0023",
+      0.594
+     ]
+    ],
+    "rrf_fulltext+vector": [
+     [
+      "psg-clm-0024",
+      0.0328
+     ],
+     [
+      "psg-clm-0020",
+      0.0323
+     ],
+     [
+      "psg-clm-0023",
+      0.0315
+     ],
+     [
+      "psg-clm-0032",
+      0.0315
+     ],
+     [
+      "psg-clm-0031",
+      0.0308
+     ]
+    ],
+    "rrf_fulltext+vector_instruction": [
+     [
+      "psg-clm-0024",
+      0.0328
+     ],
+     [
+      "psg-clm-0020",
+      0.0323
+     ],
+     [
+      "psg-clm-0032",
+      0.0315
+     ],
+     [
+      "psg-clm-0023",
+      0.0313
+     ],
+     [
+      "psg-clm-0031",
+      0.031
+     ]
+    ],
+    "weighted_fulltext+vector": [
+     [
+      "psg-clm-0024",
+      1.0
+     ],
+     [
+      "psg-clm-0020",
+      0.9008
+     ],
+     [
+      "psg-clm-0023",
+      0.5896
+     ],
+     [
+      "psg-clm-0032",
+      0.5432
+     ],
+     [
+      "psg-clm-0031",
+      0.4067
+     ]
+    ]
+   },
+   "first_gold_rank": {
+    "concepts": {
+     "fulltext": 1,
+     "vector_label": 2,
+     "vector_def": 3,
+     "rrf_fulltext+vector_label": 1,
+     "weighted_fulltext+vector_label": 1
+    },
+    "passages": {
+     "fulltext": 1,
+     "vector": 1,
+     "vector_instruction": 1,
+     "rrf_fulltext+vector": 1,
+     "rrf_fulltext+vector_instruction": 1,
+     "weighted_fulltext+vector": 1
+    }
+   }
+  },
+  {
+   "id": "q09",
+   "category": "overlap",
+   "text": "作息乱怎么调整过来",
+   "gold_concepts": [
+    "state/irregular-schedule",
+    "intervention/fixed-schedule"
+   ],
+   "gold_passages": [
+    "psg-clm-0032"
+   ],
+   "lexical_overlap": {
+    "alias_substring_concepts": [
+     "state/irregular-schedule"
+    ],
+    "shared_bigrams_with_any_label": [
+     "作息",
+     "息乱",
+     "调整"
+    ]
+   },
+   "concepts": {
+    "fulltext": [
+     [
+      "state/irregular-schedule",
+      3.0135
+     ],
+     [
+      "intervention/fixed-schedule",
+      1.5545
+     ],
+     [
+      "intervention/reduce-intensity",
+      1.1669
+     ]
+    ],
+    "vector_label": [
+     [
+      "state/irregular-schedule",
+      0.7384
+     ],
+     [
+      "intervention/fixed-schedule",
+      0.6477
+     ],
+     [
+      "intervention/reduce-intensity",
+      0.6069
+     ],
+     [
+      "intervention/sleep-extension",
+      0.538
+     ],
+     [
+      "goal/sleep-quality",
+      0.492
+     ]
+    ],
+    "vector_def": [
+     [
+      "state/irregular-schedule",
+      0.7185
+     ],
+     [
+      "intervention/fixed-schedule",
+      0.6312
+     ],
+     [
+      "intervention/reduce-intensity",
+      0.5865
+     ],
+     [
+      "goal/sleep-quality",
+      0.5367
+     ],
+     [
+      "intervention/sleep-extension",
+      0.512
+     ]
+    ],
+    "rrf_fulltext+vector_label": [
+     [
+      "state/irregular-schedule",
+      0.0328
+     ],
+     [
+      "intervention/fixed-schedule",
+      0.0323
+     ],
+     [
+      "intervention/reduce-intensity",
+      0.0317
+     ],
+     [
+      "intervention/sleep-extension",
+      0.0156
+     ],
+     [
+      "goal/sleep-quality",
+      0.0154
+     ]
+    ],
+    "weighted_fulltext+vector_label": [
+     [
+      "state/irregular-schedule",
+      1.0
+     ],
+     [
+      "intervention/fixed-schedule",
+      0.6554
+     ],
+     [
+      "intervention/reduce-intensity",
+      0.545
+     ],
+     [
+      "intervention/sleep-extension",
+      0.2736
+     ],
+     [
+      "goal/sleep-quality",
+      0.2216
+     ]
+    ]
+   },
+   "passages": {
+    "fulltext": [
+     [
+      "psg-clm-0023",
+      1.1203
+     ]
+    ],
+    "vector": [
+     [
+      "psg-clm-0020",
+      0.5152
+     ],
+     [
+      "psg-clm-0024",
+      0.5063
+     ],
+     [
+      "psg-clm-0023",
+      0.5024
+     ],
+     [
+      "psg-clm-0021",
+      0.4681
+     ],
+     [
+      "psg-clm-0032",
+      0.4656
+     ]
+    ],
+    "vector_instruction": [
+     [
+      "psg-clm-0024",
+      0.5279
+     ],
+     [
+      "psg-clm-0020",
+      0.4891
+     ],
+     [
+      "psg-clm-0031",
+      0.4749
+     ],
+     [
+      "psg-clm-0023",
+      0.4732
+     ],
+     [
+      "psg-clm-0032",
+      0.4674
+     ]
+    ],
+    "rrf_fulltext+vector": [
+     [
+      "psg-clm-0023",
+      0.0323
+     ],
+     [
+      "psg-clm-0020",
+      0.0164
+     ],
+     [
+      "psg-clm-0024",
+      0.0161
+     ],
+     [
+      "psg-clm-0021",
+      0.0156
+     ],
+     [
+      "psg-clm-0032",
+      0.0154
+     ]
+    ],
+    "rrf_fulltext+vector_instruction": [
+     [
+      "psg-clm-0023",
+      0.032
+     ],
+     [
+      "psg-clm-0024",
+      0.0164
+     ],
+     [
+      "psg-clm-0020",
+      0.0161
+     ],
+     [
+      "psg-clm-0031",
+      0.0159
+     ],
+     [
+      "psg-clm-0032",
+      0.0154
+     ]
+    ],
+    "weighted_fulltext+vector": [
+     [
+      "psg-clm-0023",
+      0.9705
+     ],
+     [
+      "psg-clm-0020",
+      0.5
+     ],
+     [
+      "psg-clm-0024",
+      0.4795
+     ],
+     [
+      "psg-clm-0021",
+      0.392
+     ],
+     [
+      "psg-clm-0032",
+      0.3861
+     ]
+    ]
+   },
+   "first_gold_rank": {
+    "concepts": {
+     "fulltext": 1,
+     "vector_label": 1,
+     "vector_def": 1,
+     "rrf_fulltext+vector_label": 1,
+     "weighted_fulltext+vector_label": 1
+    },
+    "passages": {
+     "fulltext": null,
+     "vector": 5,
+     "vector_instruction": 5,
+     "rrf_fulltext+vector": 5,
+     "rrf_fulltext+vector_instruction": 5,
+     "weighted_fulltext+vector": 5
+    }
+   }
+  },
+  {
+   "id": "q10",
+   "category": "overlap",
+   "text": "按 HRV 安排训练对最大摄氧量有用吗",
+   "gold_concepts": [
+    "intervention/hrv-guided-training",
+    "metric/vo2max"
+   ],
+   "gold_passages": [
+    "psg-clm-0003",
+    "psg-clm-0004",
+    "psg-clm-0005"
+   ],
+   "lexical_overlap": {
+    "alias_substring_concepts": [
+     "intervention/hrv-guided-training",
+     "metric/hrv-nightly",
+     "metric/vo2max",
+     "state/hrv-below-baseline"
+    ],
+    "shared_bigrams_with_any_label": [
+     "大摄",
+     "安排",
+     "排训",
+     "摄氧",
+     "最大",
+     "氧量",
+     "训练"
+    ]
+   },
+   "concepts": {
+    "fulltext": [
+     [
+      "metric/vo2max",
+      6.2406
+     ],
+     [
+      "intervention/hrv-guided-training",
+      6.1318
+     ],
+     [
+      "state/hrv-below-baseline",
+      1.6294
+     ],
+     [
+      "intervention/reduce-intensity",
+      1.4778
+     ],
+     [
+      "metric/hrv-nightly",
+      1.2499
+     ]
+    ],
+    "vector_label": [
+     [
+      "metric/vo2max",
+      0.7689
+     ],
+     [
+      "metric/training-load",
+      0.615
+     ],
+     [
+      "state/load-increase",
+      0.5967
+     ],
+     [
+      "intervention/hrv-guided-training",
+      0.5946
+     ],
+     [
+      "intervention/reduce-intensity",
+      0.571
+     ]
+    ],
+    "vector_def": [
+     [
+      "metric/vo2max",
+      0.6811
+     ],
+     [
+      "metric/training-load",
+      0.5997
+     ],
+     [
+      "state/load-increase",
+      0.5813
+     ],
+     [
+      "intervention/hrv-guided-training",
+      0.5735
+     ],
+     [
+      "intervention/hiit",
+      0.5424
+     ]
+    ],
+    "rrf_fulltext+vector_label": [
+     [
+      "metric/vo2max",
+      0.0328
+     ],
+     [
+      "intervention/hrv-guided-training",
+      0.0318
+     ],
+     [
+      "metric/training-load",
+      0.0311
+     ],
+     [
+      "intervention/reduce-intensity",
+      0.031
+     ],
+     [
+      "state/hrv-below-baseline",
+      0.03
+     ]
+    ],
+    "weighted_fulltext+vector_label": [
+     [
+      "metric/vo2max",
+      1.0
+     ],
+     [
+      "intervention/hrv-guided-training",
+      0.8052
+     ],
+     [
+      "intervention/reduce-intensity",
+      0.4071
+     ],
+     [
+      "metric/training-load",
+      0.4043
+     ],
+     [
+      "state/hrv-below-baseline",
+      0.3171
+     ]
+    ]
+   },
+   "passages": {
+    "fulltext": [
+     [
+      "psg-clm-0005",
+      6.0479
+     ],
+     [
+      "psg-clm-0004",
+      3.8302
+     ],
+     [
+      "psg-clm-0003",
+      3.7427
+     ],
+     [
+      "psg-clm-0024",
+      1.4894
+     ],
+     [
+      "psg-clm-0021",
+      0.9525
+     ]
+    ],
+    "vector": [
+     [
+      "psg-clm-0005",
+      0.7974
+     ],
+     [
+      "psg-clm-0003",
+      0.7771
+     ],
+     [
+      "psg-clm-0004",
+      0.7583
+     ],
+     [
+      "psg-clm-0002",
+      0.6248
+     ],
+     [
+      "psg-clm-0021",
+      0.6001
+     ]
+    ],
+    "vector_instruction": [
+     [
+      "psg-clm-0005",
+      0.765
+     ],
+     [
+      "psg-clm-0003",
+      0.7567
+     ],
+     [
+      "psg-clm-0004",
+      0.7231
+     ],
+     [
+      "psg-clm-0002",
+      0.6011
+     ],
+     [
+      "psg-clm-0021",
+      0.5504
+     ]
+    ],
+    "rrf_fulltext+vector": [
+     [
+      "psg-clm-0005",
+      0.0328
+     ],
+     [
+      "psg-clm-0004",
+      0.032
+     ],
+     [
+      "psg-clm-0003",
+      0.032
+     ],
+     [
+      "psg-clm-0024",
+      0.0308
+     ],
+     [
+      "psg-clm-0021",
+      0.0308
+     ]
+    ],
+    "rrf_fulltext+vector_instruction": [
+     [
+      "psg-clm-0005",
+      0.0328
+     ],
+     [
+      "psg-clm-0004",
+      0.032
+     ],
+     [
+      "psg-clm-0003",
+      0.032
+     ],
+     [
+      "psg-clm-0024",
+      0.0308
+     ],
+     [
+      "psg-clm-0021",
+      0.0308
+     ]
+    ],
+    "weighted_fulltext+vector": [
+     [
+      "psg-clm-0005",
+      1.0
+     ],
+     [
+      "psg-clm-0003",
+      0.7849
+     ],
+     [
+      "psg-clm-0004",
+      0.7694
+     ],
+     [
+      "psg-clm-0021",
+      0.3402
+     ],
+     [
+      "psg-clm-0024",
+      0.3071
+     ]
+    ]
+   },
+   "first_gold_rank": {
+    "concepts": {
+     "fulltext": 1,
+     "vector_label": 1,
+     "vector_def": 1,
+     "rrf_fulltext+vector_label": 1,
+     "weighted_fulltext+vector_label": 1
+    },
+    "passages": {
+     "fulltext": 1,
+     "vector": 1,
+     "vector_instruction": 1,
+     "rrf_fulltext+vector": 1,
+     "rrf_fulltext+vector_instruction": 1,
+     "weighted_fulltext+vector": 1
+    }
+   }
+  },
+  {
+   "id": "q11",
+   "category": "paraphrase",
+   "text": "躺床上翻来覆去一个多小时才迷糊过去",
+   "gold_concepts": [
+    "metric/sleep-onset-latency"
+   ],
+   "gold_passages": [
+    "psg-clm-0030",
+    "psg-clm-0033",
+    "psg-clm-0031"
+   ],
+   "lexical_overlap": {
+    "alias_substring_concepts": [],
+    "shared_bigrams_with_any_label": [
+     "小时"
+    ]
+   },
+   "concepts": {
+    "fulltext": [
+     [
+      "metric/sleep-duration",
+      1.1051
+     ]
+    ],
+    "vector_label": [
+     [
+      "metric/sleep-duration",
+      0.6117
+     ],
+     [
+      "state/irregular-schedule",
+      0.5936
+     ],
+     [
+      "intervention/sleep-extension",
+      0.5932
+     ],
+     [
+      "metric/sleep-onset-latency",
+      0.5833
+     ],
+     [
+      "state/sleep-debt",
+      0.5291
+     ]
+    ],
+    "vector_def": [
+     [
+      "intervention/sleep-extension",
+      0.5776
+     ],
+     [
+      "metric/sleep-onset-latency",
+      0.5525
+     ],
+     [
+      "goal/sleep-quality",
+      0.516
+     ],
+     [
+      "behavior/caffeine-late",
+      0.485
+     ],
+     [
+      "state/sleep-debt",
+      0.4798
+     ]
+    ],
+    "rrf_fulltext+vector_label": [
+     [
+      "metric/sleep-duration",
+      0.0328
+     ],
+     [
+      "state/irregular-schedule",
+      0.0161
+     ],
+     [
+      "intervention/sleep-extension",
+      0.0159
+     ],
+     [
+      "metric/sleep-onset-latency",
+      0.0156
+     ],
+     [
+      "state/sleep-debt",
+      0.0154
+     ]
+    ],
+    "weighted_fulltext+vector_label": [
+     [
+      "metric/sleep-duration",
+      1.0
+     ],
+     [
+      "state/irregular-schedule",
+      0.4722
+     ],
+     [
+      "intervention/sleep-extension",
+      0.4716
+     ],
+     [
+      "metric/sleep-onset-latency",
+      0.4565
+     ],
+     [
+      "state/sleep-debt",
+      0.3737
+     ]
+    ]
+   },
+   "passages": {
+    "fulltext": [
+     [
+      "psg-clm-0030",
+      0.8397
+     ],
+     [
+      "psg-clm-0001",
+      0.808
+     ],
+     [
+      "psg-clm-0033",
+      0.6588
+     ]
+    ],
+    "vector": [
+     [
+      "psg-clm-0020",
+      0.5602
+     ],
+     [
+      "psg-clm-0030",
+      0.5355
+     ],
+     [
+      "psg-clm-0033",
+      0.5344
+     ],
+     [
+      "psg-clm-0024",
+      0.5343
+     ],
+     [
+      "psg-clm-0032",
+      0.5316
+     ]
+    ],
+    "vector_instruction": [
+     [
+      "psg-clm-0024",
+      0.5456
+     ],
+     [
+      "psg-clm-0032",
+      0.5271
+     ],
+     [
+      "psg-clm-0033",
+      0.5263
+     ],
+     [
+      "psg-clm-0020",
+      0.5237
+     ],
+     [
+      "psg-clm-0030",
+      0.5078
+     ]
+    ],
+    "rrf_fulltext+vector": [
+     [
+      "psg-clm-0030",
+      0.0325
+     ],
+     [
+      "psg-clm-0033",
+      0.0317
+     ],
+     [
+      "psg-clm-0001",
+      0.0313
+     ],
+     [
+      "psg-clm-0020",
+      0.0164
+     ],
+     [
+      "psg-clm-0024",
+      0.0156
+     ]
+    ],
+    "rrf_fulltext+vector_instruction": [
+     [
+      "psg-clm-0030",
+      0.0318
+     ],
+     [
+      "psg-clm-0033",
+      0.0317
+     ],
+     [
+      "psg-clm-0001",
+      0.0313
+     ],
+     [
+      "psg-clm-0024",
+      0.0164
+     ],
+     [
+      "psg-clm-0032",
+      0.0161
+     ]
+    ],
+    "weighted_fulltext+vector": [
+     [
+      "psg-clm-0030",
+      0.9473
+     ],
+     [
+      "psg-clm-0001",
+      0.891
+     ],
+     [
+      "psg-clm-0033",
+      0.8372
+     ],
+     [
+      "psg-clm-0020",
+      0.5
+     ],
+     [
+      "psg-clm-0024",
+      0.4446
+     ]
+    ]
+   },
+   "first_gold_rank": {
+    "concepts": {
+     "fulltext": null,
+     "vector_label": 4,
+     "vector_def": 2,
+     "rrf_fulltext+vector_label": 4,
+     "weighted_fulltext+vector_label": 4
+    },
+    "passages": {
+     "fulltext": 1,
+     "vector": 2,
+     "vector_instruction": 3,
+     "rrf_fulltext+vector": 1,
+     "rrf_fulltext+vector_instruction": 1,
+     "weighted_fulltext+vector": 1
+    }
+   }
+  },
+  {
+   "id": "q12",
+   "category": "paraphrase",
+   "text": "这几天手表上夜里那个波动指标一直往下掉",
+   "gold_concepts": [
+    "metric/hrv-nightly",
+    "state/hrv-below-baseline"
+   ],
+   "gold_passages": [
+    "psg-clm-0020",
+    "psg-clm-0021",
+    "psg-clm-0022"
+   ],
+   "lexical_overlap": {
+    "alias_substring_concepts": [],
+    "shared_bigrams_with_any_label": []
+   },
+   "concepts": {
+    "fulltext": [],
+    "vector_label": [
+     [
+      "state/irregular-schedule",
+      0.4924
+     ],
+     [
+      "state/hrv-below-baseline",
+      0.4826
+     ],
+     [
+      "metric/rpe",
+      0.481
+     ],
+     [
+      "metric/hrv-nightly",
+      0.4801
+     ],
+     [
+      "intervention/reduce-intensity",
+      0.4659
+     ]
+    ],
+    "vector_def": [
+     [
+      "intervention/reduce-intensity",
+      0.5235
+     ],
+     [
+      "metric/rpe",
+      0.4821
+     ],
+     [
+      "state/irregular-schedule",
+      0.4662
+     ],
+     [
+      "intervention/sleep-extension",
+      0.4659
+     ],
+     [
+      "intervention/gradual-progression",
+      0.4639
+     ]
+    ],
+    "rrf_fulltext+vector_label": [
+     [
+      "state/irregular-schedule",
+      0.0164
+     ],
+     [
+      "state/hrv-below-baseline",
+      0.0161
+     ],
+     [
+      "metric/rpe",
+      0.0159
+     ],
+     [
+      "metric/hrv-nightly",
+      0.0156
+     ],
+     [
+      "intervention/reduce-intensity",
+      0.0154
+     ]
+    ],
+    "weighted_fulltext+vector_label": [
+     [
+      "state/irregular-schedule",
+      0.5
+     ],
+     [
+      "state/hrv-below-baseline",
+      0.4765
+     ],
+     [
+      "metric/rpe",
+      0.4728
+     ],
+     [
+      "metric/hrv-nightly",
+      0.4706
+     ],
+     [
+      "intervention/reduce-intensity",
+      0.4366
+     ]
+    ]
+   },
+   "passages": {
+    "fulltext": [
+     [
+      "psg-clm-0021",
+      1.2496
+     ]
+    ],
+    "vector": [
+     [
+      "psg-clm-0021",
+      0.5661
+     ],
+     [
+      "psg-clm-0020",
+      0.5442
+     ],
+     [
+      "psg-clm-0022",
+      0.5071
+     ],
+     [
+      "psg-clm-0033",
+      0.4682
+     ],
+     [
+      "psg-clm-0030",
+      0.4325
+     ]
+    ],
+    "vector_instruction": [
+     [
+      "psg-clm-0021",
+      0.5629
+     ],
+     [
+      "psg-clm-0020",
+      0.5134
+     ],
+     [
+      "psg-clm-0022",
+      0.4872
+     ],
+     [
+      "psg-clm-0033",
+      0.4754
+     ],
+     [
+      "psg-clm-0031",
+      0.4385
+     ]
+    ],
+    "rrf_fulltext+vector": [
+     [
+      "psg-clm-0021",
+      0.0328
+     ],
+     [
+      "psg-clm-0020",
+      0.0161
+     ],
+     [
+      "psg-clm-0022",
+      0.0159
+     ],
+     [
+      "psg-clm-0033",
+      0.0156
+     ],
+     [
+      "psg-clm-0030",
+      0.0154
+     ]
+    ],
+    "rrf_fulltext+vector_instruction": [
+     [
+      "psg-clm-0021",
+      0.0328
+     ],
+     [
+      "psg-clm-0020",
+      0.0161
+     ],
+     [
+      "psg-clm-0022",
+      0.0159
+     ],
+     [
+      "psg-clm-0033",
+      0.0156
+     ],
+     [
+      "psg-clm-0031",
+      0.0154
+     ]
+    ],
+    "weighted_fulltext+vector": [
+     [
+      "psg-clm-0021",
+      1.0
+     ],
+     [
+      "psg-clm-0020",
+      0.4489
+     ],
+     [
+      "psg-clm-0022",
+      0.3623
+     ],
+     [
+      "psg-clm-0033",
+      0.2716
+     ],
+     [
+      "psg-clm-0030",
+      0.1882
+     ]
+    ]
+   },
+   "first_gold_rank": {
+    "concepts": {
+     "fulltext": null,
+     "vector_label": 2,
+     "vector_def": 7,
+     "rrf_fulltext+vector_label": 2,
+     "weighted_fulltext+vector_label": 2
+    },
+    "passages": {
+     "fulltext": 1,
+     "vector": 1,
+     "vector_instruction": 1,
+     "rrf_fulltext+vector": 1,
+     "rrf_fulltext+vector_instruction": 1,
+     "weighted_fulltext+vector": 1
+    }
+   }
+  },
+  {
+   "id": "q13",
+   "category": "paraphrase",
+   "text": "下午三点后来杯拿铁，会不会到半夜还很精神",
+   "gold_concepts": [
+    "behavior/caffeine-late"
+   ],
+   "gold_passages": [
+    "psg-clm-0030",
+    "psg-clm-0031"
+   ],
+   "lexical_overlap": {
+    "alias_substring_concepts": [],
+    "shared_bigrams_with_any_label": [
+     "下午"
+    ]
+   },
+   "concepts": {
+    "fulltext": [
+     [
+      "intervention/caffeine-cutoff",
+      1.236
+     ]
+    ],
+    "vector_label": [
+     [
+      "state/sleep-debt",
+      0.4957
+     ],
+     [
+      "intervention/sleep-extension",
+      0.4911
+     ],
+     [
+      "behavior/caffeine-late",
+      0.4833
+     ],
+     [
+      "metric/sleep-duration",
+      0.4798
+     ],
+     [
+      "intervention/caffeine-cutoff",
+      0.4775
+     ]
+    ],
+    "vector_def": [
+     [
+      "behavior/caffeine-late",
+      0.5236
+     ],
+     [
+      "behavior/alcohol-evening",
+      0.5179
+     ],
+     [
+      "metric/sleep-onset-latency",
+      0.4832
+     ],
+     [
+      "intervention/reduce-intensity",
+      0.4669
+     ],
+     [
+      "intervention/caffeine-cutoff",
+      0.4422
+     ]
+    ],
+    "rrf_fulltext+vector_label": [
+     [
+      "intervention/caffeine-cutoff",
+      0.0318
+     ],
+     [
+      "state/sleep-debt",
+      0.0164
+     ],
+     [
+      "intervention/sleep-extension",
+      0.0161
+     ],
+     [
+      "behavior/caffeine-late",
+      0.0159
+     ],
+     [
+      "metric/sleep-duration",
+      0.0156
+     ]
+    ],
+    "weighted_fulltext+vector_label": [
+     [
+      "intervention/caffeine-cutoff",
+      0.9657
+     ],
+     [
+      "state/sleep-debt",
+      0.5
+     ],
+     [
+      "intervention/sleep-extension",
+      0.4912
+     ],
+     [
+      "behavior/caffeine-late",
+      0.4766
+     ],
+     [
+      "metric/sleep-duration",
+      0.4701
+     ]
+    ]
+   },
+   "passages": {
+    "fulltext": [
+     [
+      "psg-clm-0031",
+      1.083
+     ]
+    ],
+    "vector": [
+     [
+      "psg-clm-0022",
+      0.5483
+     ],
+     [
+      "psg-clm-0030",
+      0.5447
+     ],
+     [
+      "psg-clm-0020",
+      0.5397
+     ],
+     [
+      "psg-clm-0031",
+      0.531
+     ],
+     [
+      "psg-clm-0024",
+      0.5082
+     ]
+    ],
+    "vector_instruction": [
+     [
+      "psg-clm-0030",
+      0.5246
+     ],
+     [
+      "psg-clm-0022",
+      0.523
+     ],
+     [
+      "psg-clm-0031",
+      0.5229
+     ],
+     [
+      "psg-clm-0024",
+      0.5141
+     ],
+     [
+      "psg-clm-0020",
+      0.5099
+     ]
+    ],
+    "rrf_fulltext+vector": [
+     [
+      "psg-clm-0031",
+      0.032
+     ],
+     [
+      "psg-clm-0022",
+      0.0164
+     ],
+     [
+      "psg-clm-0030",
+      0.0161
+     ],
+     [
+      "psg-clm-0020",
+      0.0159
+     ],
+     [
+      "psg-clm-0024",
+      0.0154
+     ]
+    ],
+    "rrf_fulltext+vector_instruction": [
+     [
+      "psg-clm-0031",
+      0.0323
+     ],
+     [
+      "psg-clm-0030",
+      0.0164
+     ],
+     [
+      "psg-clm-0022",
+      0.0161
+     ],
+     [
+      "psg-clm-0024",
+      0.0156
+     ],
+     [
+      "psg-clm-0020",
+      0.0154
+     ]
+    ],
+    "weighted_fulltext+vector": [
+     [
+      "psg-clm-0031",
+      0.9629
+     ],
+     [
+      "psg-clm-0022",
+      0.5
+     ],
+     [
+      "psg-clm-0030",
+      0.4922
+     ],
+     [
+      "psg-clm-0020",
+      0.4816
+     ],
+     [
+      "psg-clm-0024",
+      0.414
+     ]
+    ]
+   },
+   "first_gold_rank": {
+    "concepts": {
+     "fulltext": null,
+     "vector_label": 3,
+     "vector_def": 1,
+     "rrf_fulltext+vector_label": 4,
+     "weighted_fulltext+vector_label": 4
+    },
+    "passages": {
+     "fulltext": 1,
+     "vector": 2,
+     "vector_instruction": 1,
+     "rrf_fulltext+vector": 1,
+     "rrf_fulltext+vector_instruction": 1,
+     "weighted_fulltext+vector": 1
+    }
+   }
+  },
+  {
+   "id": "q14",
+   "category": "paraphrase",
+   "text": "最近每天只能眯五个钟头，身体扛得住吗",
+   "gold_concepts": [
+    "state/sleep-debt",
+    "metric/sleep-duration"
+   ],
+   "gold_passages": [
+    "psg-clm-0001",
+    "psg-clm-0020",
+    "psg-clm-0024"
+   ],
+   "lexical_overlap": {
+    "alias_substring_concepts": [],
+    "shared_bigrams_with_any_label": [
+     "身体"
+    ]
+   },
+   "concepts": {
+    "fulltext": [
+     [
+      "metric/pa-volume",
+      1.0766
+     ]
+    ],
+    "vector_label": [
+     [
+      "metric/rpe",
+      0.4986
+     ],
+     [
+      "intervention/sleep-extension",
+      0.4881
+     ],
+     [
+      "metric/pa-volume",
+      0.4694
+     ],
+     [
+      "intervention/fixed-schedule",
+      0.466
+     ],
+     [
+      "metric/sleep-duration",
+      0.4611
+     ]
+    ],
+    "vector_def": [
+     [
+      "metric/pa-volume",
+      0.5306
+     ],
+     [
+      "metric/training-load",
+      0.4798
+     ],
+     [
+      "behavior/caffeine-late",
+      0.4695
+     ],
+     [
+      "intervention/reduce-intensity",
+      0.4575
+     ],
+     [
+      "metric/rpe",
+      0.452
+     ]
+    ],
+    "rrf_fulltext+vector_label": [
+     [
+      "metric/pa-volume",
+      0.0323
+     ],
+     [
+      "metric/rpe",
+      0.0164
+     ],
+     [
+      "intervention/sleep-extension",
+      0.0161
+     ],
+     [
+      "intervention/fixed-schedule",
+      0.0156
+     ],
+     [
+      "metric/sleep-duration",
+      0.0154
+     ]
+    ],
+    "weighted_fulltext+vector_label": [
+     [
+      "metric/pa-volume",
+      0.9299
+     ],
+     [
+      "metric/rpe",
+      0.5
+     ],
+     [
+      "intervention/sleep-extension",
+      0.4749
+     ],
+     [
+      "intervention/fixed-schedule",
+      0.4218
+     ],
+     [
+      "metric/sleep-duration",
+      0.4101
+     ]
+    ]
+   },
+   "passages": {
+    "fulltext": [],
+    "vector": [
+     [
+      "psg-clm-0001",
+      0.5449
+     ],
+     [
+      "psg-clm-0002",
+      0.5429
+     ],
+     [
+      "psg-clm-0021",
+      0.5259
+     ],
+     [
+      "psg-clm-0024",
+      0.5057
+     ],
+     [
+      "psg-clm-0012",
+      0.4966
+     ]
+    ],
+    "vector_instruction": [
+     [
+      "psg-clm-0002",
+      0.5384
+     ],
+     [
+      "psg-clm-0001",
+      0.5244
+     ],
+     [
+      "psg-clm-0024",
+      0.5087
+     ],
+     [
+      "psg-clm-0021",
+      0.49
+     ],
+     [
+      "psg-clm-0032",
+      0.472
+     ]
+    ],
+    "rrf_fulltext+vector": [
+     [
+      "psg-clm-0001",
+      0.0164
+     ],
+     [
+      "psg-clm-0002",
+      0.0161
+     ],
+     [
+      "psg-clm-0021",
+      0.0159
+     ],
+     [
+      "psg-clm-0024",
+      0.0156
+     ],
+     [
+      "psg-clm-0012",
+      0.0154
+     ]
+    ],
+    "rrf_fulltext+vector_instruction": [
+     [
+      "psg-clm-0002",
+      0.0164
+     ],
+     [
+      "psg-clm-0001",
+      0.0161
+     ],
+     [
+      "psg-clm-0024",
+      0.0159
+     ],
+     [
+      "psg-clm-0021",
+      0.0156
+     ],
+     [
+      "psg-clm-0032",
+      0.0154
+     ]
+    ],
+    "weighted_fulltext+vector": [
+     [
+      "psg-clm-0001",
+      0.5
+     ],
+     [
+      "psg-clm-0002",
+      0.4938
+     ],
+     [
+      "psg-clm-0021",
+      0.4418
+     ],
+     [
+      "psg-clm-0024",
+      0.3799
+     ],
+     [
+      "psg-clm-0012",
+      0.3522
+     ]
+    ]
+   },
+   "first_gold_rank": {
+    "concepts": {
+     "fulltext": null,
+     "vector_label": 5,
+     "vector_def": 10,
+     "rrf_fulltext+vector_label": 5,
+     "weighted_fulltext+vector_label": 5
+    },
+    "passages": {
+     "fulltext": null,
+     "vector": 1,
+     "vector_instruction": 2,
+     "rrf_fulltext+vector": 1,
+     "rrf_fulltext+vector_instruction": 2,
+     "weighted_fulltext+vector": 1
+    }
+   }
+  },
+  {
+   "id": "q15",
+   "category": "paraphrase",
+   "text": "这周跑量比上周翻了一倍，身体有点跟不上",
+   "gold_concepts": [
+    "state/load-increase",
+    "metric/training-load"
+   ],
+   "gold_passages": [
+    "psg-clm-0021",
+    "psg-clm-0023"
+   ],
+   "lexical_overlap": {
+    "alias_substring_concepts": [],
+    "shared_bigrams_with_any_label": [
+     "身体"
+    ]
+   },
+   "concepts": {
+    "fulltext": [
+     [
+      "metric/pa-volume",
+      1.0766
+     ]
+    ],
+    "vector_label": [
+     [
+      "metric/pa-volume",
+      0.6337
+     ],
+     [
+      "state/load-increase",
+      0.6231
+     ],
+     [
+      "intervention/gradual-progression",
+      0.5797
+     ],
+     [
+      "metric/rpe",
+      0.533
+     ],
+     [
+      "intervention/reduce-intensity",
+      0.5301
+     ]
+    ],
+    "vector_def": [
+     [
+      "metric/pa-volume",
+      0.606
+     ],
+     [
+      "state/load-increase",
+      0.5874
+     ],
+     [
+      "metric/training-load",
+      0.5233
+     ],
+     [
+      "metric/rpe",
+      0.5127
+     ],
+     [
+      "state/exercise-symptoms",
+      0.5109
+     ]
+    ],
+    "rrf_fulltext+vector_label": [
+     [
+      "metric/pa-volume",
+      0.0328
+     ],
+     [
+      "state/load-increase",
+      0.0161
+     ],
+     [
+      "intervention/gradual-progression",
+      0.0159
+     ],
+     [
+      "metric/rpe",
+      0.0156
+     ],
+     [
+      "intervention/reduce-intensity",
+      0.0154
+     ]
+    ],
+    "weighted_fulltext+vector_label": [
+     [
+      "metric/pa-volume",
+      1.0
+     ],
+     [
+      "state/load-increase",
+      0.4853
+     ],
+     [
+      "intervention/gradual-progression",
+      0.425
+     ],
+     [
+      "metric/rpe",
+      0.3599
+     ],
+     [
+      "intervention/reduce-intensity",
+      0.3559
+     ]
+    ]
+   },
+   "passages": {
+    "fulltext": [],
+    "vector": [
+     [
+      "psg-clm-0012",
+      0.615
+     ],
+     [
+      "psg-clm-0023",
+      0.6041
+     ],
+     [
+      "psg-clm-0021",
+      0.586
+     ],
+     [
+      "psg-clm-0002",
+      0.5522
+     ],
+     [
+      "psg-clm-0033",
+      0.5435
+     ]
+    ],
+    "vector_instruction": [
+     [
+      "psg-clm-0012",
+      0.5541
+     ],
+     [
+      "psg-clm-0023",
+      0.5449
+     ],
+     [
+      "psg-clm-0021",
+      0.5446
+     ],
+     [
+      "psg-clm-0002",
+      0.5326
+     ],
+     [
+      "psg-clm-0033",
+      0.5315
+     ]
+    ],
+    "rrf_fulltext+vector": [
+     [
+      "psg-clm-0012",
+      0.0164
+     ],
+     [
+      "psg-clm-0023",
+      0.0161
+     ],
+     [
+      "psg-clm-0021",
+      0.0159
+     ],
+     [
+      "psg-clm-0002",
+      0.0156
+     ],
+     [
+      "psg-clm-0033",
+      0.0154
+     ]
+    ],
+    "rrf_fulltext+vector_instruction": [
+     [
+      "psg-clm-0012",
+      0.0164
+     ],
+     [
+      "psg-clm-0023",
+      0.0161
+     ],
+     [
+      "psg-clm-0021",
+      0.0159
+     ],
+     [
+      "psg-clm-0002",
+      0.0156
+     ],
+     [
+      "psg-clm-0033",
+      0.0154
+     ]
+    ],
+    "weighted_fulltext+vector": [
+     [
+      "psg-clm-0012",
+      0.5
+     ],
+     [
+      "psg-clm-0023",
+      0.4718
+     ],
+     [
+      "psg-clm-0021",
+      0.425
+     ],
+     [
+      "psg-clm-0002",
+      0.3375
+     ],
+     [
+      "psg-clm-0033",
+      0.315
+     ]
+    ]
+   },
+   "first_gold_rank": {
+    "concepts": {
+     "fulltext": null,
+     "vector_label": 2,
+     "vector_def": 2,
+     "rrf_fulltext+vector_label": 2,
+     "weighted_fulltext+vector_label": 2
+    },
+    "passages": {
+     "fulltext": null,
+     "vector": 2,
+     "vector_instruction": 2,
+     "rrf_fulltext+vector": 2,
+     "rrf_fulltext+vector_instruction": 2,
+     "weighted_fulltext+vector": 2
+    }
+   }
+  },
+  {
+   "id": "q16",
+   "category": "paraphrase",
+   "text": "整天坐办公室，想动起来该从哪儿开头",
+   "gold_concepts": [
+    "goal/start-exercise",
+    "intervention/gradual-progression"
+   ],
+   "gold_passages": [
+    "psg-clm-0011",
+    "psg-clm-0012"
+   ],
+   "lexical_overlap": {
+    "alias_substring_concepts": [],
+    "shared_bigrams_with_any_label": []
+   },
+   "concepts": {
+    "fulltext": [],
+    "vector_label": [
+     [
+      "goal/start-exercise",
+      0.5384
+     ],
+     [
+      "intervention/gradual-progression",
+      0.4761
+     ],
+     [
+      "intervention/fixed-schedule",
+      0.466
+     ],
+     [
+      "state/irregular-schedule",
+      0.4154
+     ],
+     [
+      "metric/rpe",
+      0.404
+     ]
+    ],
+    "vector_def": [
+     [
+      "goal/start-exercise",
+      0.5216
+     ],
+     [
+      "metric/sleep-onset-latency",
+      0.4315
+     ],
+     [
+      "intervention/fixed-schedule",
+      0.4217
+     ],
+     [
+      "intervention/reduce-intensity",
+      0.4209
+     ],
+     [
+      "intervention/gradual-progression",
+      0.4133
+     ]
+    ],
+    "rrf_fulltext+vector_label": [
+     [
+      "goal/start-exercise",
+      0.0164
+     ],
+     [
+      "intervention/gradual-progression",
+      0.0161
+     ],
+     [
+      "intervention/fixed-schedule",
+      0.0159
+     ],
+     [
+      "state/irregular-schedule",
+      0.0156
+     ],
+     [
+      "metric/rpe",
+      0.0154
+     ]
+    ],
+    "weighted_fulltext+vector_label": [
+     [
+      "goal/start-exercise",
+      0.5
+     ],
+     [
+      "intervention/gradual-progression",
+      0.3959
+     ],
+     [
+      "intervention/fixed-schedule",
+      0.3789
+     ],
+     [
+      "state/irregular-schedule",
+      0.2944
+     ],
+     [
+      "metric/rpe",
+      0.2753
+     ]
+    ]
+   },
+   "passages": {
+    "fulltext": [],
+    "vector": [
+     [
+      "psg-clm-0012",
+      0.4889
+     ],
+     [
+      "psg-clm-0010",
+      0.4417
+     ],
+     [
+      "psg-clm-0011",
+      0.4297
+     ],
+     [
+      "psg-clm-0032",
+      0.4183
+     ],
+     [
+      "psg-clm-0002",
+      0.3923
+     ]
+    ],
+    "vector_instruction": [
+     [
+      "psg-clm-0012",
+      0.4336
+     ],
+     [
+      "psg-clm-0010",
+      0.3992
+     ],
+     [
+      "psg-clm-0011",
+      0.3947
+     ],
+     [
+      "psg-clm-0032",
+      0.391
+     ],
+     [
+      "psg-clm-0002",
+      0.3885
+     ]
+    ],
+    "rrf_fulltext+vector": [
+     [
+      "psg-clm-0012",
+      0.0164
+     ],
+     [
+      "psg-clm-0010",
+      0.0161
+     ],
+     [
+      "psg-clm-0011",
+      0.0159
+     ],
+     [
+      "psg-clm-0032",
+      0.0156
+     ],
+     [
+      "psg-clm-0002",
+      0.0154
+     ]
+    ],
+    "rrf_fulltext+vector_instruction": [
+     [
+      "psg-clm-0012",
+      0.0164
+     ],
+     [
+      "psg-clm-0010",
+      0.0161
+     ],
+     [
+      "psg-clm-0011",
+      0.0159
+     ],
+     [
+      "psg-clm-0032",
+      0.0156
+     ],
+     [
+      "psg-clm-0002",
+      0.0154
+     ]
+    ],
+    "weighted_fulltext+vector": [
+     [
+      "psg-clm-0012",
+      0.5
+     ],
+     [
+      "psg-clm-0010",
+      0.4008
+     ],
+     [
+      "psg-clm-0011",
+      0.3757
+     ],
+     [
+      "psg-clm-0032",
+      0.3518
+     ],
+     [
+      "psg-clm-0002",
+      0.297
+     ]
+    ]
+   },
+   "first_gold_rank": {
+    "concepts": {
+     "fulltext": null,
+     "vector_label": 1,
+     "vector_def": 1,
+     "rrf_fulltext+vector_label": 1,
+     "weighted_fulltext+vector_label": 1
+    },
+    "passages": {
+     "fulltext": null,
+     "vector": 1,
+     "vector_instruction": 1,
+     "rrf_fulltext+vector": 1,
+     "rrf_fulltext+vector_instruction": 1,
+     "weighted_fulltext+vector": 1
+    }
+   }
+  },
+  {
+   "id": "q17",
+   "category": "paraphrase",
+   "text": "周末熬夜工作日早起，生物钟乱糟糟",
+   "gold_concepts": [
+    "state/irregular-schedule",
+    "intervention/fixed-schedule"
+   ],
+   "gold_passages": [
+    "psg-clm-0032"
+   ],
+   "lexical_overlap": {
+    "alias_substring_concepts": [],
+    "shared_bigrams_with_any_label": []
+   },
+   "concepts": {
+    "fulltext": [],
+    "vector_label": [
+     [
+      "intervention/sleep-extension",
+      0.6006
+     ],
+     [
+      "intervention/fixed-schedule",
+      0.5623
+     ],
+     [
+      "state/irregular-schedule",
+      0.5592
+     ],
+     [
+      "metric/sleep-duration",
+      0.5316
+     ],
+     [
+      "goal/sleep-quality",
+      0.5179
+     ]
+    ],
+    "vector_def": [
+     [
+      "behavior/caffeine-late",
+      0.5716
+     ],
+     [
+      "intervention/reduce-intensity",
+      0.5531
+     ],
+     [
+      "intervention/sleep-extension",
+      0.5386
+     ],
+     [
+      "goal/sleep-quality",
+      0.5209
+     ],
+     [
+      "metric/sleep-duration",
+      0.5153
+     ]
+    ],
+    "rrf_fulltext+vector_label": [
+     [
+      "intervention/sleep-extension",
+      0.0164
+     ],
+     [
+      "intervention/fixed-schedule",
+      0.0161
+     ],
+     [
+      "state/irregular-schedule",
+      0.0159
+     ],
+     [
+      "metric/sleep-duration",
+      0.0156
+     ],
+     [
+      "goal/sleep-quality",
+      0.0154
+     ]
+    ],
+    "weighted_fulltext+vector_label": [
+     [
+      "intervention/sleep-extension",
+      0.5
+     ],
+     [
+      "intervention/fixed-schedule",
+      0.4343
+     ],
+     [
+      "state/irregular-schedule",
+      0.429
+     ],
+     [
+      "metric/sleep-duration",
+      0.3817
+     ],
+     [
+      "goal/sleep-quality",
+      0.3583
+     ]
+    ]
+   },
+   "passages": {
+    "fulltext": [],
+    "vector": [
+     [
+      "psg-clm-0031",
+      0.6084
+     ],
+     [
+      "psg-clm-0020",
+      0.6063
+     ],
+     [
+      "psg-clm-0032",
+      0.5669
+     ],
+     [
+      "psg-clm-0030",
+      0.5653
+     ],
+     [
+      "psg-clm-0022",
+      0.5651
+     ]
+    ],
+    "vector_instruction": [
+     [
+      "psg-clm-0031",
+      0.5747
+     ],
+     [
+      "psg-clm-0020",
+      0.5336
+     ],
+     [
+      "psg-clm-0024",
+      0.529
+     ],
+     [
+      "psg-clm-0032",
+      0.5228
+     ],
+     [
+      "psg-clm-0001",
+      0.5174
+     ]
+    ],
+    "rrf_fulltext+vector": [
+     [
+      "psg-clm-0031",
+      0.0164
+     ],
+     [
+      "psg-clm-0020",
+      0.0161
+     ],
+     [
+      "psg-clm-0032",
+      0.0159
+     ],
+     [
+      "psg-clm-0030",
+      0.0156
+     ],
+     [
+      "psg-clm-0022",
+      0.0154
+     ]
+    ],
+    "rrf_fulltext+vector_instruction": [
+     [
+      "psg-clm-0031",
+      0.0164
+     ],
+     [
+      "psg-clm-0020",
+      0.0161
+     ],
+     [
+      "psg-clm-0024",
+      0.0159
+     ],
+     [
+      "psg-clm-0032",
+      0.0156
+     ],
+     [
+      "psg-clm-0001",
+      0.0154
+     ]
+    ],
+    "weighted_fulltext+vector": [
+     [
+      "psg-clm-0031",
+      0.5
+     ],
+     [
+      "psg-clm-0020",
+      0.496
+     ],
+     [
+      "psg-clm-0032",
+      0.4213
+     ],
+     [
+      "psg-clm-0030",
+      0.4182
+     ],
+     [
+      "psg-clm-0022",
+      0.4178
+     ]
+    ]
+   },
+   "first_gold_rank": {
+    "concepts": {
+     "fulltext": null,
+     "vector_label": 2,
+     "vector_def": 7,
+     "rrf_fulltext+vector_label": 2,
+     "weighted_fulltext+vector_label": 2
+    },
+    "passages": {
+     "fulltext": null,
+     "vector": 3,
+     "vector_instruction": 4,
+     "rrf_fulltext+vector": 3,
+     "rrf_fulltext+vector_instruction": 4,
+     "weighted_fulltext+vector": 3
+    }
+   }
+  },
+  {
+   "id": "q18",
+   "category": "paraphrase",
+   "text": "撸铁撸到十点半才回家，是不是因此辗转难眠",
+   "gold_concepts": [
+    "behavior/late-vigorous-training",
+    "metric/sleep-onset-latency"
+   ],
+   "gold_passages": [
+    "psg-clm-0033"
+   ],
+   "lexical_overlap": {
+    "alias_substring_concepts": [],
+    "shared_bigrams_with_any_label": []
+   },
+   "concepts": {
+    "fulltext": [],
+    "vector_label": [
+     [
+      "metric/sleep-duration",
+      0.5499
+     ],
+     [
+      "intervention/sleep-extension",
+      0.5201
+     ],
+     [
+      "metric/rpe",
+      0.5073
+     ],
+     [
+      "state/sleep-debt",
+      0.4892
+     ],
+     [
+      "state/irregular-schedule",
+      0.4835
+     ]
+    ],
+    "vector_def": [
+     [
+      "metric/sleep-onset-latency",
+      0.4842
+     ],
+     [
+      "metric/sleep-duration",
+      0.4703
+     ],
+     [
+      "intervention/sleep-extension",
+      0.4658
+     ],
+     [
+      "behavior/caffeine-late",
+      0.4604
+     ],
+     [
+      "state/irregular-schedule",
+      0.4362
+     ]
+    ],
+    "rrf_fulltext+vector_label": [
+     [
+      "metric/sleep-duration",
+      0.0164
+     ],
+     [
+      "intervention/sleep-extension",
+      0.0161
+     ],
+     [
+      "metric/rpe",
+      0.0159
+     ],
+     [
+      "state/sleep-debt",
+      0.0156
+     ],
+     [
+      "state/irregular-schedule",
+      0.0154
+     ]
+    ],
+    "weighted_fulltext+vector_label": [
+     [
+      "metric/sleep-duration",
+      0.5
+     ],
+     [
+      "intervention/sleep-extension",
+      0.4328
+     ],
+     [
+      "metric/rpe",
+      0.4038
+     ],
+     [
+      "state/sleep-debt",
+      0.3629
+     ],
+     [
+      "state/irregular-schedule",
+      0.3501
+     ]
+    ]
+   },
+   "passages": {
+    "fulltext": [],
+    "vector": [
+     [
+      "psg-clm-0020",
+      0.5635
+     ],
+     [
+      "psg-clm-0030",
+      0.541
+     ],
+     [
+      "psg-clm-0024",
+      0.5159
+     ],
+     [
+      "psg-clm-0012",
+      0.5144
+     ],
+     [
+      "psg-clm-0033",
+      0.5062
+     ]
+    ],
+    "vector_instruction": [
+     [
+      "psg-clm-0020",
+      0.5388
+     ],
+     [
+      "psg-clm-0024",
+      0.5255
+     ],
+     [
+      "psg-clm-0030",
+      0.5187
+     ],
+     [
+      "psg-clm-0033",
+      0.4978
+     ],
+     [
+      "psg-clm-0032",
+      0.4874
+     ]
+    ],
+    "rrf_fulltext+vector": [
+     [
+      "psg-clm-0020",
+      0.0164
+     ],
+     [
+      "psg-clm-0030",
+      0.0161
+     ],
+     [
+      "psg-clm-0024",
+      0.0159
+     ],
+     [
+      "psg-clm-0012",
+      0.0156
+     ],
+     [
+      "psg-clm-0033",
+      0.0154
+     ]
+    ],
+    "rrf_fulltext+vector_instruction": [
+     [
+      "psg-clm-0020",
+      0.0164
+     ],
+     [
+      "psg-clm-0024",
+      0.0161
+     ],
+     [
+      "psg-clm-0030",
+      0.0159
+     ],
+     [
+      "psg-clm-0033",
+      0.0156
+     ],
+     [
+      "psg-clm-0032",
+      0.0154
+     ]
+    ],
+    "weighted_fulltext+vector": [
+     [
+      "psg-clm-0020",
+      0.5
+     ],
+     [
+      "psg-clm-0030",
+      0.4489
+     ],
+     [
+      "psg-clm-0024",
+      0.3918
+     ],
+     [
+      "psg-clm-0012",
+      0.3882
+     ],
+     [
+      "psg-clm-0033",
+      0.3696
+     ]
+    ]
+   },
+   "first_gold_rank": {
+    "concepts": {
+     "fulltext": null,
+     "vector_label": 9,
+     "vector_def": 1,
+     "rrf_fulltext+vector_label": 9,
+     "weighted_fulltext+vector_label": 9
+    },
+    "passages": {
+     "fulltext": null,
+     "vector": 5,
+     "vector_instruction": 4,
+     "rrf_fulltext+vector": 5,
+     "rrf_fulltext+vector_instruction": 4,
+     "weighted_fulltext+vector": 5
+    }
+   }
+  },
+  {
+   "id": "q19",
+   "category": "paraphrase",
+   "text": "晚饭配了两杯红酒，第二天手环上的身体状态分很难看",
+   "gold_concepts": [
+    "behavior/alcohol-evening",
+    "state/hrv-below-baseline"
+   ],
+   "gold_passages": [
+    "psg-clm-0022"
+   ],
+   "lexical_overlap": {
+    "alias_substring_concepts": [],
+    "shared_bigrams_with_any_label": [
+     "身体"
+    ]
+   },
+   "concepts": {
+    "fulltext": [
+     [
+      "metric/pa-volume",
+      1.0766
+     ]
+    ],
+    "vector_label": [
+     [
+      "behavior/alcohol-evening",
+      0.5373
+     ],
+     [
+      "metric/rpe",
+      0.5273
+     ],
+     [
+      "state/sleep-debt",
+      0.5162
+     ],
+     [
+      "behavior/caffeine-late",
+      0.5097
+     ],
+     [
+      "intervention/sleep-extension",
+      0.4634
+     ]
+    ],
+    "vector_def": [
+     [
+      "behavior/alcohol-evening",
+      0.6134
+     ],
+     [
+      "behavior/caffeine-late",
+      0.5328
+     ],
+     [
+      "metric/rpe",
+      0.5103
+     ],
+     [
+      "metric/sleep-onset-latency",
+      0.4356
+     ],
+     [
+      "state/sleep-debt",
+      0.4345
+     ]
+    ],
+    "rrf_fulltext+vector_label": [
+     [
+      "metric/pa-volume",
+      0.0289
+     ],
+     [
+      "behavior/alcohol-evening",
+      0.0164
+     ],
+     [
+      "metric/rpe",
+      0.0161
+     ],
+     [
+      "state/sleep-debt",
+      0.0159
+     ],
+     [
+      "behavior/caffeine-late",
+      0.0156
+     ]
+    ],
+    "weighted_fulltext+vector_label": [
+     [
+      "metric/pa-volume",
+      0.7262
+     ],
+     [
+      "behavior/alcohol-evening",
+      0.5
+     ],
+     [
+      "metric/rpe",
+      0.4846
+     ],
+     [
+      "state/sleep-debt",
+      0.4674
+     ],
+     [
+      "behavior/caffeine-late",
+      0.4572
+     ]
+    ]
+   },
+   "passages": {
+    "fulltext": [],
+    "vector": [
+     [
+      "psg-clm-0022",
+      0.5908
+     ],
+     [
+      "psg-clm-0020",
+      0.5275
+     ],
+     [
+      "psg-clm-0031",
+      0.505
+     ],
+     [
+      "psg-clm-0030",
+      0.4979
+     ],
+     [
+      "psg-clm-0001",
+      0.4667
+     ]
+    ],
+    "vector_instruction": [
+     [
+      "psg-clm-0022",
+      0.5427
+     ],
+     [
+      "psg-clm-0020",
+      0.4903
+     ],
+     [
+      "psg-clm-0031",
+      0.4691
+     ],
+     [
+      "psg-clm-0030",
+      0.4572
+     ],
+     [
+      "psg-clm-0033",
+      0.4465
+     ]
+    ],
+    "rrf_fulltext+vector": [
+     [
+      "psg-clm-0022",
+      0.0164
+     ],
+     [
+      "psg-clm-0020",
+      0.0161
+     ],
+     [
+      "psg-clm-0031",
+      0.0159
+     ],
+     [
+      "psg-clm-0030",
+      0.0156
+     ],
+     [
+      "psg-clm-0001",
+      0.0154
+     ]
+    ],
+    "rrf_fulltext+vector_instruction": [
+     [
+      "psg-clm-0022",
+      0.0164
+     ],
+     [
+      "psg-clm-0020",
+      0.0161
+     ],
+     [
+      "psg-clm-0031",
+      0.0159
+     ],
+     [
+      "psg-clm-0030",
+      0.0156
+     ],
+     [
+      "psg-clm-0033",
+      0.0154
+     ]
+    ],
+    "weighted_fulltext+vector": [
+     [
+      "psg-clm-0022",
+      0.5
+     ],
+     [
+      "psg-clm-0020",
+      0.3977
+     ],
+     [
+      "psg-clm-0031",
+      0.3613
+     ],
+     [
+      "psg-clm-0030",
+      0.3498
+     ],
+     [
+      "psg-clm-0001",
+      0.2994
+     ]
+    ]
+   },
+   "first_gold_rank": {
+    "concepts": {
+     "fulltext": null,
+     "vector_label": 1,
+     "vector_def": 1,
+     "rrf_fulltext+vector_label": 2,
+     "weighted_fulltext+vector_label": 2
+    },
+    "passages": {
+     "fulltext": null,
+     "vector": 1,
+     "vector_instruction": 1,
+     "rrf_fulltext+vector": 1,
+     "rrf_fulltext+vector_instruction": 1,
+     "weighted_fulltext+vector": 1
+    }
+   }
+  },
+  {
+   "id": "q20",
+   "category": "paraphrase",
+   "text": "想把心肺练上去，看身体每天的状态决定练不练有帮助吗",
+   "gold_concepts": [
+    "intervention/hrv-guided-training",
+    "metric/vo2max"
+   ],
+   "gold_passages": [
+    "psg-clm-0003",
+    "psg-clm-0004",
+    "psg-clm-0005"
+   ],
+   "lexical_overlap": {
+    "alias_substring_concepts": [],
+    "shared_bigrams_with_any_label": [
+     "心肺",
+     "身体"
+    ]
+   },
+   "concepts": {
+    "fulltext": [
+     [
+      "metric/vo2max",
+      1.3138
+     ],
+     [
+      "metric/pa-volume",
+      1.0766
+     ]
+    ],
+    "vector_label": [
+     [
+      "state/exercise-symptoms",
+      0.5692
+     ],
+     [
+      "state/load-increase",
+      0.5687
+     ],
+     [
+      "intervention/reduce-intensity",
+      0.5202
+     ],
+     [
+      "metric/rpe",
+      0.5124
+     ],
+     [
+      "metric/vo2max",
+      0.4982
+     ]
+    ],
+    "vector_def": [
+     [
+      "state/load-increase",
+      0.5541
+     ],
+     [
+      "goal/recovery",
+      0.5351
+     ],
+     [
+      "state/exercise-symptoms",
+      0.5283
+     ],
+     [
+      "metric/training-load",
+      0.4963
+     ],
+     [
+      "intervention/hiit",
+      0.4768
+     ]
+    ],
+    "rrf_fulltext+vector_label": [
+     [
+      "metric/vo2max",
+      0.0318
+     ],
+     [
+      "metric/pa-volume",
+      0.0313
+     ],
+     [
+      "state/exercise-symptoms",
+      0.0164
+     ],
+     [
+      "state/load-increase",
+      0.0161
+     ],
+     [
+      "intervention/reduce-intensity",
+      0.0159
+     ]
+    ],
+    "weighted_fulltext+vector_label": [
+     [
+      "metric/vo2max",
+      0.882
+     ],
+     [
+      "metric/pa-volume",
+      0.7766
+     ],
+     [
+      "state/exercise-symptoms",
+      0.5
+     ],
+     [
+      "state/load-increase",
+      0.4992
+     ],
+     [
+      "intervention/reduce-intensity",
+      0.4186
+     ]
+    ]
+   },
+   "passages": {
+    "fulltext": [],
+    "vector": [
+     [
+      "psg-clm-0023",
+      0.6235
+     ],
+     [
+      "psg-clm-0011",
+      0.5577
+     ],
+     [
+      "psg-clm-0024",
+      0.5575
+     ],
+     [
+      "psg-clm-0021",
+      0.5564
+     ],
+     [
+      "psg-clm-0010",
+      0.5467
+     ]
+    ],
+    "vector_instruction": [
+     [
+      "psg-clm-0023",
+      0.5785
+     ],
+     [
+      "psg-clm-0024",
+      0.5566
+     ],
+     [
+      "psg-clm-0021",
+      0.5488
+     ],
+     [
+      "psg-clm-0011",
+      0.5348
+     ],
+     [
+      "psg-clm-0033",
+      0.5277
+     ]
+    ],
+    "rrf_fulltext+vector": [
+     [
+      "psg-clm-0023",
+      0.0164
+     ],
+     [
+      "psg-clm-0011",
+      0.0161
+     ],
+     [
+      "psg-clm-0024",
+      0.0159
+     ],
+     [
+      "psg-clm-0021",
+      0.0156
+     ],
+     [
+      "psg-clm-0010",
+      0.0154
+     ]
+    ],
+    "rrf_fulltext+vector_instruction": [
+     [
+      "psg-clm-0023",
+      0.0164
+     ],
+     [
+      "psg-clm-0024",
+      0.0161
+     ],
+     [
+      "psg-clm-0021",
+      0.0159
+     ],
+     [
+      "psg-clm-0011",
+      0.0156
+     ],
+     [
+      "psg-clm-0033",
+      0.0154
+     ]
+    ],
+    "weighted_fulltext+vector": [
+     [
+      "psg-clm-0023",
+      0.5
+     ],
+     [
+      "psg-clm-0011",
+      0.3768
+     ],
+     [
+      "psg-clm-0024",
+      0.3764
+     ],
+     [
+      "psg-clm-0021",
+      0.3744
+     ],
+     [
+      "psg-clm-0010",
+      0.3561
+     ]
+    ]
+   },
+   "first_gold_rank": {
+    "concepts": {
+     "fulltext": 1,
+     "vector_label": 5,
+     "vector_def": 9,
+     "rrf_fulltext+vector_label": 1,
+     "weighted_fulltext+vector_label": 1
+    },
+    "passages": {
+     "fulltext": null,
+     "vector": 9,
+     "vector_instruction": 7,
+     "rrf_fulltext+vector": 9,
+     "rrf_fulltext+vector_instruction": 7,
+     "weighted_fulltext+vector": 9
+    }
+   }
+  },
+  {
+   "id": "q21",
+   "category": "english_mixed",
+   "text": "my resting heart rate is higher than usual, am I overtrained?",
+   "gold_concepts": [
+    "metric/resting-hr",
+    "state/load-increase"
+   ],
+   "gold_passages": [
+    "psg-clm-0023"
+   ],
+   "lexical_overlap": {
+    "alias_substring_concepts": [
+     "metric/hrv-nightly",
+     "metric/resting-hr"
+    ],
+    "shared_bigrams_with_any_label": []
+   },
+   "concepts": {
+    "fulltext": [
+     [
+      "metric/resting-hr",
+      3.7106
+     ],
+     [
+      "metric/hrv-nightly",
+      2.0972
+     ]
+    ],
+    "vector_label": [
+     [
+      "metric/resting-hr",
+      0.694
+     ],
+     [
+      "metric/hrv-nightly",
+      0.6394
+     ],
+     [
+      "state/hrv-below-baseline",
+      0.4836
+     ],
+     [
+      "state/exercise-symptoms",
+      0.4467
+     ],
+     [
+      "metric/rpe",
+      0.434
+     ]
+    ],
+    "vector_def": [
+     [
+      "metric/resting-hr",
+      0.5187
+     ],
+     [
+      "state/hrv-below-baseline",
+      0.4597
+     ],
+     [
+      "metric/rpe",
+      0.4584
+     ],
+     [
+      "metric/hrv-nightly",
+      0.4467
+     ],
+     [
+      "metric/training-load",
+      0.4285
+     ]
+    ],
+    "rrf_fulltext+vector_label": [
+     [
+      "metric/resting-hr",
+      0.0328
+     ],
+     [
+      "metric/hrv-nightly",
+      0.0323
+     ],
+     [
+      "state/hrv-below-baseline",
+      0.0159
+     ],
+     [
+      "state/exercise-symptoms",
+      0.0156
+     ],
+     [
+      "metric/rpe",
+      0.0154
+     ]
+    ],
+    "weighted_fulltext+vector_label": [
+     [
+      "metric/resting-hr",
+      1.0
+     ],
+     [
+      "metric/hrv-nightly",
+      0.7212
+     ],
+     [
+      "state/hrv-below-baseline",
+      0.2634
+     ],
+     [
+      "state/exercise-symptoms",
+      0.222
+     ],
+     [
+      "metric/rpe",
+      0.2077
+     ]
+    ]
+   },
+   "passages": {
+    "fulltext": [],
+    "vector": [
+     [
+      "psg-clm-0020",
+      0.4479
+     ],
+     [
+      "psg-clm-0021",
+      0.3969
+     ],
+     [
+      "psg-clm-0022",
+      0.3956
+     ],
+     [
+      "psg-clm-0012",
+      0.3917
+     ],
+     [
+      "psg-clm-0030",
+      0.3858
+     ]
+    ],
+    "vector_instruction": [
+     [
+      "psg-clm-0020",
+      0.3637
+     ],
+     [
+      "psg-clm-0002",
+      0.349
+     ],
+     [
+      "psg-clm-0021",
+      0.347
+     ],
+     [
+      "psg-clm-0030",
+      0.3357
+     ],
+     [
+      "psg-clm-0005",
+      0.33
+     ]
+    ],
+    "rrf_fulltext+vector": [
+     [
+      "psg-clm-0020",
+      0.0164
+     ],
+     [
+      "psg-clm-0021",
+      0.0161
+     ],
+     [
+      "psg-clm-0022",
+      0.0159
+     ],
+     [
+      "psg-clm-0012",
+      0.0156
+     ],
+     [
+      "psg-clm-0030",
+      0.0154
+     ]
+    ],
+    "rrf_fulltext+vector_instruction": [
+     [
+      "psg-clm-0020",
+      0.0164
+     ],
+     [
+      "psg-clm-0002",
+      0.0161
+     ],
+     [
+      "psg-clm-0021",
+      0.0159
+     ],
+     [
+      "psg-clm-0030",
+      0.0156
+     ],
+     [
+      "psg-clm-0005",
+      0.0154
+     ]
+    ],
+    "weighted_fulltext+vector": [
+     [
+      "psg-clm-0020",
+      0.5
+     ],
+     [
+      "psg-clm-0021",
+      0.3006
+     ],
+     [
+      "psg-clm-0022",
+      0.2955
+     ],
+     [
+      "psg-clm-0012",
+      0.2802
+     ],
+     [
+      "psg-clm-0030",
+      0.2571
+     ]
+    ]
+   },
+   "first_gold_rank": {
+    "concepts": {
+     "fulltext": 1,
+     "vector_label": 1,
+     "vector_def": 1,
+     "rrf_fulltext+vector_label": 1,
+     "weighted_fulltext+vector_label": 1
+    },
+    "passages": {
+     "fulltext": null,
+     "vector": 7,
+     "vector_instruction": 13,
+     "rrf_fulltext+vector": 7,
+     "rrf_fulltext+vector_instruction": 13,
+     "weighted_fulltext+vector": 7
+    }
+   }
+  },
+  {
+   "id": "q22",
+   "category": "english_mixed",
+   "text": "does caffeine after lunch hurt my sleep",
+   "gold_concepts": [
+    "behavior/caffeine-late",
+    "goal/sleep-quality"
+   ],
+   "gold_passages": [
+    "psg-clm-0030",
+    "psg-clm-0031"
+   ],
+   "lexical_overlap": {
+    "alias_substring_concepts": [
+     "behavior/caffeine-late",
+     "metric/sleep-duration",
+     "metric/sleep-onset-latency"
+    ],
+    "shared_bigrams_with_any_label": []
+   },
+   "concepts": {
+    "fulltext": [
+     [
+      "behavior/caffeine-late",
+      1.1051
+     ],
+     [
+      "metric/sleep-onset-latency",
+      0.9883
+     ],
+     [
+      "metric/sleep-duration",
+      0.9098
+     ]
+    ],
+    "vector_label": [
+     [
+      "behavior/caffeine-late",
+      0.5496
+     ],
+     [
+      "metric/sleep-onset-latency",
+      0.5493
+     ],
+     [
+      "metric/sleep-duration",
+      0.5384
+     ],
+     [
+      "state/irregular-schedule",
+      0.4908
+     ],
+     [
+      "intervention/sleep-extension",
+      0.4512
+     ]
+    ],
+    "vector_def": [
+     [
+      "behavior/caffeine-late",
+      0.4835
+     ],
+     [
+      "intervention/sleep-extension",
+      0.4604
+     ],
+     [
+      "behavior/alcohol-evening",
+      0.4386
+     ],
+     [
+      "metric/sleep-onset-latency",
+      0.4231
+     ],
+     [
+      "metric/sleep-duration",
+      0.4129
+     ]
+    ],
+    "rrf_fulltext+vector_label": [
+     [
+      "behavior/caffeine-late",
+      0.0328
+     ],
+     [
+      "metric/sleep-onset-latency",
+      0.0323
+     ],
+     [
+      "metric/sleep-duration",
+      0.0317
+     ],
+     [
+      "state/irregular-schedule",
+      0.0156
+     ],
+     [
+      "intervention/sleep-extension",
+      0.0154
+     ]
+    ],
+    "weighted_fulltext+vector_label": [
+     [
+      "behavior/caffeine-late",
+      1.0
+     ],
+     [
+      "metric/sleep-onset-latency",
+      0.9464
+     ],
+     [
+      "metric/sleep-duration",
+      0.8904
+     ],
+     [
+      "state/irregular-schedule",
+      0.3884
+     ],
+     [
+      "intervention/sleep-extension",
+      0.3134
+     ]
+    ]
+   },
+   "passages": {
+    "fulltext": [],
+    "vector": [
+     [
+      "psg-clm-0020",
+      0.4734
+     ],
+     [
+      "psg-clm-0031",
+      0.4631
+     ],
+     [
+      "psg-clm-0030",
+      0.4434
+     ],
+     [
+      "psg-clm-0001",
+      0.4315
+     ],
+     [
+      "psg-clm-0022",
+      0.426
+     ]
+    ],
+    "vector_instruction": [
+     [
+      "psg-clm-0031",
+      0.4234
+     ],
+     [
+      "psg-clm-0020",
+      0.3984
+     ],
+     [
+      "psg-clm-0030",
+      0.3919
+     ],
+     [
+      "psg-clm-0024",
+      0.3815
+     ],
+     [
+      "psg-clm-0001",
+      0.3743
+     ]
+    ],
+    "rrf_fulltext+vector": [
+     [
+      "psg-clm-0020",
+      0.0164
+     ],
+     [
+      "psg-clm-0031",
+      0.0161
+     ],
+     [
+      "psg-clm-0030",
+      0.0159
+     ],
+     [
+      "psg-clm-0001",
+      0.0156
+     ],
+     [
+      "psg-clm-0022",
+      0.0154
+     ]
+    ],
+    "rrf_fulltext+vector_instruction": [
+     [
+      "psg-clm-0031",
+      0.0164
+     ],
+     [
+      "psg-clm-0020",
+      0.0161
+     ],
+     [
+      "psg-clm-0030",
+      0.0159
+     ],
+     [
+      "psg-clm-0024",
+      0.0156
+     ],
+     [
+      "psg-clm-0001",
+      0.0154
+     ]
+    ],
+    "weighted_fulltext+vector": [
+     [
+      "psg-clm-0020",
+      0.5
+     ],
+     [
+      "psg-clm-0031",
+      0.4715
+     ],
+     [
+      "psg-clm-0030",
+      0.4174
+     ],
+     [
+      "psg-clm-0001",
+      0.3849
+     ],
+     [
+      "psg-clm-0022",
+      0.3699
+     ]
+    ]
+   },
+   "first_gold_rank": {
+    "concepts": {
+     "fulltext": 1,
+     "vector_label": 1,
+     "vector_def": 1,
+     "rrf_fulltext+vector_label": 1,
+     "weighted_fulltext+vector_label": 1
+    },
+    "passages": {
+     "fulltext": null,
+     "vector": 2,
+     "vector_instruction": 1,
+     "rrf_fulltext+vector": 2,
+     "rrf_fulltext+vector_instruction": 1,
+     "weighted_fulltext+vector": 2
+    }
+   }
+  },
+  {
+   "id": "q23",
+   "category": "english_mixed",
+   "text": "HRV 一直 low，要不要 deload 一周",
+   "gold_concepts": [
+    "state/hrv-below-baseline",
+    "metric/hrv-nightly",
+    "intervention/reduce-intensity"
+   ],
+   "gold_passages": [
+    "psg-clm-0023",
+    "psg-clm-0021"
+   ],
+   "lexical_overlap": {
+    "alias_substring_concepts": [
+     "intervention/hrv-guided-training",
+     "metric/hrv-nightly",
+     "metric/training-load",
+     "state/hrv-below-baseline"
+    ],
+    "shared_bigrams_with_any_label": []
+   },
+   "concepts": {
+    "fulltext": [
+     [
+      "state/hrv-below-baseline",
+      1.6294
+     ],
+     [
+      "intervention/hrv-guided-training",
+      1.4838
+     ],
+     [
+      "metric/hrv-nightly",
+      1.2499
+     ]
+    ],
+    "vector_label": [
+     [
+      "state/hrv-below-baseline",
+      0.5685
+     ],
+     [
+      "metric/rpe",
+      0.5308
+     ],
+     [
+      "metric/hrv-nightly",
+      0.4911
+     ],
+     [
+      "metric/sleep-duration",
+      0.4909
+     ],
+     [
+      "intervention/reduce-intensity",
+      0.4891
+     ]
+    ],
+    "vector_def": [
+     [
+      "state/hrv-below-baseline",
+      0.5627
+     ],
+     [
+      "metric/training-load",
+      0.5266
+     ],
+     [
+      "intervention/reduce-intensity",
+      0.5112
+     ],
+     [
+      "metric/rpe",
+      0.4985
+     ],
+     [
+      "metric/pa-volume",
+      0.48
+     ]
+    ],
+    "rrf_fulltext+vector_label": [
+     [
+      "state/hrv-below-baseline",
+      0.0328
+     ],
+     [
+      "metric/hrv-nightly",
+      0.0317
+     ],
+     [
+      "intervention/hrv-guided-training",
+      0.0311
+     ],
+     [
+      "metric/rpe",
+      0.0161
+     ],
+     [
+      "metric/sleep-duration",
+      0.0156
+     ]
+    ],
+    "weighted_fulltext+vector_label": [
+     [
+      "state/hrv-below-baseline",
+      1.0
+     ],
+     [
+      "intervention/hrv-guided-training",
+      0.728
+     ],
+     [
+      "metric/hrv-nightly",
+      0.7027
+     ],
+     [
+      "metric/rpe",
+      0.4119
+     ],
+     [
+      "metric/sleep-duration",
+      0.3186
+     ]
+    ]
+   },
+   "passages": {
+    "fulltext": [
+     [
+      "psg-clm-0020",
+      0.5791
+     ],
+     [
+      "psg-clm-0022",
+      0.5791
+     ],
+     [
+      "psg-clm-0021",
+      0.5122
+     ],
+     [
+      "psg-clm-0005",
+      0.4592
+     ],
+     [
+      "psg-clm-0003",
+      0.4514
+     ]
+    ],
+    "vector": [
+     [
+      "psg-clm-0021",
+      0.5615
+     ],
+     [
+      "psg-clm-0020",
+      0.5309
+     ],
+     [
+      "psg-clm-0005",
+      0.5154
+     ],
+     [
+      "psg-clm-0011",
+      0.4983
+     ],
+     [
+      "psg-clm-0002",
+      0.4941
+     ]
+    ],
+    "vector_instruction": [
+     [
+      "psg-clm-0021",
+      0.5167
+     ],
+     [
+      "psg-clm-0005",
+      0.4793
+     ],
+     [
+      "psg-clm-0020",
+      0.4727
+     ],
+     [
+      "psg-clm-0002",
+      0.4695
+     ],
+     [
+      "psg-clm-0003",
+      0.4533
+     ]
+    ],
+    "rrf_fulltext+vector": [
+     [
+      "psg-clm-0020",
+      0.0325
+     ],
+     [
+      "psg-clm-0021",
+      0.0323
+     ],
+     [
+      "psg-clm-0005",
+      0.0315
+     ],
+     [
+      "psg-clm-0022",
+      0.0311
+     ],
+     [
+      "psg-clm-0004",
+      0.0303
+     ]
+    ],
+    "rrf_fulltext+vector_instruction": [
+     [
+      "psg-clm-0020",
+      0.0323
+     ],
+     [
+      "psg-clm-0021",
+      0.0323
+     ],
+     [
+      "psg-clm-0005",
+      0.0318
+     ],
+     [
+      "psg-clm-0022",
+      0.0308
+     ],
+     [
+      "psg-clm-0003",
+      0.0308
+     ]
+    ],
+    "weighted_fulltext+vector": [
+     [
+      "psg-clm-0021",
+      0.9423
+     ],
+     [
+      "psg-clm-0020",
+      0.8893
+     ],
+     [
+      "psg-clm-0005",
+      0.7296
+     ],
+     [
+      "psg-clm-0022",
+      0.7167
+     ],
+     [
+      "psg-clm-0004",
+      0.6273
+     ]
+    ]
+   },
+   "first_gold_rank": {
+    "concepts": {
+     "fulltext": 1,
+     "vector_label": 1,
+     "vector_def": 1,
+     "rrf_fulltext+vector_label": 1,
+     "weighted_fulltext+vector_label": 1
+    },
+    "passages": {
+     "fulltext": 3,
+     "vector": 1,
+     "vector_instruction": 1,
+     "rrf_fulltext+vector": 2,
+     "rrf_fulltext+vector_instruction": 2,
+     "weighted_fulltext+vector": 1
+    }
+   }
+  },
+  {
+   "id": "q24",
+   "category": "english_mixed",
+   "text": "how many minutes of cardio per week do adults need",
+   "gold_concepts": [
+    "metric/pa-volume"
+   ],
+   "gold_passages": [
+    "psg-clm-0002"
+   ],
+   "lexical_overlap": {
+    "alias_substring_concepts": [],
+    "shared_bigrams_with_any_label": []
+   },
+   "concepts": {
+    "fulltext": [],
+    "vector_label": [
+     [
+      "metric/hrv-nightly",
+      0.4956
+     ],
+     [
+      "metric/resting-hr",
+      0.4569
+     ],
+     [
+      "intervention/hrv-guided-training",
+      0.4321
+     ],
+     [
+      "metric/sleep-onset-latency",
+      0.4268
+     ],
+     [
+      "metric/training-load",
+      0.4264
+     ]
+    ],
+    "vector_def": [
+     [
+      "metric/pa-volume",
+      0.4453
+     ],
+     [
+      "metric/training-load",
+      0.439
+     ],
+     [
+      "metric/resting-hr",
+      0.4354
+     ],
+     [
+      "metric/sleep-onset-latency",
+      0.4199
+     ],
+     [
+      "metric/sleep-duration",
+      0.4026
+     ]
+    ],
+    "rrf_fulltext+vector_label": [
+     [
+      "metric/hrv-nightly",
+      0.0164
+     ],
+     [
+      "metric/resting-hr",
+      0.0161
+     ],
+     [
+      "intervention/hrv-guided-training",
+      0.0159
+     ],
+     [
+      "metric/sleep-onset-latency",
+      0.0156
+     ],
+     [
+      "metric/training-load",
+      0.0154
+     ]
+    ],
+    "weighted_fulltext+vector_label": [
+     [
+      "metric/hrv-nightly",
+      0.5
+     ],
+     [
+      "metric/resting-hr",
+      0.3939
+     ],
+     [
+      "intervention/hrv-guided-training",
+      0.3259
+     ],
+     [
+      "metric/sleep-onset-latency",
+      0.3116
+     ],
+     [
+      "metric/training-load",
+      0.3105
+     ]
+    ]
+   },
+   "passages": {
+    "fulltext": [],
+    "vector": [
+     [
+      "psg-clm-0002",
+      0.4709
+     ],
+     [
+      "psg-clm-0030",
+      0.4188
+     ],
+     [
+      "psg-clm-0031",
+      0.4066
+     ],
+     [
+      "psg-clm-0021",
+      0.4059
+     ],
+     [
+      "psg-clm-0012",
+      0.3876
+     ]
+    ],
+    "vector_instruction": [
+     [
+      "psg-clm-0002",
+      0.4465
+     ],
+     [
+      "psg-clm-0030",
+      0.3728
+     ],
+     [
+      "psg-clm-0031",
+      0.3703
+     ],
+     [
+      "psg-clm-0024",
+      0.3627
+     ],
+     [
+      "psg-clm-0021",
+      0.3559
+     ]
+    ],
+    "rrf_fulltext+vector": [
+     [
+      "psg-clm-0002",
+      0.0164
+     ],
+     [
+      "psg-clm-0030",
+      0.0161
+     ],
+     [
+      "psg-clm-0031",
+      0.0159
+     ],
+     [
+      "psg-clm-0021",
+      0.0156
+     ],
+     [
+      "psg-clm-0012",
+      0.0154
+     ]
+    ],
+    "rrf_fulltext+vector_instruction": [
+     [
+      "psg-clm-0002",
+      0.0164
+     ],
+     [
+      "psg-clm-0030",
+      0.0161
+     ],
+     [
+      "psg-clm-0031",
+      0.0159
+     ],
+     [
+      "psg-clm-0024",
+      0.0156
+     ],
+     [
+      "psg-clm-0021",
+      0.0154
+     ]
+    ],
+    "weighted_fulltext+vector": [
+     [
+      "psg-clm-0002",
+      0.5
+     ],
+     [
+      "psg-clm-0030",
+      0.3033
+     ],
+     [
+      "psg-clm-0031",
+      0.2571
+     ],
+     [
+      "psg-clm-0021",
+      0.2546
+     ],
+     [
+      "psg-clm-0012",
+      0.1855
+     ]
+    ]
+   },
+   "first_gold_rank": {
+    "concepts": {
+     "fulltext": null,
+     "vector_label": 10,
+     "vector_def": 1,
+     "rrf_fulltext+vector_label": 10,
+     "weighted_fulltext+vector_label": 10
+    },
+    "passages": {
+     "fulltext": null,
+     "vector": 1,
+     "vector_instruction": 1,
+     "rrf_fulltext+vector": 1,
+     "rrf_fulltext+vector_instruction": 1,
+     "weighted_fulltext+vector": 1
+    }
+   }
+  },
+  {
+   "id": "q25",
+   "category": "english_mixed",
+   "text": "睡了 6 hours 够不够",
+   "gold_concepts": [
+    "metric/sleep-duration"
+   ],
+   "gold_passages": [
+    "psg-clm-0001"
+   ],
+   "lexical_overlap": {
+    "alias_substring_concepts": [],
+    "shared_bigrams_with_any_label": []
+   },
+   "concepts": {
+    "fulltext": [],
+    "vector_label": [
+     [
+      "metric/sleep-duration",
+      0.6991
+     ],
+     [
+      "state/sleep-debt",
+      0.694
+     ],
+     [
+      "intervention/sleep-extension",
+      0.637
+     ],
+     [
+      "metric/sleep-onset-latency",
+      0.6118
+     ],
+     [
+      "metric/rpe",
+      0.5972
+     ]
+    ],
+    "vector_def": [
+     [
+      "state/sleep-debt",
+      0.617
+     ],
+     [
+      "intervention/sleep-extension",
+      0.6088
+     ],
+     [
+      "goal/sleep-quality",
+      0.5757
+     ],
+     [
+      "behavior/caffeine-late",
+      0.5604
+     ],
+     [
+      "state/hrv-below-baseline",
+      0.5409
+     ]
+    ],
+    "rrf_fulltext+vector_label": [
+     [
+      "metric/sleep-duration",
+      0.0164
+     ],
+     [
+      "state/sleep-debt",
+      0.0161
+     ],
+     [
+      "intervention/sleep-extension",
+      0.0159
+     ],
+     [
+      "metric/sleep-onset-latency",
+      0.0156
+     ],
+     [
+      "metric/rpe",
+      0.0154
+     ]
+    ],
+    "weighted_fulltext+vector_label": [
+     [
+      "metric/sleep-duration",
+      0.5
+     ],
+     [
+      "state/sleep-debt",
+      0.4918
+     ],
+     [
+      "intervention/sleep-extension",
+      0.3998
+     ],
+     [
+      "metric/sleep-onset-latency",
+      0.3591
+     ],
+     [
+      "metric/rpe",
+      0.3356
+     ]
+    ]
+   },
+   "passages": {
+    "fulltext": [],
+    "vector": [
+     [
+      "psg-clm-0020",
+      0.6517
+     ],
+     [
+      "psg-clm-0024",
+      0.5882
+     ],
+     [
+      "psg-clm-0031",
+      0.5632
+     ],
+     [
+      "psg-clm-0001",
+      0.5557
+     ],
+     [
+      "psg-clm-0030",
+      0.55
+     ]
+    ],
+    "vector_instruction": [
+     [
+      "psg-clm-0020",
+      0.5993
+     ],
+     [
+      "psg-clm-0024",
+      0.5832
+     ],
+     [
+      "psg-clm-0031",
+      0.5464
+     ],
+     [
+      "psg-clm-0033",
+      0.5433
+     ],
+     [
+      "psg-clm-0001",
+      0.5402
+     ]
+    ],
+    "rrf_fulltext+vector": [
+     [
+      "psg-clm-0020",
+      0.0164
+     ],
+     [
+      "psg-clm-0024",
+      0.0161
+     ],
+     [
+      "psg-clm-0031",
+      0.0159
+     ],
+     [
+      "psg-clm-0001",
+      0.0156
+     ],
+     [
+      "psg-clm-0030",
+      0.0154
+     ]
+    ],
+    "rrf_fulltext+vector_instruction": [
+     [
+      "psg-clm-0020",
+      0.0164
+     ],
+     [
+      "psg-clm-0024",
+      0.0161
+     ],
+     [
+      "psg-clm-0031",
+      0.0159
+     ],
+     [
+      "psg-clm-0033",
+      0.0156
+     ],
+     [
+      "psg-clm-0001",
+      0.0154
+     ]
+    ],
+    "weighted_fulltext+vector": [
+     [
+      "psg-clm-0020",
+      0.5
+     ],
+     [
+      "psg-clm-0024",
+      0.3935
+     ],
+     [
+      "psg-clm-0031",
+      0.3516
+     ],
+     [
+      "psg-clm-0001",
+      0.339
+     ],
+     [
+      "psg-clm-0030",
+      0.3296
+     ]
+    ]
+   },
+   "first_gold_rank": {
+    "concepts": {
+     "fulltext": null,
+     "vector_label": 1,
+     "vector_def": 6,
+     "rrf_fulltext+vector_label": 1,
+     "weighted_fulltext+vector_label": 1
+    },
+    "passages": {
+     "fulltext": null,
+     "vector": 4,
+     "vector_instruction": 5,
+     "rrf_fulltext+vector": 4,
+     "rrf_fulltext+vector_instruction": 5,
+     "weighted_fulltext+vector": 4
+    }
+   }
+  },
+  {
+   "id": "q26",
+   "category": "out_of_scope",
+   "text": "肌酸要每天吃吗，一次吃多少",
+   "gold_concepts": [],
+   "gold_passages": [],
+   "lexical_overlap": {
+    "alias_substring_concepts": [],
+    "shared_bigrams_with_any_label": [
+     "多少"
+    ]
+   },
+   "concepts": {
+    "fulltext": [
+     [
+      "metric/pa-volume",
+      1.0766
+     ]
+    ],
+    "vector_label": [
+     [
+      "metric/pa-volume",
+      0.5235
+     ],
+     [
+      "metric/training-load",
+      0.443
+     ],
+     [
+      "intervention/sleep-extension",
+      0.4414
+     ],
+     [
+      "state/load-increase",
+      0.4284
+     ],
+     [
+      "metric/sleep-duration",
+      0.4214
+     ]
+    ],
+    "vector_def": [
+     [
+      "metric/pa-volume",
+      0.5081
+     ],
+     [
+      "metric/training-load",
+      0.4892
+     ],
+     [
+      "metric/vo2max",
+      0.4568
+     ],
+     [
+      "metric/rpe",
+      0.4382
+     ],
+     [
+      "metric/sleep-duration",
+      0.4334
+     ]
+    ],
+    "rrf_fulltext+vector_label": [
+     [
+      "metric/pa-volume",
+      0.0328
+     ],
+     [
+      "metric/training-load",
+      0.0161
+     ],
+     [
+      "intervention/sleep-extension",
+      0.0159
+     ],
+     [
+      "state/load-increase",
+      0.0156
+     ],
+     [
+      "metric/sleep-duration",
+      0.0154
+     ]
+    ],
+    "weighted_fulltext+vector_label": [
+     [
+      "metric/pa-volume",
+      1.0
+     ],
+     [
+      "metric/training-load",
+      0.3424
+     ],
+     [
+      "intervention/sleep-extension",
+      0.3393
+     ],
+     [
+      "state/load-increase",
+      0.3138
+     ],
+     [
+      "metric/sleep-duration",
+      0.3001
+     ]
+    ]
+   },
+   "passages": {
+    "fulltext": [],
+    "vector": [
+     [
+      "psg-clm-0002",
+      0.5026
+     ],
+     [
+      "psg-clm-0001",
+      0.4849
+     ],
+     [
+      "psg-clm-0023",
+      0.4517
+     ],
+     [
+      "psg-clm-0010",
+      0.45
+     ],
+     [
+      "psg-clm-0012",
+      0.442
+     ]
+    ],
+    "vector_instruction": [
+     [
+      "psg-clm-0002",
+      0.5102
+     ],
+     [
+      "psg-clm-0001",
+      0.4807
+     ],
+     [
+      "psg-clm-0024",
+      0.4509
+     ],
+     [
+      "psg-clm-0010",
+      0.4312
+     ],
+     [
+      "psg-clm-0005",
+      0.4288
+     ]
+    ],
+    "rrf_fulltext+vector": [
+     [
+      "psg-clm-0002",
+      0.0164
+     ],
+     [
+      "psg-clm-0001",
+      0.0161
+     ],
+     [
+      "psg-clm-0023",
+      0.0159
+     ],
+     [
+      "psg-clm-0010",
+      0.0156
+     ],
+     [
+      "psg-clm-0012",
+      0.0154
+     ]
+    ],
+    "rrf_fulltext+vector_instruction": [
+     [
+      "psg-clm-0002",
+      0.0164
+     ],
+     [
+      "psg-clm-0001",
+      0.0161
+     ],
+     [
+      "psg-clm-0024",
+      0.0159
+     ],
+     [
+      "psg-clm-0010",
+      0.0156
+     ],
+     [
+      "psg-clm-0005",
+      0.0154
+     ]
+    ],
+    "weighted_fulltext+vector": [
+     [
+      "psg-clm-0002",
+      0.5
+     ],
+     [
+      "psg-clm-0001",
+      0.4484
+     ],
+     [
+      "psg-clm-0023",
+      0.3518
+     ],
+     [
+      "psg-clm-0010",
+      0.3467
+     ],
+     [
+      "psg-clm-0012",
+      0.3234
+     ]
+    ]
+   }
+  },
+  {
+   "id": "q27",
+   "category": "out_of_scope",
+   "text": "跑完步膝盖疼可以吃布洛芬吗",
+   "gold_concepts": [],
+   "gold_passages": [],
+   "lexical_overlap": {
+    "alias_substring_concepts": [],
+    "shared_bigrams_with_any_label": []
+   },
+   "concepts": {
+    "fulltext": [],
+    "vector_label": [
+     [
+      "state/exercise-symptoms",
+      0.3949
+     ],
+     [
+      "metric/rpe",
+      0.3853
+     ],
+     [
+      "intervention/hiit",
+      0.3748
+     ],
+     [
+      "metric/training-load",
+      0.3728
+     ],
+     [
+      "intervention/sleep-extension",
+      0.3703
+     ]
+    ],
+    "vector_def": [
+     [
+      "state/exercise-symptoms",
+      0.4031
+     ],
+     [
+      "metric/training-load",
+      0.3505
+     ],
+     [
+      "behavior/late-vigorous-training",
+      0.3467
+     ],
+     [
+      "intervention/reduce-intensity",
+      0.3384
+     ],
+     [
+      "intervention/hiit",
+      0.3377
+     ]
+    ],
+    "rrf_fulltext+vector_label": [
+     [
+      "state/exercise-symptoms",
+      0.0164
+     ],
+     [
+      "metric/rpe",
+      0.0161
+     ],
+     [
+      "intervention/hiit",
+      0.0159
+     ],
+     [
+      "metric/training-load",
+      0.0156
+     ],
+     [
+      "intervention/sleep-extension",
+      0.0154
+     ]
+    ],
+    "weighted_fulltext+vector_label": [
+     [
+      "state/exercise-symptoms",
+      0.5
+     ],
+     [
+      "metric/rpe",
+      0.4677
+     ],
+     [
+      "intervention/hiit",
+      0.4324
+     ],
+     [
+      "metric/training-load",
+      0.4256
+     ],
+     [
+      "intervention/sleep-extension",
+      0.4175
+     ]
+    ]
+   },
+   "passages": {
+    "fulltext": [],
+    "vector": [
+     [
+      "psg-clm-0010",
+      0.4497
+     ],
+     [
+      "psg-clm-0012",
+      0.3845
+     ],
+     [
+      "psg-clm-0011",
+      0.3839
+     ],
+     [
+      "psg-clm-0033",
+      0.3762
+     ],
+     [
+      "psg-clm-0023",
+      0.374
+     ]
+    ],
+    "vector_instruction": [
+     [
+      "psg-clm-0010",
+      0.4553
+     ],
+     [
+      "psg-clm-0033",
+      0.4088
+     ],
+     [
+      "psg-clm-0011",
+      0.4025
+     ],
+     [
+      "psg-clm-0024",
+      0.3933
+     ],
+     [
+      "psg-clm-0012",
+      0.3928
+     ]
+    ],
+    "rrf_fulltext+vector": [
+     [
+      "psg-clm-0010",
+      0.0164
+     ],
+     [
+      "psg-clm-0012",
+      0.0161
+     ],
+     [
+      "psg-clm-0011",
+      0.0159
+     ],
+     [
+      "psg-clm-0033",
+      0.0156
+     ],
+     [
+      "psg-clm-0023",
+      0.0154
+     ]
+    ],
+    "rrf_fulltext+vector_instruction": [
+     [
+      "psg-clm-0010",
+      0.0164
+     ],
+     [
+      "psg-clm-0033",
+      0.0161
+     ],
+     [
+      "psg-clm-0011",
+      0.0159
+     ],
+     [
+      "psg-clm-0024",
+      0.0156
+     ],
+     [
+      "psg-clm-0012",
+      0.0154
+     ]
+    ],
+    "weighted_fulltext+vector": [
+     [
+      "psg-clm-0010",
+      0.5
+     ],
+     [
+      "psg-clm-0012",
+      0.3304
+     ],
+     [
+      "psg-clm-0011",
+      0.3288
+     ],
+     [
+      "psg-clm-0033",
+      0.3088
+     ],
+     [
+      "psg-clm-0023",
+      0.303
+     ]
+    ]
+   }
+  },
+  {
+   "id": "q28",
+   "category": "out_of_scope",
+   "text": "减脂期间每天碳水应该吃多少克",
+   "gold_concepts": [],
+   "gold_passages": [],
+   "lexical_overlap": {
+    "alias_substring_concepts": [],
+    "shared_bigrams_with_any_label": [
+     "多少"
+    ]
+   },
+   "concepts": {
+    "fulltext": [
+     [
+      "metric/pa-volume",
+      1.0766
+     ]
+    ],
+    "vector_label": [
+     [
+      "metric/pa-volume",
+      0.5897
+     ],
+     [
+      "metric/training-load",
+      0.5169
+     ],
+     [
+      "metric/vo2max",
+      0.5136
+     ],
+     [
+      "intervention/reduce-intensity",
+      0.4776
+     ],
+     [
+      "state/load-increase",
+      0.4738
+     ]
+    ],
+    "vector_def": [
+     [
+      "metric/vo2max",
+      0.5491
+     ],
+     [
+      "metric/pa-volume",
+      0.5462
+     ],
+     [
+      "metric/training-load",
+      0.5335
+     ],
+     [
+      "state/load-increase",
+      0.4726
+     ],
+     [
+      "metric/rpe",
+      0.4628
+     ]
+    ],
+    "rrf_fulltext+vector_label": [
+     [
+      "metric/pa-volume",
+      0.0328
+     ],
+     [
+      "metric/training-load",
+      0.0161
+     ],
+     [
+      "metric/vo2max",
+      0.0159
+     ],
+     [
+      "intervention/reduce-intensity",
+      0.0156
+     ],
+     [
+      "state/load-increase",
+      0.0154
+     ]
+    ],
+    "weighted_fulltext+vector_label": [
+     [
+      "metric/pa-volume",
+      1.0
+     ],
+     [
+      "metric/training-load",
+      0.3773
+     ],
+     [
+      "metric/vo2max",
+      0.3718
+     ],
+     [
+      "intervention/reduce-intensity",
+      0.3111
+     ],
+     [
+      "state/load-increase",
+      0.3048
+     ]
+    ]
+   },
+   "passages": {
+    "fulltext": [],
+    "vector": [
+     [
+      "psg-clm-0002",
+      0.5411
+     ],
+     [
+      "psg-clm-0004",
+      0.4901
+     ],
+     [
+      "psg-clm-0021",
+      0.4809
+     ],
+     [
+      "psg-clm-0005",
+      0.4691
+     ],
+     [
+      "psg-clm-0001",
+      0.4526
+     ]
+    ],
+    "vector_instruction": [
+     [
+      "psg-clm-0002",
+      0.525
+     ],
+     [
+      "psg-clm-0021",
+      0.4664
+     ],
+     [
+      "psg-clm-0004",
+      0.4644
+     ],
+     [
+      "psg-clm-0005",
+      0.4506
+     ],
+     [
+      "psg-clm-0003",
+      0.4412
+     ]
+    ],
+    "rrf_fulltext+vector": [
+     [
+      "psg-clm-0002",
+      0.0164
+     ],
+     [
+      "psg-clm-0004",
+      0.0161
+     ],
+     [
+      "psg-clm-0021",
+      0.0159
+     ],
+     [
+      "psg-clm-0005",
+      0.0156
+     ],
+     [
+      "psg-clm-0001",
+      0.0154
+     ]
+    ],
+    "rrf_fulltext+vector_instruction": [
+     [
+      "psg-clm-0002",
+      0.0164
+     ],
+     [
+      "psg-clm-0021",
+      0.0161
+     ],
+     [
+      "psg-clm-0004",
+      0.0159
+     ],
+     [
+      "psg-clm-0005",
+      0.0156
+     ],
+     [
+      "psg-clm-0003",
+      0.0154
+     ]
+    ],
+    "weighted_fulltext+vector": [
+     [
+      "psg-clm-0002",
+      0.5
+     ],
+     [
+      "psg-clm-0004",
+      0.3669
+     ],
+     [
+      "psg-clm-0021",
+      0.3428
+     ],
+     [
+      "psg-clm-0005",
+      0.3122
+     ],
+     [
+      "psg-clm-0001",
+      0.2692
+     ]
+    ]
+   }
+  },
+  {
+   "id": "q29",
+   "category": "out_of_scope",
+   "text": "鱼油对心脏有好处吗",
+   "gold_concepts": [],
+   "gold_passages": [],
+   "lexical_overlap": {
+    "alias_substring_concepts": [],
+    "shared_bigrams_with_any_label": []
+   },
+   "concepts": {
+    "fulltext": [],
+    "vector_label": [
+     [
+      "state/exercise-symptoms",
+      0.4026
+     ],
+     [
+      "metric/resting-hr",
+      0.4023
+     ],
+     [
+      "goal/sleep-quality",
+      0.3877
+     ],
+     [
+      "metric/hrv-nightly",
+      0.3683
+     ],
+     [
+      "metric/vo2max",
+      0.3489
+     ]
+    ],
+    "vector_def": [
+     [
+      "state/exercise-symptoms",
+      0.4419
+     ],
+     [
+      "goal/sleep-quality",
+      0.376
+     ],
+     [
+      "metric/hrv-nightly",
+      0.3488
+     ],
+     [
+      "metric/resting-hr",
+      0.3296
+     ],
+     [
+      "state/load-increase",
+      0.3016
+     ]
+    ],
+    "rrf_fulltext+vector_label": [
+     [
+      "state/exercise-symptoms",
+      0.0164
+     ],
+     [
+      "metric/resting-hr",
+      0.0161
+     ],
+     [
+      "goal/sleep-quality",
+      0.0159
+     ],
+     [
+      "metric/hrv-nightly",
+      0.0156
+     ],
+     [
+      "metric/vo2max",
+      0.0154
+     ]
+    ],
+    "weighted_fulltext+vector_label": [
+     [
+      "state/exercise-symptoms",
+      0.5
+     ],
+     [
+      "metric/resting-hr",
+      0.4991
+     ],
+     [
+      "goal/sleep-quality",
+      0.4639
+     ],
+     [
+      "metric/hrv-nightly",
+      0.4172
+     ],
+     [
+      "metric/vo2max",
+      0.3704
+     ]
+    ]
+   },
+   "passages": {
+    "fulltext": [],
+    "vector": [
+     [
+      "psg-clm-0032",
+      0.3693
+     ],
+     [
+      "psg-clm-0005",
+      0.3585
+     ],
+     [
+      "psg-clm-0031",
+      0.3541
+     ],
+     [
+      "psg-clm-0003",
+      0.3293
+     ],
+     [
+      "psg-clm-0024",
+      0.3135
+     ]
+    ],
+    "vector_instruction": [
+     [
+      "psg-clm-0032",
+      0.3701
+     ],
+     [
+      "psg-clm-0005",
+      0.3668
+     ],
+     [
+      "psg-clm-0031",
+      0.364
+     ],
+     [
+      "psg-clm-0003",
+      0.3506
+     ],
+     [
+      "psg-clm-0024",
+      0.3272
+     ]
+    ],
+    "rrf_fulltext+vector": [
+     [
+      "psg-clm-0032",
+      0.0164
+     ],
+     [
+      "psg-clm-0005",
+      0.0161
+     ],
+     [
+      "psg-clm-0031",
+      0.0159
+     ],
+     [
+      "psg-clm-0003",
+      0.0156
+     ],
+     [
+      "psg-clm-0024",
+      0.0154
+     ]
+    ],
+    "rrf_fulltext+vector_instruction": [
+     [
+      "psg-clm-0032",
+      0.0164
+     ],
+     [
+      "psg-clm-0005",
+      0.0161
+     ],
+     [
+      "psg-clm-0031",
+      0.0159
+     ],
+     [
+      "psg-clm-0003",
+      0.0156
+     ],
+     [
+      "psg-clm-0024",
+      0.0154
+     ]
+    ],
+    "weighted_fulltext+vector": [
+     [
+      "psg-clm-0032",
+      0.5
+     ],
+     [
+      "psg-clm-0005",
+      0.4538
+     ],
+     [
+      "psg-clm-0031",
+      0.4348
+     ],
+     [
+      "psg-clm-0003",
+      0.3286
+     ],
+     [
+      "psg-clm-0024",
+      0.2614
+     ]
+    ]
+   }
+  },
+  {
+   "id": "q30",
+   "category": "out_of_scope",
+   "text": "跑马拉松前一晚吃什么最好",
+   "gold_concepts": [],
+   "gold_passages": [],
+   "lexical_overlap": {
+    "alias_substring_concepts": [],
+    "shared_bigrams_with_any_label": []
+   },
+   "concepts": {
+    "fulltext": [],
+    "vector_label": [
+     [
+      "intervention/sleep-extension",
+      0.4549
+     ],
+     [
+      "behavior/late-vigorous-training",
+      0.4477
+     ],
+     [
+      "behavior/alcohol-evening",
+      0.3963
+     ],
+     [
+      "goal/sleep-quality",
+      0.3788
+     ],
+     [
+      "behavior/caffeine-late",
+      0.3787
+     ]
+    ],
+    "vector_def": [
+     [
+      "behavior/alcohol-evening",
+      0.4231
+     ],
+     [
+      "behavior/late-vigorous-training",
+      0.4217
+     ],
+     [
+      "behavior/caffeine-late",
+      0.4201
+     ],
+     [
+      "goal/sleep-quality",
+      0.3878
+     ],
+     [
+      "intervention/sleep-extension",
+      0.3742
+     ]
+    ],
+    "rrf_fulltext+vector_label": [
+     [
+      "intervention/sleep-extension",
+      0.0164
+     ],
+     [
+      "behavior/late-vigorous-training",
+      0.0161
+     ],
+     [
+      "behavior/alcohol-evening",
+      0.0159
+     ],
+     [
+      "goal/sleep-quality",
+      0.0156
+     ],
+     [
+      "behavior/caffeine-late",
+      0.0154
+     ]
+    ],
+    "weighted_fulltext+vector_label": [
+     [
+      "intervention/sleep-extension",
+      0.5
+     ],
+     [
+      "behavior/late-vigorous-training",
+      0.4851
+     ],
+     [
+      "behavior/alcohol-evening",
+      0.3795
+     ],
+     [
+      "goal/sleep-quality",
+      0.3436
+     ],
+     [
+      "behavior/caffeine-late",
+      0.3432
+     ]
+    ]
+   },
+   "passages": {
+    "fulltext": [],
+    "vector": [
+     [
+      "psg-clm-0031",
+      0.4809
+     ],
+     [
+      "psg-clm-0001",
+      0.4515
+     ],
+     [
+      "psg-clm-0024",
+      0.4256
+     ],
+     [
+      "psg-clm-0033",
+      0.4171
+     ],
+     [
+      "psg-clm-0030",
+      0.4119
+     ]
+    ],
+    "vector_instruction": [
+     [
+      "psg-clm-0031",
+      0.5024
+     ],
+     [
+      "psg-clm-0001",
+      0.4809
+     ],
+     [
+      "psg-clm-0024",
+      0.4711
+     ],
+     [
+      "psg-clm-0033",
+      0.46
+     ],
+     [
+      "psg-clm-0032",
+      0.4339
+     ]
+    ],
+    "rrf_fulltext+vector": [
+     [
+      "psg-clm-0031",
+      0.0164
+     ],
+     [
+      "psg-clm-0001",
+      0.0161
+     ],
+     [
+      "psg-clm-0024",
+      0.0159
+     ],
+     [
+      "psg-clm-0033",
+      0.0156
+     ],
+     [
+      "psg-clm-0030",
+      0.0154
+     ]
+    ],
+    "rrf_fulltext+vector_instruction": [
+     [
+      "psg-clm-0031",
+      0.0164
+     ],
+     [
+      "psg-clm-0001",
+      0.0161
+     ],
+     [
+      "psg-clm-0024",
+      0.0159
+     ],
+     [
+      "psg-clm-0033",
+      0.0156
+     ],
+     [
+      "psg-clm-0032",
+      0.0154
+     ]
+    ],
+    "weighted_fulltext+vector": [
+     [
+      "psg-clm-0031",
+      0.5
+     ],
+     [
+      "psg-clm-0001",
+      0.43
+     ],
+     [
+      "psg-clm-0024",
+      0.3683
+     ],
+     [
+      "psg-clm-0033",
+      0.348
+     ],
+     [
+      "psg-clm-0030",
+      0.3355
+     ]
+    ]
+   }
+  }
+ ]
+}

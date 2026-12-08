@@ -1,0 +1,132 @@
+{
+  "params": {
+    "concepts": 5000,
+    "claims": 50000,
+    "runs": 200
+  },
+  "seed": {
+    "get_thresholds": {
+      "first_ms_after_plan_cache_clear": 27.07,
+      "p50_ms": 0.49,
+      "p95_ms": 1.01,
+      "runs": 200,
+      "db_hits": 18
+    },
+    "find_effects": {
+      "first_ms_after_plan_cache_clear": 34.73,
+      "p50_ms": 0.52,
+      "p95_ms": 1.03,
+      "runs": 200,
+      "db_hits": 73
+    },
+    "find_factors": {
+      "first_ms_after_plan_cache_clear": 26.93,
+      "p50_ms": 0.5,
+      "p95_ms": 0.88,
+      "runs": 200,
+      "db_hits": 76
+    },
+    "explain_path (2 hops)": {
+      "first_ms_after_plan_cache_clear": 93.72,
+      "p50_ms": 0.67,
+      "p95_ms": 1.79,
+      "runs": 200,
+      "db_hits": 102
+    },
+    "resolve_concepts": {
+      "first_ms_after_plan_cache_clear": 11.42,
+      "p50_ms": 0.54,
+      "p95_ms": 1.23,
+      "runs": 200,
+      "db_hits": 13
+    },
+    "search_passages": {
+      "first_ms_after_plan_cache_clear": 21.25,
+      "p50_ms": 0.66,
+      "p95_ms": 1.04,
+      "runs": 200,
+      "db_hits": 71
+    }
+  },
+  "grow_seconds": 1.8,
+  "scaled_indexed": {
+    "find_effects": {
+      "first_ms_after_plan_cache_clear": 408.38,
+      "p50_ms": 1.24,
+      "p95_ms": 3.35,
+      "runs": 200,
+      "db_hits": 124
+    },
+    "find_factors": {
+      "first_ms_after_plan_cache_clear": 164.99,
+      "p50_ms": 0.57,
+      "p95_ms": 1.29,
+      "runs": 200,
+      "db_hits": 150
+    },
+    "V0 explain_path, shortestPath *..8 + length()": {
+      "first_ms_after_plan_cache_clear": 315.45,
+      "p50_ms": 1.28,
+      "p95_ms": 115.8,
+      "runs": 200,
+      "db_hits": 743537
+    },
+    "V1 explain_path, bound 6, no length()": {
+      "first_ms_after_plan_cache_clear": 318.39,
+      "p50_ms": 1.3,
+      "p95_ms": 8.3,
+      "runs": 200,
+      "db_hits": 37702
+    },
+    "V2 explain_path, SHORTEST + QPP (template)": {
+      "first_ms_after_plan_cache_clear": 303.22,
+      "p50_ms": 3.08,
+      "p95_ms": 5.77,
+      "runs": 200,
+      "db_hits": 15217
+    }
+  },
+  "agreement": {
+    "pairs": 300,
+    "with_path": 249,
+    "V1_same_hops": 300,
+    "V2_same_hops": 300
+  },
+  "scaled_no_index": {
+    "find_effects": {
+      "first_ms_after_plan_cache_clear": 102.2,
+      "p50_ms": 3.33,
+      "p95_ms": 6.17,
+      "runs": 20,
+      "db_hits": 10175
+    },
+    "find_factors": {
+      "first_ms_after_plan_cache_clear": 70.79,
+      "p50_ms": 1.99,
+      "p95_ms": 2.94,
+      "runs": 20,
+      "db_hits": 10201
+    },
+    "V0 explain_path, shortestPath *..8 + length()": {
+      "first_ms_after_plan_cache_clear": 163.79,
+      "p50_ms": 3.28,
+      "p95_ms": 117.35,
+      "runs": 20,
+      "db_hits": 763639
+    },
+    "V1 explain_path, bound 6, no length()": {
+      "first_ms_after_plan_cache_clear": 53.12,
+      "p50_ms": 3.04,
+      "p95_ms": 8.88,
+      "runs": 20,
+      "db_hits": 57804
+    },
+    "V2 explain_path, SHORTEST + QPP (template)": {
+      "first_ms_after_plan_cache_clear": 120.59,
+      "p50_ms": 24.92,
+      "p95_ms": 32.31,
+      "runs": 20,
+      "db_hits": 174852
+    }
+  }
+}

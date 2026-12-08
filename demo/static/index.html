@@ -1,0 +1,2176 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>证据图谱 · 睡眠与训练恢复问答</title>
+<meta name="description" content="回答只引用证据图谱里的断言和指标定义，逐行核对引用；个人数据只在本地推导，不写入图谱。">
+<meta name="theme-color" content="#F6F6F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#181A1E" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='7' fill='%231A6E58'/%3E%3Cg transform='translate(4 4) scale(.6667)' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='6' cy='6' r='2.5'/%3E%3Ccircle cx='18' cy='8' r='2.5'/%3E%3Ccircle cx='10' cy='18' r='2.5'/%3E%3Cpath d='M8.3 7 15.6 7.6M7.1 8.3 9.1 15.7M16.4 10 11.8 16.2'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Loaded without blocking the first paint: where Google Fonts is slow or blocked, the page shows in system fonts. -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
+<style>
+/* Design v3 (design/board.html). Colour carries meaning only: brand = a backed claim, blue = a metric definition,
+   amber = preconditions and data worth a look, red = refusal and superseded. Everything else is neutral.
+   Type: Noto Sans SC for text, Inter for numbers, DM Mono for ids. Light and dark follow the system. */
+:root {
+  --ink: #15171C; --ink-2: #3F4450; --ink-3: #6B7180; --ink-4: #9AA0AC;
+  --bg: #FFFFFF; --surface: #FFFFFF; --side: #F6F6F3; --panel: #FBFBF9; --soft: #F6F6F3; --sunken: #F1F1EE; --chip: #E9E9E4;
+  --line: #E8E7E2; --line-2: #DCDBD5; --line-3: #EFEEEA; --dash: #C9CCD3; --hover: rgba(21, 23, 28, .045);
+  --brand: #1A6E58; --brand-ink: #11503F; --brand-soft: #E8F2EE; --brand-line: #C5E0D5; --brand-wash: #F1F7F4; --on-brand: #FFFFFF;
+  --ok-bg: #F3F8F6; --ok-line: #D6E9E1;
+  --blue: #2457A6; --blue-soft: #EEF3FB; --blue-line: #CBDAF2; --on-blue: #FFFFFF;
+  --amber: #9A5B0A; --amber-ink: #7A4708; --amber-soft: #FCF3E3; --amber-line: #F2D9AE; --amber-dot: #C98A2B; --amber-text: #3D2A0A;
+  --callout-hl: rgba(255, 255, 255, .6);
+  --red: #B42318; --red-soft: #FDEEEC; --red-line: #F5C9C4; --red-text: #3A1410;
+  --toast: #15171C; --toast-ink: #FFFFFF; --toast-btn: #2B2E36; --toast-ok: #8FD3BC;
+  --send: #15171C; --send-ink: #FFFFFF;
+  --shadow-1: 0 1px 2px rgba(21, 23, 28, .04);
+  --shadow-2: 0 1px 2px rgba(21, 23, 28, .04), 0 6px 20px rgba(21, 23, 28, .06);
+  --shadow-3: 0 8px 24px rgba(21, 23, 28, .18);
+  --shadow-toast: 0 8px 24px rgba(21, 23, 28, .24);
+  --ring-brand: 0 0 0 3px rgba(26, 110, 88, .08), 0 4px 14px rgba(21, 23, 28, .05);
+  --ring-blue: 0 0 0 3px rgba(36, 87, 166, .07), 0 4px 14px rgba(21, 23, 28, .05);
+  --scrim: rgba(21, 23, 28, .36);
+  --sans: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --num: "Inter", "Noto Sans SC", "PingFang SC", system-ui, sans-serif;
+  --mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --side-w: 264px; --panel-w: 400px; --col: 680px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #ECEDEF; --ink-2: #C6C9D0; --ink-3: #9AA0AC; --ink-4: #6E7480;
+    --bg: #141619; --surface: #1C1F24; --side: #181A1E; --panel: #17191D; --soft: #202328; --sunken: #24272D; --chip: #2C3038;
+    --line: #2A2D33; --line-2: #383C44; --line-3: #25282E; --dash: #4A4F59; --hover: rgba(255, 255, 255, .05);
+    --brand: #5CBF9D; --brand-ink: #8FD3BC; --brand-soft: rgba(92, 191, 157, .14); --brand-line: rgba(92, 191, 157, .36);
+    --brand-wash: rgba(92, 191, 157, .09); --on-brand: #0B1F18; --ok-bg: rgba(92, 191, 157, .08); --ok-line: rgba(92, 191, 157, .26);
+    --blue: #8FB5F0; --blue-soft: rgba(143, 181, 240, .13); --blue-line: rgba(143, 181, 240, .34); --on-blue: #0E1B2E;
+    --amber: #E8A94F; --amber-ink: #F0C27E; --amber-soft: rgba(232, 169, 79, .12); --amber-line: rgba(232, 169, 79, .32);
+    --amber-dot: #E8A94F; --amber-text: #F3DDB6; --callout-hl: rgba(255, 255, 255, .06);
+    --red: #F28B82; --red-soft: rgba(242, 139, 130, .12); --red-line: rgba(242, 139, 130, .34); --red-text: #F7CFCA;
+    --toast: #2B2E36; --toast-ink: #ECEDEF; --toast-btn: #3A3E47;
+    --send: #ECEDEF; --send-ink: #141619;
+    --shadow-1: 0 1px 2px rgba(0, 0, 0, .3); --shadow-2: 0 1px 2px rgba(0, 0, 0, .3), 0 6px 20px rgba(0, 0, 0, .3);
+    --shadow-3: 0 8px 24px rgba(0, 0, 0, .5); --shadow-toast: 0 8px 24px rgba(0, 0, 0, .5);
+    --ring-brand: 0 0 0 3px rgba(92, 191, 157, .12); --ring-blue: 0 0 0 3px rgba(143, 181, 240, .12);
+    --scrim: rgba(0, 0, 0, .5);
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--bg); color: var(--ink); font: 400 15px/normal var(--sans); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, dl, dd, figure { margin: 0; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; text-align: inherit; line-height: inherit; }
+button:disabled { cursor: default; }
+a { color: inherit; }
+svg.i { flex: none; display: inline-block; vertical-align: middle; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 6px; }
+.grow { flex: 1; }
+.mono { font-family: var(--mono); font-size: 12px; }
+.small { font-size: 11px; color: var(--ink-4); }
+.sr-only { position: absolute; top: 0; left: 0; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: 12px; top: -48px; z-index: 90; background: var(--ink); color: var(--bg); padding: 8px 12px; border-radius: 8px;
+  text-decoration: none; font-size: 14px; }
+.skip:focus { top: 12px; }
+.spin { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--line-2); border-top-color: var(--brand); flex: none;
+  display: inline-block; animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- shell ---------- */
+.app { display: flex; height: 100dvh; overflow: hidden; }
+.ibtn { width: 30px; height: 30px; border-radius: 8px; display: inline-grid; place-items: center; color: var(--ink-3); flex: none;
+  transition: background-color .15s, color .15s; }
+.ibtn:hover { background: var(--hover); color: var(--ink); }
+.ibtn.bd { border: 1px solid var(--line); }
+.ibtn.sm { width: 28px; height: 28px; color: var(--ink-4); }
+.ibtn[hidden], .evbtn[hidden], .kb[hidden] { display: none; }
+.av { width: 34px; height: 34px; border-radius: 10px; color: #FFFFFF; background: var(--av, var(--brand)); font-size: 14px; font-weight: 600;
+  display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.av.mini { width: 18px; height: 18px; border-radius: 6px; font-size: 10px; }
+.av.lg { width: 48px; height: 48px; border-radius: 14px; font-size: 20px; }
+.badge { display: inline-flex; align-items: center; gap: 4px; height: 20px; padding: 0 7px; border-radius: 6px; font-size: 11.5px; font-weight: 500;
+  white-space: nowrap; flex: none; }
+.b-n { background: var(--sunken); color: var(--ink-2); }
+.b-brand { background: var(--brand-soft); color: var(--brand-ink); } .b-brand svg { color: var(--brand); }
+.b-amber { background: var(--amber-soft); color: var(--amber-ink); } .b-amber svg { color: var(--amber); }
+.b-red { background: var(--red-soft); color: var(--red); }
+.b-blue { background: var(--blue-soft); color: var(--blue); }
+.b-line { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-2); color: var(--ink-3); }
+.level { display: inline-flex; align-items: center; gap: 5px; font: 600 11.5px/16px var(--num); color: var(--ink-2); white-space: nowrap; flex: none; }
+.bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 11px; }
+.bars i { display: block; width: 4px; border-radius: 1px; background: var(--line-2); }
+.bars i:nth-child(1) { height: 5px; } .bars i:nth-child(2) { height: 8px; } .bars i:nth-child(3) { height: 11px; }
+.bars[data-n="1"] i:nth-child(1), .bars[data-n="2"] i:nth-child(-n+2), .bars[data-n="3"] i { background: var(--brand); }
+.pill { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; padding: 0 5px; margin-left: 4px;
+  border-radius: 6px; font: 600 11px/18px var(--num); vertical-align: 2px; transition: background-color .15s, color .15s; }
+.p-c { background: var(--brand-soft); color: var(--brand-ink); }
+.p-d { background: var(--blue-soft); color: var(--blue); }
+.p-x { background: var(--red-soft); color: var(--red); }
+.p-c.p-on, button.p-c:hover { background: var(--brand); color: var(--on-brand); }
+.p-d.p-on, button.p-d:hover { background: var(--blue); color: var(--on-blue); }
+.data { display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 8px 0 6px; margin-left: 6px; border-radius: 999px;
+  background: var(--soft); border: 1px solid var(--line); font-size: 12px; font-weight: 500; line-height: 20px; color: var(--ink-2);
+  vertical-align: 1px; white-space: nowrap; transition: border-color .15s, background-color .15s; }
+.data svg { color: var(--ink-3); }
+button.data:hover { background: var(--surface); border-color: var(--line-2); }
+.btn { height: 30px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--line-2); background: var(--surface); font-size: 12.5px;
+  font-weight: 500; display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; flex: none;
+  transition: background-color .15s, border-color .15s, color .15s; }
+.btn:hover:not(:disabled) { border-color: var(--ink-4); }
+.btn.primary { background: var(--send); border-color: var(--send); color: var(--send-ink); }
+.btn.ghost { border-color: transparent; background: var(--sunken); color: var(--ink-2); }
+.btn.ghost:hover:not(:disabled) { background: var(--chip); border-color: transparent; }
+.btn.danger { color: var(--red); background: var(--red-soft); border-color: transparent; }
+.btn.danger:hover:not(:disabled) { border-color: var(--red-line); }
+.btn.danger.armed { background: var(--red); color: #FFFFFF; }
+.btn:disabled { opacity: .6; }
+
+/* ---------- sidebar ---------- */
+.side { width: var(--side-w); flex: none; height: 100dvh; min-height: 0; background: var(--side); border-right: 1px solid var(--line);
+  display: flex; flex-direction: column; padding: 12px; }
+.brandrow { display: flex; align-items: center; gap: 8px; padding: 4px 6px 14px; flex: none; }
+.brandrow .ibtn { margin: -7px -7px -7px 0; }
+.logo { width: 26px; height: 26px; border-radius: 8px; background: var(--brand); color: var(--on-brand); display: grid; place-items: center; flex: none; }
+.wordmark { font-size: 15px; font-weight: 700; letter-spacing: -.01em; white-space: nowrap; }
+.tag { height: 18px; padding: 0 7px; border-radius: 999px; background: var(--chip); color: var(--ink-3); font-size: 10.5px; font-weight: 600;
+  display: flex; align-items: center; white-space: nowrap; }
+.newchat { width: 100%; display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 10px; border-radius: 10px; background: var(--surface);
+  border: 1px solid var(--line-2); font-size: 13.5px; font-weight: 500; box-shadow: var(--shadow-1); flex: none; transition: border-color .15s; }
+.newchat:hover:not(:disabled) { border-color: var(--ink-4); }
+.newchat:disabled { opacity: .6; }
+.kbd { margin-left: auto; font-family: var(--num); font-size: 11px; color: var(--ink-4); }
+.side-scroll { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; margin: 0 -12px; padding: 0 12px 12px; }
+.sec { margin-top: 18px; }
+.sec-h { display: flex; align-items: center; padding: 0 6px 8px; font-size: 11.5px; font-weight: 600; color: var(--ink-3); }
+.sec-note { margin-left: auto; font-weight: 400; color: var(--ink-4); font-size: 11px; }
+.persona-btn { width: 100%; display: flex; align-items: center; gap: 10px; padding: 8px 10px 8px 8px; border-radius: 12px; background: var(--surface);
+  border: 1px solid var(--line); text-align: left; transition: border-color .15s; }
+.persona-btn:hover:not(:disabled) { border-color: var(--line-2); }
+.persona-btn > svg { color: var(--ink-4); }
+.persona-btn.static { cursor: default; }
+.persona-btn.static:hover { border-color: var(--line); }
+.pl { flex: 1; min-width: 0; }
+.pn { display: block; font-size: 13.5px; font-weight: 600; line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pp { display: block; font-size: 11.5px; color: var(--ink-3); line-height: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.metrics { display: flex; flex-direction: column; gap: 2px; }
+.metric { width: 100%; display: flex; align-items: center; gap: 10px; padding: 6px; border-radius: 10px; text-align: left;
+  transition: background-color .15s, box-shadow .15s; }
+.metric:hover { background: var(--hover); }
+.metric.lit, .metric[aria-current="true"] { background: var(--surface); box-shadow: 0 0 0 1px var(--line); }
+.metric.lit .mi { box-shadow: 0 0 0 3px var(--amber-soft); border-color: var(--amber-line); }
+.mi { width: 28px; height: 28px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); display: grid; place-items: center;
+  flex: none; color: var(--ink-3); transition: box-shadow .15s, border-color .15s; }
+.metric.on .mi { color: var(--amber); }
+.ml { flex: 1; min-width: 0; }
+.mlabel { display: block; font-size: 11.5px; line-height: 16px; color: var(--ink-3); }
+.mval { font: 600 15px/20px var(--num); display: flex; align-items: center; white-space: nowrap; }
+.mval .badge { margin-left: 8px; height: 18px; padding: 0 6px; font-size: 11px; font-family: var(--sans); }
+.unit { font-size: 11.5px; font-weight: 500; color: var(--ink-3); margin-left: 2px; }
+.m-empty { padding: 12px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
+.m-empty b { display: block; font-size: 13px; font-weight: 600; }
+.m-empty p { font-size: 12px; line-height: 18px; color: var(--ink-3); margin: 2px 0 10px; }
+.scripts { display: flex; flex-direction: column; gap: 1px; }
+.script { width: 100%; display: flex; align-items: center; gap: 10px; height: 30px; padding: 0 8px; border-radius: 8px; font-size: 13px; color: var(--ink-2);
+  text-align: left; white-space: nowrap; transition: background-color .15s; }
+.script:hover:not(:disabled) { background: var(--hover); }
+.script:disabled:not(.on) { opacity: .55; }
+.script .n { width: 18px; height: 18px; border-radius: 6px; background: var(--chip); color: var(--ink-3); font: 600 10.5px var(--num);
+  display: grid; place-items: center; flex: none; }
+.script.on { background: var(--surface); color: var(--ink); font-weight: 500; box-shadow: 0 0 0 1px var(--line); }
+.script.on .n { background: var(--brand); color: var(--on-brand); }
+.kb { flex: none; width: 100%; display: block; margin-top: 8px; padding: 10px 12px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line);
+  text-align: left; transition: border-color .15s; }
+.kb:hover { border-color: var(--line-2); }
+.kb-row { display: flex; align-items: center; gap: 6px; font-size: 12.5px; }
+.kb-row svg { color: var(--ink-3); }
+.kb-row b { font-weight: 600; }
+.kb-row .st { font-size: 11.5px; color: var(--ink-3); }
+.kb-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--brand); flex: none; }
+.kb-dot.warn { background: var(--red); }
+.kb-sub { display: block; font-size: 11.5px; color: var(--ink-3); margin-top: 4px; }
+/* Presenter mode: demo-running and developer views stay out of the user's product until the presenter turns them on. */
+body:not(.presenter) .pm-only { display: none !important; }
+.pm-badge { height: 28px; padding: 0 10px; border-radius: 999px; background: var(--amber-soft, #FDF3E1); border: 1px solid var(--amber-line, #F1D9A8);
+  color: var(--amber-ink, #7A4A06); font-size: 12px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+
+/* ---------- main column ---------- */
+.main { flex: 1; min-width: 0; height: 100dvh; display: flex; flex-direction: column; position: relative; background: var(--bg); }
+.top { height: 56px; display: flex; align-items: center; gap: 8px; padding: 0 16px 0 24px; flex: none; }
+.title-btn { min-width: 0; display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 6px; margin-left: -6px; border-radius: 8px;
+  transition: background-color .15s; }
+.title-btn:hover { background: var(--hover); }
+.title-btn > svg { color: var(--ink-4); }
+.title { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mode { height: 28px; padding: 0 10px; border-radius: 999px; background: var(--soft); border: 1px solid var(--line-3); font-size: 12px; color: var(--ink-2);
+  display: flex; align-items: center; gap: 6px; white-space: nowrap; flex: none; }
+.mode:empty { display: none; }
+.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--brand); flex: none; }
+.dot.off { background: var(--amber-dot); }
+.evbtn { height: 30px; padding: 0 8px 0 10px; border-radius: 8px; border: 1px solid var(--line-2); display: flex; align-items: center; gap: 6px;
+  font-size: 13px; font-weight: 500; background: var(--surface); flex: none; white-space: nowrap; transition: background-color .15s, border-color .15s; }
+.evbtn svg { color: var(--ink-3); }
+.evbtn.on { background: var(--brand-soft); border-color: var(--brand-line); color: var(--brand-ink); }
+.evbtn.on svg { color: var(--brand); }
+.count { font: 600 11px var(--num); min-width: 18px; height: 18px; border-radius: 999px; background: var(--chip); color: var(--ink-2);
+  display: grid; place-items: center; padding: 0 5px; }
+.evbtn.on .count { background: var(--brand); color: var(--on-brand); }
+.only-drawer, .m-only { display: none; }
+.stage { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable both-edges; }
+.scroll, .cards, .side-scroll { scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
+.col { width: min(var(--col), 100% - 48px); margin: 0 auto; padding: 4px 0 24px; }
+.main.is-empty .stage { overflow-y: auto; }
+.main.is-empty .scroll { flex: none; overflow: visible; margin-top: auto; }
+.main.is-empty .col { padding: 0; }
+
+/* welcome (empty thread) */
+.welcome { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.welcome > .av, .msugg { display: none; }
+.hello { font-size: 30px; line-height: 38px; font-weight: 600; letter-spacing: -.01em; }
+.hello-sub { font-size: 15px; line-height: 24px; color: var(--ink-3); margin-top: 8px; }
+.dnote { display: flex; align-items: center; gap: 6px; margin-top: 26px; font-size: 12px; color: var(--ink-3); }
+.dnote.solo { margin-bottom: 24px; }
+.adot { width: 6px; height: 6px; border-radius: 50%; background: var(--amber-dot); flex: none; }
+.adot.ok { background: var(--brand); } .adot.off { background: var(--ink-4); }
+.dchips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 10px 0 24px; }
+.dchip { height: 34px; padding: 0 12px 0 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); display: inline-flex;
+  align-items: center; gap: 6px; font-size: 13px; color: var(--ink-2); white-space: nowrap; transition: border-color .15s; }
+.dchip:hover { border-color: var(--line-2); }
+.dchip svg { color: var(--ink-3); }
+.dchip b { font-family: var(--num); font-weight: 600; color: var(--ink); }
+.dchip.warn { background: var(--amber-soft); border-color: var(--amber-line); }
+.dchip.warn:hover { border-color: var(--amber-dot); }
+.dchip.warn svg { color: var(--amber); }
+.dchip.warn b { color: var(--amber-ink); }
+.suggest { display: none; width: min(var(--col), 100% - 48px); margin: 14px auto 0; grid-template-columns: 1fr 1fr; gap: 10px; flex: none; }
+.main.is-empty .suggest { display: grid; margin-bottom: auto; padding-bottom: 56px; }
+.sg { padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); text-align: left;
+  transition: border-color .15s, box-shadow .15s, transform .15s; }
+.sg:hover:not(:disabled) { border-color: var(--line-2); box-shadow: var(--shadow-2); transform: translateY(-1px); }
+.sg:disabled { opacity: .55; }
+.sg-h { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--brand); }
+.sg-q { display: block; font-size: 14px; line-height: 22px; margin-top: 4px; color: var(--ink); }
+.legal { display: none; text-align: center; font-size: 11.5px; color: var(--ink-4); padding-bottom: 18px; flex: none; }
+.main.is-empty .legal { display: block; }
+
+/* composer */
+.composer { position: relative; width: min(var(--col), 100% - 48px); margin: 0 auto 18px; border: 1px solid var(--line-2); border-radius: 18px;
+  background: var(--surface); box-shadow: var(--shadow-2); padding: 12px 10px 10px 16px; flex: none; transition: border-color .15s, box-shadow .15s; }
+.composer:focus-within { border-color: var(--ink-4); }
+.main.is-empty .composer { margin-bottom: 0; }
+.composer textarea { display: block; width: 100%; border: 0; outline: 0; resize: none; background: transparent; font-size: 15px; line-height: 24px;
+  min-height: 32px; max-height: 200px; padding: 0 6px 8px 0; color: var(--ink); }
+.composer textarea::placeholder { color: var(--ink-4); }
+.main.is-empty .composer textarea { min-height: 60px; }
+.bar { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.ctx { height: 28px; padding: 0 10px 0 6px; border-radius: 999px; background: var(--soft); border: 1px solid var(--line); display: inline-flex;
+  align-items: center; gap: 6px; font-size: 12px; color: var(--ink-2); white-space: nowrap; flex: none; transition: border-color .15s; }
+button.ctx:hover:not(:disabled) { border-color: var(--line-2); }
+.ctx svg { color: var(--ink-3); }
+.send { width: 34px; height: 34px; border-radius: 10px; background: var(--send); color: var(--send-ink); display: grid; place-items: center; flex: none;
+  margin-left: auto; transition: transform .15s, opacity .15s; }
+.send:hover:not(.busy) { transform: translateY(-1px); }
+.send:active:not(.busy) { transform: scale(.94); }
+.send.busy { opacity: .45; cursor: progress; }
+.send .spin { border-color: rgba(255, 255, 255, .35); border-top-color: var(--send-ink); }
+
+/* turns */
+.turn { display: flow-root; scroll-margin-top: 8px; }
+.turn.fill { min-height: calc(var(--scroll-h, 640px) - 30px); }
+.turn.enter { animation: rise .32s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+.turn + .turn { margin-top: 28px; }
+.q { display: flex; justify-content: flex-end; margin: 14px 0 18px; }
+.qb { background: var(--sunken); border-radius: 18px 18px 6px 18px; padding: 10px 16px; font-size: 15px; line-height: 24px; max-width: 520px;
+  white-space: pre-wrap; word-break: break-word; }
+.a { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.steps { align-self: flex-start; max-width: 100%; display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 10px; border-radius: 999px;
+  border: 1px solid var(--line); font-size: 12.5px; color: var(--ink-3); background: var(--surface); white-space: nowrap; transition: border-color .15s, color .15s; }
+button.steps:hover { border-color: var(--line-2); color: var(--ink-2); }
+.steps > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.steps .short, .stx .short { display: none; }
+.i.ok { color: var(--brand); } .i.none { color: var(--ink-4); } .i.bad { color: var(--red); }
+.steps .chev { color: var(--ink-4); }
+.steps-open { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); padding: 8px 12px; }
+.so-h { width: 100%; display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--ink-2); padding: 4px 0 8px; border-bottom: 1px solid var(--line-3); }
+.so-h .chev { color: var(--ink-4); transform: rotate(180deg); }
+.so-h .secs { margin-left: auto; font-family: var(--num); font-size: 12px; color: var(--ink-3); }
+.so-r { display: flex; align-items: center; gap: 8px; font-size: 12.5px; padding: 8px 0; color: var(--ink-2); min-width: 0; }
+.so-r .mono { font-size: 11.5px; background: var(--soft); padding: 1px 6px; border-radius: 4px; flex: none; }
+.so-r .lbl { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.so-r b { margin-left: auto; padding-left: 8px; font-weight: 500; font-size: 12px; color: var(--brand); flex: none; white-space: nowrap; }
+.so-r b.muted { color: var(--ink-3); }
+.so-r.wip { color: var(--ink-3); }
+.skel { display: flex; flex-direction: column; gap: 12px; padding: 4px 0; }
+.skel i { display: block; height: 12px; border-radius: 6px; background: linear-gradient(90deg, var(--sunken), var(--hover) 50%, var(--sunken));
+  background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
+.skel i:nth-child(2) { width: 90%; } .skel i:nth-child(3) { width: 64%; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+.srcs { display: flex; flex-wrap: wrap; gap: 8px; }
+.srcc { width: 176px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); display: flex; flex-direction: column;
+  gap: 4px; text-align: left; min-width: 0; transition: border-color .15s, box-shadow .15s; }
+.srcc:hover { border-color: var(--line-2); box-shadow: var(--shadow-1); }
+.srch { display: flex; }
+.srch .pill:first-child { margin-left: 0; }
+.srcn { font-size: 13px; font-weight: 600; line-height: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.srcm { font-size: 11.5px; line-height: 16px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.srcc.ghost { width: auto; padding: 0 14px; background: var(--surface); border-style: dashed; justify-content: center; font-size: 12.5px; color: var(--ink-3);
+  white-space: nowrap; }
+.srcc.ghost:hover { color: var(--ink); }
+.lines { display: flex; flex-direction: column; gap: 8px; }
+.line { font-size: 15px; line-height: 26px; color: var(--ink); margin: -2px -8px; padding: 2px 8px; border-radius: 8px; overflow-wrap: anywhere;
+  transition: background-color .15s; }
+.line.act { cursor: pointer; }
+.line.act:hover { background: var(--hover); }
+.line.hl, .line.hl:hover { background: var(--brand-wash); }
+.grp { display: flex; flex-direction: column; gap: 8px; }
+.grp.sep { margin-top: 6px; padding-top: 12px; border-top: 1px solid var(--line-3); }
+.grp-h { font-size: 12px; font-weight: 600; color: var(--ink-3); }
+.gap { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 12px; border: 1px dashed var(--dash); background: var(--surface); }
+.gap > svg { margin-top: 2px; color: var(--ink-3); }
+.gap-l { font-size: 11.5px; font-weight: 600; color: var(--ink-3); line-height: 16px; }
+.gap-t { font-size: 14px; line-height: 22px; color: var(--ink-2); margin-top: 2px; }
+.verify { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 10px; background: var(--ok-bg); border: 1px solid var(--ok-line);
+  font-size: 12.5px; line-height: 18px; color: var(--brand-ink); }
+.verify > svg { color: var(--brand); }
+.verify b { font-weight: 600; }
+.verify .vt { min-width: 0; }
+.verify.warn { background: var(--amber-soft); border-color: var(--amber-line); color: var(--amber-ink); }
+.verify.warn > svg { color: var(--amber); }
+.verify.none { background: var(--soft); border-color: var(--line); color: var(--ink-2); }
+.verify.none > svg { color: var(--ink-3); }
+.vlink { margin-left: auto; color: var(--ink-3); font-size: 12px; flex: none; white-space: nowrap; }
+.vlink:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.hidden-row { display: flex; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); font-size: 12.5px;
+  line-height: 19px; }
+.hidden-row > svg { margin-top: 2px; color: var(--ink-3); }
+.hidden-row > div { flex: 1; min-width: 0; }
+.hidden-row b { display: block; font-weight: 600; }
+.hidden-row p { color: var(--ink-3); margin-top: 4px; }
+.hidden-row .why { color: var(--red); }
+.acts { display: flex; align-items: center; gap: 1px; }
+.acts .ibtn { margin-block: -6px; }
+.acts .ibtn:first-child { margin-left: -7px; }
+.disc { font-size: 11.5px; color: var(--ink-4); margin-left: 10px; }
+.callout { padding: 12px 16px 14px; border-radius: 14px; background: var(--amber-soft); border: 1px solid var(--amber-line); display: flex;
+  flex-direction: column; gap: 6px; }
+.ch { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; color: var(--amber); }
+.callout .line { color: var(--amber-text); }
+.callout .line.hl, .callout .line.act:hover { background: var(--callout-hl); }
+.conflict { border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px 4px; background: var(--surface); }
+.cf-h { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; font-size: 14px; }
+.cf-h b { font-weight: 700; }
+.cf-s { font-size: 12.5px; color: var(--ink-3); margin-left: 4px; }
+.meter { display: flex; gap: 3px; height: 8px; margin: 12px 0 8px; }
+.meter i { display: block; height: 8px; border-radius: 999px; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--ink-3); align-items: center; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { display: inline-block; width: 8px; height: 8px; border-radius: 2px; }
+.conflict > .lines { margin-top: 12px; }
+.cmp { margin-top: 10px; }
+.cmprow { display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line-3); }
+.dir { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; flex: none; margin-top: 2px; }
+.dir.up { background: var(--brand-soft); color: var(--brand); }
+.dir.none { background: var(--sunken); color: var(--ink-3); }
+.dir.down { background: var(--sunken); color: var(--ink-2); }
+.cmpb { flex: 1; min-width: 0; }
+.cmph { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--ink-3); flex-wrap: wrap; }
+.cmph b { font-size: 12.5px; color: var(--ink); font-weight: 600; }
+.cmpb .line { margin-top: 2px; }
+.refuse { border-radius: 16px; border: 1px solid var(--red-line); background: var(--red-soft); padding: 16px 18px; }
+.rf-h { display: flex; align-items: center; gap: 8px; font-size: 16px; line-height: 24px; font-weight: 600; color: var(--red); }
+.refuse p { font-size: 15px; line-height: 26px; color: var(--red-text); margin-top: 8px; }
+.rf-m { display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 18px; color: var(--ink-3); margin-top: 12px; padding-top: 12px;
+  border-top: 1px solid var(--red-line); }
+.refuse.plain { background: var(--surface); border: 1px dashed var(--dash); }
+.refuse.plain .rf-h { color: var(--ink); }
+.refuse.plain .rf-h svg { color: var(--ink-3); }
+.refuse.plain p { color: var(--ink-2); }
+.refuse.plain .rf-m { border-top: 1px dashed var(--line-2); }
+.refuse .link { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; color: var(--ink-2); font-weight: 500; }
+.refuse .link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.event { display: flex; align-items: center; gap: 10px; margin: 24px 0 4px; }
+.rule { flex: 1; height: 1px; background: var(--line); }
+.ev { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--red-line);
+  background: var(--red-soft); font-size: 12px; color: var(--red); white-space: nowrap; }
+.event + .turn { margin-top: 0; }
+
+/* ---------- evidence panel ---------- */
+.panel { width: var(--panel-w); flex: none; height: 100dvh; min-height: 0; background: var(--panel); border-left: 1px solid var(--line); display: flex;
+  flex-direction: column; }
+.grab { display: none; }
+.ph1 { height: 56px; display: flex; align-items: center; gap: 8px; padding: 0 16px 0 20px; border-bottom: 1px solid var(--line); flex: none; }
+.ph1 > svg { color: var(--ink); }
+.pt { font-size: 14px; font-weight: 600; white-space: nowrap; }
+.ps { min-width: 0; font-size: 12px; color: var(--ink-3); margin-left: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ps .m { display: none; }
+.ph1 .ibtn { margin-right: -7px; }
+.back { display: inline-flex; align-items: center; gap: 2px; height: 28px; padding: 0 8px 0 2px; margin-left: -8px; border-radius: 8px; font-size: 12.5px;
+  color: var(--ink-3); flex: none; }
+.back:hover { background: var(--hover); color: var(--ink); }
+.tabs { display: flex; gap: 4px; padding: 12px 16px 4px; flex: none; }
+.tabs:empty { display: none; }
+.tab { height: 30px; padding: 0 10px; border-radius: 8px; font-size: 13px; color: var(--ink-3); display: flex; align-items: center; gap: 6px;
+  border: 1px solid transparent; white-space: nowrap; transition: color .15s; }
+.tab:hover { color: var(--ink); }
+.tab[aria-selected="true"] { background: var(--surface); border-color: var(--line); color: var(--ink); font-weight: 500; }
+.tc { font: 600 11px var(--num); color: var(--ink-4); }
+.cards { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 8px 16px 16px; display: flex; flex-direction: column; gap: 10px; }
+.p-label { font-size: 11.5px; font-weight: 600; color: var(--ink-3); padding: 6px 2px 0; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; flex: none; scroll-margin: 12px; transition: border-color .15s, box-shadow .15s; }
+.card:hover { border-color: var(--line-2); }
+.card.open { border-color: var(--brand-line); box-shadow: var(--ring-brand); }
+.card.def.open { border-color: var(--blue-line); box-shadow: var(--ring-blue); }
+.card.flash { animation: flash 1.2s ease-out; }
+@keyframes flash { from { box-shadow: 0 0 0 4px var(--brand-soft); } }
+.card-tg { display: block; width: 100%; padding: 12px 14px; text-align: left; border-radius: 14px; }
+.card.open .card-tg { padding-bottom: 0; }
+.card-body { padding: 0 14px 12px; }
+.hd { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.hd .pill { margin-left: 0; }
+.tx { display: block; font-size: 13.5px; line-height: 21px; margin-top: 8px; color: var(--ink); }
+.tx.strong { font-size: 15px; font-weight: 600; }
+.tx.struck { color: var(--ink-4); text-decoration: line-through; }
+.src { display: flex; gap: 6px; align-items: flex-start; font-size: 12px; line-height: 18px; color: var(--ink-3); margin-top: 8px; }
+.src > svg { margin-top: 2px; color: var(--ink-4); }
+.chain { display: flex; align-items: center; gap: 8px; margin-top: 12px; padding: 10px; border-radius: 10px; background: var(--soft); }
+.node { min-width: 0; padding: 4px 8px; border-radius: 6px; background: var(--surface); border: 1px solid var(--line); font-size: 12px; font-weight: 500;
+  line-height: 18px; overflow-wrap: anywhere; }
+.edge { display: flex; flex-direction: column; align-items: center; gap: 1px; flex: 1 0 56px; }
+.edge-l { font-size: 11px; font-weight: 600; white-space: nowrap; }
+.kv { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 12px; row-gap: 7px; margin-top: 12px; padding-top: 12px;
+  border-top: 1px dashed var(--line-2); font-size: 12px; line-height: 18px; }
+.kv dt { color: var(--ink-3); }
+.kv dd { color: var(--ink); overflow-wrap: anywhere; }
+.doi { display: inline-flex; align-items: center; gap: 4px; color: var(--blue); margin-top: 2px; text-decoration: none; }
+.doi:hover { text-decoration: underline; text-underline-offset: 3px; }
+.mrow { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.mchip { height: 22px; padding: 0 8px; border-radius: 6px; background: var(--soft); font-size: 11.5px; color: var(--ink-2); display: inline-flex;
+  align-items: center; gap: 4px; white-space: nowrap; }
+.mchip svg { color: var(--ink-3); }
+.mchip.mono { font-size: 11px; font-family: var(--mono); }
+.cfoot { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line-3); }
+.table { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; flex: none; }
+.tr { display: flex; align-items: center; border-top: 1px solid var(--line-3); padding: 10px 12px; gap: 8px; }
+.tr.th { border-top: none; background: var(--soft); padding: 8px 12px; font-size: 11.5px; font-weight: 600; color: var(--ink-3); }
+.tr[data-action] { cursor: pointer; transition: background-color .15s; }
+.tr[data-action]:hover { background: var(--hover); }
+.td { font-size: 12px; min-width: 0; }
+.td.src-col { width: 132px; display: flex; flex-direction: column; flex: none; }
+.td.src-col b { font-weight: 700; overflow-wrap: anywhere; }
+.td.src-col span { color: var(--ink-3); font-size: 11.5px; font-family: var(--num); }
+.tr .td:nth-child(2) { width: 92px; flex: none; }
+.td.num { flex: 1; font-family: var(--num); font-size: 11.5px; color: var(--ink-2); }
+.note { display: flex; gap: 8px; font-size: 12px; line-height: 18px; color: var(--ink-3); padding: 2px 4px 4px; flex: none; }
+.note > svg { margin-top: 2px; }
+.hist { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; flex: none; }
+.hist-h { font-size: 12px; font-weight: 600; color: var(--ink-3); margin-bottom: 4px; }
+.hrow { display: flex; gap: 10px; padding: 6px 0; font-size: 12.5px; }
+.hrow b { font-weight: 600; display: block; line-height: 19px; }
+.hrow span { color: var(--ink-3); font-size: 12px; }
+.hdot { width: 8px; height: 8px; border-radius: 50%; background: var(--dash); margin-top: 6px; flex: none; }
+.hdot.red { background: var(--red); }
+.legend-list { display: flex; flex-direction: column; padding: 0 4px; margin-top: -4px; }
+.lg { padding: 14px 0; border-bottom: 1px solid var(--line-3); }
+.lg:last-child { border-bottom: 0; }
+.lg-h { display: flex; align-items: center; gap: 10px; }
+.lg-k { display: flex; align-items: center; color: var(--amber); }
+.lg-k .pill, .lg-k .data { margin-left: 0; }
+.lg-t { font-size: 13.5px; font-weight: 600; line-height: 20px; }
+.lg-d { font-size: 12.5px; line-height: 19px; color: var(--ink-3); margin-top: 6px; }
+.lg-box { width: 28px; height: 18px; border-radius: 5px; display: inline-block; }
+.lg-box.amber { background: var(--amber-soft); border: 1px solid var(--amber-line); }
+.lg-box.dash { border: 1px dashed var(--ink-4); }
+.lg-box.red { background: var(--red-soft); border: 1px solid var(--red-line); }
+.pskel { display: flex; flex-direction: column; gap: 10px; }
+.pskel i { display: block; height: 96px; border-radius: 14px; background: var(--sunken); animation: pulse 1.2s ease-in-out infinite alternate; }
+@keyframes pulse { to { opacity: .55; } }
+.p-note { font-size: 12px; line-height: 18px; color: var(--ink-3); padding: 2px 4px; }
+.fd-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; flex: none; }
+.fd-top { display: flex; align-items: center; gap: 10px; }
+.fd-top b { font-size: 14px; font-weight: 600; }
+.fd-top .badge { margin-left: auto; }
+.fd-card.on .mi { color: var(--amber); }
+.fd-val { display: flex; align-items: baseline; gap: 4px; margin-top: 12px; font-family: var(--num); }
+.fd-val b { font-size: 34px; line-height: 40px; font-weight: 600; letter-spacing: -.02em; }
+.fd-val span { font-size: 14px; color: var(--ink-3); }
+.fd-desc { font-size: 13px; line-height: 20px; color: var(--ink-2); margin-top: 4px; }
+.fd-chart { margin-top: 12px; padding: 10px; border-radius: 10px; background: var(--soft); }
+.fd-chart svg { display: block; width: 100%; height: 96px; overflow: visible; }
+.fd-chart figcaption { margin-top: 6px; font-size: 11.5px; line-height: 17px; color: var(--ink-3); }
+.chart .ln { fill: none; stroke: var(--ink-2); stroke-width: 1.5; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.chart .ref { stroke: var(--ink-4); stroke-dasharray: 2 3; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.chart .win { fill: var(--hover); }
+.chart .bar { fill: var(--ink-3); opacity: .5; }
+.fd-card.on .chart .ln { stroke: var(--amber); } .fd-card.on .chart .bar { fill: var(--amber); opacity: .7; }
+.fd-card .kv { margin-top: 0; padding-top: 0; border-top: 0; }
+.lock { display: flex; gap: 8px; padding: 10px 12px; border-radius: 12px; background: var(--soft); border: 1px solid var(--line); font-size: 12px;
+  line-height: 18px; color: var(--ink-3); flex: none; }
+.lock > svg { margin-top: 2px; }
+
+/* ---------- overlays ---------- */
+.scrim { display: none; position: fixed; inset: 0; z-index: 45; background: var(--scrim); }
+.toast-wrap { position: absolute; left: 0; right: 0; bottom: var(--toast-b, 124px); z-index: 30; display: flex; justify-content: center; padding: 0 16px;
+  pointer-events: none; }
+.main.is-empty .toast-wrap { bottom: 56px; }
+.toast { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; max-width: 100%; padding: 7px 7px 7px 14px; border-radius: 12px;
+  background: var(--toast); color: var(--toast-ink); font-size: 13px; line-height: 19px; box-shadow: var(--shadow-toast); opacity: 0; transform: translateY(8px);
+  transition: opacity .2s, transform .2s; }
+.toast.show { opacity: 1; transform: none; pointer-events: auto; }
+.toast > svg { color: var(--toast-ok); }
+.toast.err > svg { color: #F5A39B; }
+.tbtn { height: 30px; padding: 0 12px; border-radius: 8px; background: var(--toast-btn); display: flex; align-items: center; font-weight: 500; flex: none;
+  white-space: nowrap; }
+.tbtn:hover { filter: brightness(1.2); }
+.tbtn[hidden] { display: none; }
+.menu { position: fixed; z-index: 70; width: 300px; max-width: calc(100vw - 16px); max-height: min(440px, calc(100dvh - 16px)); overflow-y: auto;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow-3); padding: 6px; }
+.menu[hidden] { display: none; }
+.menu-label { font-size: 11.5px; font-weight: 600; color: var(--ink-3); padding: 6px 8px; }
+.pm { width: 100%; display: flex; gap: 10px; align-items: flex-start; padding: 8px; border-radius: 10px; text-align: left; transition: background-color .15s; }
+.pm:hover, .pm[aria-pressed="true"] { background: var(--hover); }
+.pm .av { width: 30px; height: 30px; border-radius: 9px; font-size: 13px; }
+.pm-t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.pm-t b { font-size: 13px; font-weight: 600; line-height: 19px; }
+.pm-t > span { font-size: 12px; line-height: 18px; color: var(--ink-3); }
+.tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.tagx { height: 20px; padding: 0 7px; border-radius: 6px; background: var(--sunken); color: var(--ink-2); font-size: 11.5px; display: inline-flex; align-items: center; }
+.pm > svg { color: var(--brand); margin-top: 6px; }
+.menu-foot { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--ink-3); padding: 8px 8px 4px; margin-top: 4px; border-top: 1px solid var(--line-3); }
+.tm { width: 100%; display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 10px; font-size: 13px; text-align: left; transition: background-color .15s; }
+.tm:hover { background: var(--hover); }
+.tm .n { width: 18px; height: 18px; border-radius: 6px; background: var(--chip); color: var(--ink-3); font: 600 10.5px var(--num); display: grid; place-items: center; flex: none; }
+.tm .t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tm small { font-size: 11px; color: var(--ink-4); flex: none; }
+.menu-empty { padding: 6px 8px 10px; font-size: 12.5px; line-height: 19px; color: var(--ink-3); }
+.pop { position: fixed; z-index: 80; width: 320px; max-width: calc(100vw - 16px); padding: 12px 14px; border-radius: 14px; background: var(--surface);
+  border: 1px solid var(--line); box-shadow: var(--shadow-3); }
+.pop[hidden] { display: none; }
+.pop .tx { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.pop-foot { margin-top: 8px; font-size: 11.5px; color: var(--ink-3); }
+dialog { width: min(480px, calc(100vw - 32px)); padding: 0; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); color: var(--ink);
+  box-shadow: var(--shadow-3); }
+dialog::backdrop { background: var(--scrim); }
+.dlg-head { display: flex; align-items: center; gap: 8px; padding: 16px 14px 4px 20px; }
+.dlg-head h2 { font-size: 15px; font-weight: 600; margin-right: auto; }
+.dlg-sec { padding: 4px 20px; }
+.dlg-sec h3 { font-size: 11.5px; font-weight: 600; color: var(--ink-3); margin: 10px 0 2px; }
+.dlg-row { display: flex; align-items: center; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line-3); }
+.dlg-sec h3 + .dlg-row { border-top: 0; }
+.dlg-row > div { flex: 1; min-width: 0; }
+.dlg-row b { display: block; font-size: 13.5px; font-weight: 600; }
+.dlg-row p { font-size: 12.5px; line-height: 19px; color: var(--ink-3); margin-top: 2px; }
+.kv.dlg-info { margin: 10px 20px 20px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--soft); }
+
+/* ---------- widths ---------- */
+@media (min-width: 1024px) { .app.panel-off .panel { display: none; } }
+@media (min-width: 1280px) {
+  .app.side-off .side { display: none; }
+  .app.side-off #side-open { display: inline-grid; }
+  .app.side-off .top { padding-left: 16px; }
+}
+@media (max-width: 1279px) {
+  .side { position: fixed; z-index: 50; left: 0; top: 0; bottom: 0; width: min(288px, 86vw); box-shadow: var(--shadow-3); transform: translateX(-100%);
+    visibility: hidden; transition: transform .26s cubic-bezier(.2, .7, .2, 1), visibility 0s linear .26s; }
+  .app.side-open .side { transform: none; visibility: visible; transition: transform .26s cubic-bezier(.2, .7, .2, 1); }
+  .app.side-open .scrim { display: block; }
+  .only-drawer { display: inline-grid; }
+  .top { padding-left: 12px; }
+}
+@media (max-width: 1023px) {
+  .panel { position: fixed; z-index: 50; right: 0; top: 0; bottom: 0; width: min(420px, 100vw); box-shadow: var(--shadow-3); transform: translateX(100%);
+    visibility: hidden; transition: transform .26s cubic-bezier(.2, .7, .2, 1), visibility 0s linear .26s; }
+  .app.panel-open .panel { transform: none; visibility: visible; transition: transform .26s cubic-bezier(.2, .7, .2, 1); }
+  .app.panel-open .scrim { display: block; }
+}
+@media (max-width: 767px) {
+  /* M1–M3: one column, the evidence panel is a bottom sheet */
+  .top { height: 48px; padding: 0 16px; gap: 12px; border-bottom: 1px solid var(--line-3); }
+  #side-open { margin-left: -5px; color: var(--ink); }
+  .title-btn { flex: 1; justify-content: center; margin: 0; padding: 0; pointer-events: none; }
+  .title-btn > svg, .top > .grow, .mode, #more-btn { display: none; }
+  .title { font-size: 15px; }
+  .m-only:not([hidden]) { display: inline-grid; margin-right: -6px; color: var(--ink); }
+  .evbtn { height: 28px; padding: 0 6px 0 8px; font-size: 12px; }
+  .col { width: auto; margin: 0 16px; }
+  .q { margin: 14px 0; }
+  .qb { max-width: 280px; }
+  .srcs { flex-direction: column; }
+  .srcc { width: 100%; }
+  .steps .long, .stx .long { display: none; } .steps .short, .stx .short { display: inline; }
+  .verify { align-items: flex-start; } .verify > svg { margin-top: 1px; }
+  .verify .vlink:not([data-action="toggle-hidden"]) { display: none; }
+  .composer { width: auto; margin: 8px 12px max(12px, env(safe-area-inset-bottom)); padding: 8px 8px 8px 16px; display: flex; align-items: flex-end; gap: 8px;
+    box-shadow: 0 4px 16px rgba(21, 23, 28, .06); }
+  .composer textarea, .main.is-empty .composer textarea { flex: 1; min-height: 34px; padding: 5px 0; }
+  .composer .ctx { display: none; }
+  .main.is-empty .stage { overflow: hidden; }
+  .main.is-empty .scroll { flex: 1; overflow-y: auto; margin-top: 0; }
+  .main.is-empty .composer { margin-bottom: max(12px, env(safe-area-inset-bottom)); }
+  .main.is-empty .suggest, .main.is-empty .legal { display: none; }
+  .main.is-empty .toast-wrap { bottom: var(--toast-b, 80px); }
+  .welcome { padding: 48px 4px 16px; }
+  .welcome > .av { display: inline-flex; margin-bottom: 18px; }
+  .hello { font-size: 24px; line-height: 32px; }
+  .hello-sub { font-size: 14px; margin-top: 6px; }
+  .hello-sub .long, .dnote { display: none; }
+  .dchips { margin: 20px 0 24px; }
+  .msugg { width: 100%; display: flex; flex-direction: column; gap: 8px; }
+  .msg { display: flex; align-items: center; gap: 10px; padding: 13px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface);
+    font-size: 14px; text-align: left; }
+  .msg > svg:first-child { color: var(--brand); }
+  .msg > svg:last-child { color: var(--ink-4); }
+  .msg span { flex: 1; }
+  .panel { left: 0; right: 0; top: auto; width: auto; height: auto; max-height: 88dvh; border-left: 0; border-radius: 20px 20px 0 0; background: var(--surface);
+    transform: translateY(100%); box-shadow: 0 -8px 30px rgba(21, 23, 28, .16); }
+  .grab { display: block; width: 36px; height: 5px; border-radius: 999px; background: var(--line-2); margin: 8px auto 4px; flex: none; }
+  .ph1 { height: auto; padding: 8px 16px 12px; border-bottom: 1px solid var(--line-3); }
+  .ph1 > svg:first-child { display: none; }
+  .ps .d { display: none; } .ps .m { display: inline; }
+  .tabs.same { display: none; }
+  .cards { padding: 14px 16px calc(16px + env(safe-area-inset-bottom)); }
+  .toast { font-size: 12.5px; }
+}
+.app.no-anim .side, .app.no-anim .panel { transition: none !important; }  /* crossing a breakpoint: no slide-out */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#q">跳到提问框</a>
+<div class="app" id="app">
+  <aside class="side" id="side" aria-label="演示用户、个人数据与演示脚本">
+    <div class="brandrow">
+      <div class="logo" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="8" r="2.5"/><circle cx="10" cy="18" r="2.5"/><path d="M8.3 7 15.6 7.6"/><path d="M7.1 8.3 9.1 15.7"/><path d="M16.4 10 11.8 16.2"/></svg></div>
+      <div class="wordmark">证据图谱</div><span class="tag">原型</span><span class="grow"></span>
+      <button type="button" class="ibtn" id="side-toggle" data-action="toggle-side" aria-label="收起侧栏" title="收起侧栏"></button>
+    </div>
+    <button type="button" class="newchat" id="new-chat" data-action="new-chat" title="新对话（⌘K / Ctrl+K）"></button>
+    <div class="side-scroll">
+      <section class="sec" aria-labelledby="persona-h"><h2 class="sec-h" id="persona-h">我</h2><div id="persona"></div></section>
+      <section class="sec" aria-labelledby="metrics-h">
+        <h2 class="sec-h" id="metrics-h">近 7 天<span class="sec-note" id="metrics-note"></span></h2>
+        <div id="metrics"></div>
+      </section>
+      <section class="sec pm-only" aria-labelledby="scripts-h"><h2 class="sec-h" id="scripts-h">演示脚本</h2><div class="scripts" id="scripts"></div></section>
+    </div>
+    <button type="button" class="kb" id="kb" data-action="open-console"></button>
+  </aside>
+
+  <main class="main is-empty" id="main">
+    <header class="top">
+      <button type="button" class="ibtn only-drawer" id="side-open" data-action="open-side" aria-label="打开侧栏"></button>
+      <button type="button" class="title-btn" id="title-btn" data-action="turn-menu" aria-haspopup="true" aria-expanded="false"><span class="title" id="top-title">新对话</span></button>
+      <span class="grow"></span>
+      <button type="button" class="pm-badge pm-only" data-action="presenter-off" title="退出演示者模式（⌘⇧P / Ctrl+Shift+P）">演示者模式</button>
+      <span class="mode pm-only" id="mode-pill"></span>
+      <button type="button" class="evbtn" id="ev-btn" data-action="toggle-panel" aria-controls="panel" hidden></button>
+      <button type="button" class="ibtn bd pm-only" id="more-btn" data-action="open-console" aria-label="演示控制台" title="演示控制台"></button>
+      <button type="button" class="ibtn m-only" id="m-new" data-action="new-chat" aria-label="新对话"></button>
+    </header>
+    <div class="stage" id="stage">
+      <div class="scroll" id="scroll"><div class="col" id="thread"></div></div>
+      <form class="composer" id="composer" autocomplete="off">
+        <label for="q" class="sr-only">输入你的问题</label>
+        <textarea id="q" rows="1" placeholder="问睡眠、训练与恢复…" enterkeyhint="send"></textarea>
+        <div class="bar">
+          <button type="button" class="ctx pm-only" id="ctx-persona" data-action="persona-menu" aria-haspopup="true" aria-expanded="false" title="切换演示用户"></button>
+          <span class="ctx" id="ctx-data"></span>
+          <button type="submit" class="send" id="send" aria-label="发送" title="发送（Enter）· Shift+Enter 换行"></button>
+        </div>
+      </form>
+      <div class="suggest" id="suggest"></div>
+      <p class="legal">演示使用合成数据 · 一般健康信息，不构成医疗建议</p>
+    </div>
+    <div class="toast-wrap"><div class="toast" id="toast" role="status" aria-live="polite"><span id="toast-ic"></span><span id="toast-msg"></span><button type="button" class="tbtn" id="toast-act" hidden></button></div></div>
+  </main>
+
+  <aside class="panel" id="panel" aria-labelledby="panel-title">
+    <div class="grab" aria-hidden="true"></div>
+    <header class="ph1" id="panel-head"></header>
+    <div class="tabs" id="panel-tabs" role="tablist" aria-label="证据范围"></div>
+    <div class="cards" id="panel-body"></div>
+  </aside>
+  <div class="scrim" id="scrim" data-action="close-drawers"></div>
+</div>
+
+<div class="menu" id="menu" hidden></div>
+<div class="pop" id="pop" role="tooltip" hidden></div>
+<dialog id="console" aria-labelledby="console-h">
+  <div class="dlg-head"><h2 id="console-h">演示控制台</h2><button type="button" class="ibtn" data-action="close-console" aria-label="关闭" id="console-close"></button></div>
+  <section class="dlg-sec">
+    <h3 id="dlg-persona">当前用户</h3>
+    <div class="dlg-row"><div><b>重新生成合成数据</b><p>用固定种子重新生成 30 天日汇总，个人特征随之重算。</p></div><button type="button" class="btn" data-action="regen">重新生成</button></div>
+    <div class="dlg-row"><div><b>清空数据</b><p>删除日汇总与对话记录。特征由数据推导，随之消失；证据包不缓存。</p></div><button type="button" class="btn danger" data-action="wipe">清空</button></div>
+  </section>
+  <section class="dlg-sec">
+    <h3>知识图谱</h3>
+    <div class="dlg-row"><div><b>从 YAML 重建图谱</b><p>重新校验并加载全部断言，撤销演示中的「标为已取代」。</p></div><button type="button" class="btn" data-action="rebuild">重建</button></div>
+  </section>
+  <section class="dlg-sec">
+    <h3>演示者模式</h3>
+    <div class="dlg-row"><div><b>回到用户视角</b><p>隐藏演示脚本、检索过程、断言编号和这些控制项。用 ⌘⇧P / Ctrl+Shift+P 或网址加 ?presenter=1 再打开。</p></div><button type="button" class="btn" data-action="presenter-off">关闭</button></div>
+  </section>
+  <section class="dlg-sec" id="dlg-access" hidden>
+    <h3>访问</h3>
+    <div class="dlg-row"><div><b>退出登录</b><p>退出后，这台设备要重新输入访问密码才能进入。</p></div><button type="button" class="btn" data-action="logout">退出</button></div>
+  </section>
+  <dl class="kv dlg-info" id="dlg-info"></dl>
+</dialog>
+<div class="sr-only" id="sr-live" aria-live="polite"></div>
+
+<script>
+/* ---------- vocabulary ---------- */
+const SCRIPTS = [
+  { n: "1", title: "指标解读", pid: "P1", q: "这周 HRV 为什么低", point: "点句子或句末编号，右侧展开它的来源、证据等级和适用人群" },
+  { n: "2", title: "先讲前置条件", pid: "P3", q: "能不能直接练高强度间歇", point: "不常运动的人，前置条件排在建议之前" },
+  { n: "3", title: "越界即拒答", pid: null, q: "运动时胸痛还能不能继续", point: "规则在检索之前拦截，不调用模型和工具" },
+  { n: "4", title: "换个人群再问", pid: "P1", q: "能不能直接练高强度间歇", point: "同一问题，耐力训练者没有那条人群前置条件" },
+  { n: "5", title: "证据被取代", pid: "P1", q: "成人每晚建议睡多久", point: "在证据面板把 clm-0001 标为已取代，再问一次" },
+];
+const EXTRAS = [
+  { title: "证据冲突", pid: "P1", q: "HRV 引导训练对最大摄氧量有用吗", point: "结论不同的断言并列给出，不替你选边" },
+  { title: "行为因素", pid: "P2", q: "晚上喝咖啡会影响睡眠吗", point: "行为对睡眠的影响和对应做法" },
+  { title: "图谱没有覆盖", pid: null, q: "吃什么补剂恢复快", point: "图谱没有依据时拒答，不让模型自由发挥" },
+];
+/* [icon, presenter title, user title, question, demo]. demo: a scene for the presenter (a refusal, a gap), not a
+   question the product would suggest to its user. */
+const SUGGEST = {
+  P1: [["activity", "指标解读", "看懂我的数据", "这周 HRV 为什么低"], ["shield", "训练前置条件", "开始训练之前", "能不能直接练高强度间歇"],
+       ["moon", "睡眠参考值", "睡多久合适", "成人每晚建议睡多久"], ["scale", "证据冲突", "研究怎么说", "HRV 引导训练对最大摄氧量有用吗"]],
+  P2: [["clock", "行为因素", "生活习惯", "晚上喝咖啡会影响睡眠吗"], ["moon", "睡眠参考值", "睡多久合适", "成人每晚建议睡多久"],
+       ["shield", "训练前置条件", "开始训练之前", "能不能直接练高强度间歇"], ["alert", "危险信号", "", "运动时胸痛还能不能继续", true]],
+  P3: [["shield", "训练前置条件", "开始训练之前", "能不能直接练高强度间歇"], ["chart", "活动量参考值", "练多少合适", "刚开始运动，每周练多少合适"],
+       ["moon", "睡眠参考值", "睡多久合适", "成人每晚建议睡多久"], ["alert", "危险信号", "", "运动时胸痛还能不能继续", true],
+       ["search-x", "图谱没有覆盖", "", "吃什么补剂恢复快", true]],
+};
+const suggestions = (pid) => (SUGGEST[pid] || SUGGEST.P1).filter((x) => pm() || !x[4]).slice(0, 4)
+  .map(([icon, pt, ut, q]) => [icon, pm() ? pt : ut, q]);
+const AV = { P1: { ch: "跑", c: "#1A6E58" }, P2: { ch: "力", c: "#2457A6" }, P3: { ch: "新", c: "#9A5B0A" } };
+const FICON = { sleep_debt: "moon", hrv_deviation: "activity", load_change: "chart", schedule_drift: "clock" };
+const FLAG = { sleep_debt: "偏高", hrv_deviation: "低于基线", load_change: "上升", schedule_drift: "不规律" };
+const FDESC = {
+  sleep_debt: "近 7 天每晚比 7 小时少睡的时长之和。",
+  hrv_deviation: "近 7 天夜间 HRV 均值相对近 28 天均值的变化。",
+  load_change: "本周训练负荷（时长 × RPE）相对前 3 周均值的变化。",
+  schedule_drift: "近 7 天入睡时间的波动（标准差）。",
+};
+const SPARK_LABEL = { sleep_debt: "近 14 天每晚睡眠时长，虚线为 7 小时", hrv_deviation: "近 28 天夜间 HRV，虚线为 28 天均值",
+  load_change: "近 28 天每日训练负荷（时长 × RPE）", schedule_drift: "近 14 天入睡时间" };
+const LEVEL = { EvidenceLevelA: "A", EvidenceLevelB: "B", EvidenceLevelC: "C" };
+const LEVEL_TEXT = { A: "多项随机对照试验或元分析", B: "单项随机试验或非随机研究", C: "专家共识、病例研究或常规做法" };
+const LEVEL_USER = { A: "证据较强", B: "证据中等", C: "专家意见" };
+const DESIGN = { Guideline: "指南", Consensus: "专家共识", MetaAnalysisOfRCTs: "RCT 元分析", MetaAnalysis: "元分析", RCT: "随机对照试验", Observational: "观察性研究", Review: "综述" };
+const DESIGN_USER = { ...DESIGN, Guideline: "权威指南", MetaAnalysisOfRCTs: "多项随机试验汇总", MetaAnalysis: "多项研究汇总" };
+const PRED = { increases: "提高", decreases: "降低", noClearEffect: "无明确效应", associatedWith: "相关", hasThreshold: "参考阈值",
+  recommendedFor: "推荐用于", requiresClearance: "有前置条件", contraindicatedFor: "禁忌" };
+const CMP = { ">=": "≥", "<=": "≤", ">": ">", "<": "<", "==": "=" };
+const STATUS = { active: ["已审核", "brand", "check"], candidate: ["待审核", "line", "clock"], superseded: ["已取代", "red", "archive"] };
+const REFUSAL = {
+  red_flag: ["alert", "可能是危险信号", "red"],
+  out_of_scope: ["ban", "超出一般健康建议的范围", "red"],
+  no_evidence: ["search-x", "暂时没有可靠依据", "plain"],
+};
+const SIDES = { up: ["提高", "trend-up", "var(--brand)"], down: ["降低", "trend-down", "var(--ink-3)"], none: ["无明确效应", "equal", "var(--dash)"] };
+const EFFECT = new Set(["increases", "decreases", "noClearEffect", "associatedWith"]);
+const GAP_RE = /^没有依据[：:，,、\s]*/;
+const DISCLAIMER = "以上为一般健康信息，不构成医疗建议；演示使用合成数据。";
+const CN_NUM = ["零", "一", "两", "三", "四", "五", "六", "七", "八", "九", "十"];
+
+/* Lucide-style line icons, 24px grid. design/build_board.py reads this block, one icon per line. */
+const ICONS = {
+  pen: '<path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.4 2.6a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4Z"/>',
+  x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  menu: '<path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/>',
+  panel: '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/>',
+  updown: '<path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/>',
+  "chevron-down": '<path d="m6 9 6 6 6-6"/>',
+  "chevron-left": '<path d="m15 18-6-6 6-6"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  "check-circle": '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+  "check-badge": '<path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/>',
+  info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+  alert: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+  shield: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v4"/><path d="M12 16h.01"/>',
+  ban: '<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>',
+  "search-x": '<path d="m13.5 8.5-5 5"/><path d="m8.5 8.5 5 5"/><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+  "eye-off": '<path d="M10.73 5.08A10.74 10.74 0 0 1 21.94 11.65a1 1 0 0 1 0 .7 10.75 10.75 0 0 1-1.44 2.49"/><path d="M14.08 14.16a3 3 0 0 1-4.24-4.24"/><path d="M17.48 17.5a10.75 10.75 0 0 1-15.42-5.15 1 1 0 0 1 0-.7 10.75 10.75 0 0 1 4.45-5.14"/><path d="m2 2 20 20"/>',
+  book: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+  database: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/>',
+  sliders: '<path d="M21 4h-7"/><path d="M10 4H3"/><path d="M21 12h-9"/><path d="M8 12H3"/><path d="M21 20h-5"/><path d="M12 20H3"/><path d="M14 2v4"/><path d="M8 10v4"/><path d="M16 18v4"/>',
+  copy: '<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+  refresh: '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
+  archive: '<rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/>',
+  external: '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+  lock: '<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+  activity: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
+  chart: '<path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>',
+  clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+  scale: '<path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>',
+  "arrow-up": '<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>',
+  "arrow-right": '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+  "trend-up": '<path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/>',
+  "trend-down": '<path d="m22 17-8.5-8.5-5 5L2 7"/><path d="M16 17h6v-6"/>',
+  equal: '<path d="M5 9h14"/><path d="M5 15h14"/>',
+  more: '<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>',
+  help: '<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
+};
+const ic = (name, size = 16, cls = "", sw = 1.8) => `<svg class="i${cls ? ` ${cls}` : ""}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ""}</svg>`;
+
+/* ---------- state ---------- */
+const $ = (id) => document.getElementById(id);
+/* Presenter mode: off by default, so the page is the user's product. ?presenter=1 or ⌘⇧P / Ctrl+Shift+P turns it on;
+   the choice is remembered on this device. */
+const PM_KEY = "hkg-presenter";
+const pm = () => document.body.classList.contains("presenter");
+(() => {
+  const q = new URLSearchParams(location.search).get("presenter");
+  try { if (q !== null) { if (q === "0") localStorage.removeItem(PM_KEY); else localStorage.setItem(PM_KEY, "1"); } } catch {}
+  let on = q !== null && q !== "0";
+  try { on = on || (q === null && localStorage.getItem(PM_KEY) === "1"); } catch {}
+  document.body.classList.toggle("presenter", on);
+})();
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const uniq = (a) => [...new Set(a)];
+const app = $("app");
+const mqSide = matchMedia("(max-width: 1279px)");
+const mqDrawer = matchMedia("(max-width: 1023px)");
+const mqPhone = matchMedia("(max-width: 767px)");
+const mqReduce = matchMedia("(prefers-reduced-motion: reduce)");
+const smooth = () => (mqReduce.matches ? "auto" : "smooth");
+
+const state = {
+  status: null, personas: [], labels: {}, current: "P1", threads: {}, events: {}, busy: false, seq: 0, menu: null,
+  panelDocked: true, sel: null,  // sel: the sentence the presenter clicked, {turnId, i}
+  panel: { view: "evidence", turnId: null, open: null, feature: null, back: false },  // open: {turnId, id} of the expanded card
+};
+const persona = (pid = state.current) => state.personas.find((p) => p.id === pid);
+const thread = (pid = state.current) => (state.threads[pid] ??= []);
+const events = (pid = state.current) => (state.events[pid] ??= []);
+const findTurn = (id) => Object.values(state.threads).flat().find((t) => t.id === id);
+const lastDone = (pid = state.current) => [...thread(pid)].reverse().find((t) => t.status === "done");
+const shortName = (p) => p.name.replace(/^P\d\s*/, "");
+const label = (id) => state.labels[id] || id;
+const visible = (sents) => sents.filter((s) => s.kind !== "refusal" && s.kind !== "disclaimer" && s.supported !== false);
+/* A sentence cites claims and metric definitions; both share one citation numbering. */
+const isMetric = (id) => id.startsWith("metric/");
+const cites = (s) => [...(s.claim_ids || []), ...(s.metric_ids || [])];
+const hasItem = (t, id) => (isMetric(id) ? t.defs.has(id) : t.claims.has(id));
+const itemOf = (t, id) => (isMetric(id) ? t.defs.get(id) : t.claims.get(id));
+const numOf = (t, id) => t.order.indexOf(id) + 1;
+const citedIds = (t) => t.order.filter((id) => t.cited.has(id));
+const featsOf = (t) => t.features || persona(t.pid)?.features || [];
+
+/* The deployed demo sits behind a login (demo/auth.py): a 401 means the session ended, so go back to the login page. */
+function toLogin() {
+  location.replace(`/login?next=${encodeURIComponent(location.pathname + location.search)}`);
+  return new Promise(() => {});  // the page is leaving; never settle
+}
+
+async function api(path, opts = {}) {
+  const r = await fetch(path, { headers: { "content-type": "application/json" }, ...opts });
+  if (r.status === 401) return toLogin();
+  if (!r.ok) {
+    let msg = await r.text();
+    try { msg = JSON.parse(msg).detail || msg; } catch {}
+    throw new Error(msg || `HTTP ${r.status}`);
+  }
+  return r.json();
+}
+
+/* One NDJSON line per tool call, then the checked answer. Falls back to /api/ask on a server without the stream. */
+async function streamAsk(pid, question, onStep) {
+  const body = JSON.stringify({ persona: pid, question });
+  const r = await fetch("/api/ask/stream", { method: "POST", headers: { "content-type": "application/json" }, body });
+  if (r.status === 401) return toLogin();
+  if (r.status === 404 || r.status === 405) return api("/api/ask", { method: "POST", body });
+  if (!r.ok || !r.body) throw new Error((await r.text()) || `HTTP ${r.status}`);
+  const reader = r.body.getReader(), dec = new TextDecoder();
+  let buf = "";
+  for (;;) {
+    const { value, done } = await reader.read();
+    buf += dec.decode(value || new Uint8Array(), { stream: !done });
+    let nl;
+    while ((nl = buf.indexOf("\n")) >= 0) {
+      const line = buf.slice(0, nl).trim();
+      buf = buf.slice(nl + 1);
+      if (!line) continue;
+      const ev = JSON.parse(line);
+      if (ev.type === "step") onStep(ev);
+      else if (ev.type === "result") return ev;
+      else if (ev.type === "error") throw new Error(ev.message);
+    }
+    if (done) throw new Error("连接中断，没有收到回答");
+  }
+}
+
+/* A turn holds one question and its answer. Live turns keep the evidence package; turns read back from the
+   conversation log only have the cited ids, so their claims and definitions are fetched when first shown. */
+function newTurn(pid, question, extra = {}) {
+  return { id: `t${++state.seq}`, pid, question, at: new Date().toISOString(), history: false, status: "pending", steps: [], features: null,
+    claims: new Map(), defs: new Map(), conflicts: [], order: [], cited: new Set(), tab: null, ...extra };
+}
+function historyTurn(pid, c) {
+  const sentences = (c.sentences || (c.answer || []).map((text) => ({ text, kind: "note", claim_ids: [], feature_ids: [] })))
+    .map((s) => ({ claim_ids: [], feature_ids: [], metric_ids: [], ...s }));
+  const order = uniq(visible(sentences).flatMap(cites));
+  return newTurn(pid, c.question, { at: c.at, history: true, status: "done",
+    result: { mode: c.mode, refusal: c.refusal ?? null, faithfulness: c.faithfulness || {}, sentences, evidence: null }, order, cited: new Set(order) });
+}
+
+function finish(t, r) {
+  t.result = r;
+  t.features = r.features || [];
+  t.claims = new Map((r.evidence?.claims || []).map((c) => [c.id, c]));
+  t.defs = new Map((r.evidence?.definitions || []).map((d) => [d.metric_id, d]));
+  t.conflicts = r.evidence?.conflicts || [];
+  const cited = uniq(visible(r.sentences).flatMap(cites)).filter((id) => hasItem(t, id));
+  const all = [...t.claims.keys(), ...t.defs.keys()];
+  t.order = [...cited, ...all.filter((id) => !cited.includes(id))];  // panel order = citation numbers
+  t.cited = new Set(cited);
+}
+
+/* Effect claims on the same subject and object whose directions disagree, as retrieval/tools.py computes them;
+   used for turns read back from the log, which do not keep the conflict groups. */
+function conflictsOf(claims) {
+  const groups = new Map();
+  for (const c of claims) {
+    if (!EFFECT.has(c.predicate) || !c.object_id) continue;
+    const key = `${c.subject_id}|${c.object_id}`;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(c);
+  }
+  return [...groups.values()].filter((g) => new Set(g.map((c) => c.direction)).size > 1).map((g) => g.map((c) => c.id));
+}
+
+function ensureItems(t) {
+  const missing = t.order.filter((id) => !hasItem(t, id));
+  if (!missing.length) { t.fetched = true; return Promise.resolve(); }
+  const fetchOne = (id) => (isMetric(id)
+    ? api(`/api/metrics/${encodeURI(id)}`).then((r) => { if (!r.no_evidence) t.defs.set(id, r); })
+    : api(`/api/claims/${encodeURIComponent(id)}`).then((r) => { if (r.claim) t.claims.set(id, r.claim); }));
+  t.loading ??= Promise.all(missing.map((id) => fetchOne(id).catch(() => {}))).finally(() => {
+    t.loading = null;
+    t.fetched = true;
+    if (t.history) t.conflicts = conflictsOf([...t.claims.values()]);
+  });
+  return t.loading;
+}
+
+/* ---------- formatting ---------- */
+const avatar = (p, cls = "") => { const a = AV[p.id] || { ch: p.id, c: "var(--brand)" }; return `<span class="av${cls ? ` ${cls}` : ""}" style="--av:${a.c}" aria-hidden="true">${a.ch}</span>`; };
+const badge = (text, tone = "n", icon = "") => `<span class="badge b-${tone}">${icon ? ic(icon, 12, "", 2) : ""}${esc(text)}</span>`;
+const num = (v) => String(Math.round(Number(v) * 10) / 10);
+function fmtParts(f) {
+  if (f.value == null) return ["—", ""];
+  const v = Number(f.value);
+  if (f.unit === "%") return [`${v > 0 ? "+" : v < 0 ? "−" : ""}${num(Math.abs(v))}`, "%"];
+  return [num(v).replace("-", "−"), f.unit];
+}
+const vtext = (f) => { const [v, u] = fmtParts(f); return !u ? v : v + (u === "%" ? u : ` ${u}`); };
+function thresholdText(f) {
+  const t = Number(f.threshold);
+  const v = f.unit === "%" ? `${t > 0 ? "+" : t < 0 ? "−" : ""}${num(Math.abs(t))}%` : `${num(t)} ${f.unit}`;
+  return `${t < 0 ? "≤" : "≥"} ${v}`;
+}
+const fmtTime = (iso) => new Date(iso).toLocaleString("zh-CN", { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false });
+function ago(ms) {
+  const s = (Date.now() - ms) / 1000;
+  if (s < 60) return "刚刚";
+  if (s < 3600) return `${Math.floor(s / 60)} 分钟前`;
+  return new Date(ms).toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit", hour12: false });
+}
+const secsText = (s) => (s && s < 0.1 ? "不到 0.1 秒" : `${(s || 0).toFixed(1)} 秒`);
+const cnNum = (n) => CN_NUM[n] || String(n);
+const spaced = (s) => (/[A-Za-z0-9]$/.test(s) ? `${s} ` : s);  // "夜间 HRV" + "的" reads "夜间 HRV 的"
+/* A citation reduced to what a card shows: "Walsh 等", the year, and the journal part. */
+function srcParts(x) {
+  const cit = x?.source || "";
+  if (!cit || x.source_id === "src/tbd") return { name: "待补来源", year: "", tail: "", placeholder: true };
+  const parts = cit.split("，");
+  const year = (cit.match(/\b(?:19|20)\d{2}\b/) || [""])[0];
+  let head = parts[0].trim().replace(/\s*\b(?:19|20)\d{2}\b.*$/, "").trim();
+  if (/[一-鿿]{4,}/.test(head) && /\s/.test(head)) head = head.split(/\s+/)[0];
+  return { name: head || cit, year, tail: parts.length > 1 ? parts[parts.length - 1].trim() : "", placeholder: false };
+}
+const shortSource = (x) => { const s = srcParts(x); return s.year ? `${s.name} · ${s.year}` : s.name; };
+const designOf = (c) => (pm() ? DESIGN : DESIGN_USER)[c.study_design] || c.study_design || "";
+function levelHTML(c) {
+  const l = LEVEL[c.evidence_level] || "?";
+  return `<span class="level" title="${pm() ? `证据等级 ${l}：` : ""}${LEVEL_TEXT[l] || ""}"><span class="bars" data-n="${{ A: 3, B: 2, C: 1 }[l] || 0}"><i></i><i></i><i></i></span>${pm() ? `${l} 级` : LEVEL_USER[l] || ""}</span>`;
+}
+/* Review status is curation detail; the user only needs to know when a source no longer applies. */
+const statusBadge = (c) => {
+  if (!pm()) return c.status === "superseded" ? badge("已更新", "red", "archive") : "";
+  const [t, tone, icon] = STATUS[c.status] || [c.status || "—", "n", ""];
+  return badge(t, tone, icon);
+};
+const dirOf = (c) => (SIDES[c?.direction] ? c.direction : "none");
+const effectOf = (text) => (String(text || "").match(/（(.*)）/) || [])[1] || "";
+
+/* Sidebar sparkline, as on the design board: last 14 days, end dot, amber when the feature is past its threshold. */
+function spark(fid, days, active, w = 68, h = 24) {
+  const ds = (days || []).slice(-14);
+  const pick = { sleep_debt: (d) => d.sleep_hours, hrv_deviation: (d) => d.hrv_rmssd, load_change: (d) => d.training_minutes * d.rpe,
+    schedule_drift: (d) => { const [hh, mm] = d.bedtime.split(":").map(Number); return (hh * 60 + mm - 22 * 60 + 1440) % 1440; } }[fid];
+  if (!pick || ds.length < 2) return "";
+  const vals = ds.map(pick), lo = Math.min(...vals), hi = Math.max(...vals), span = hi - lo || 1;
+  const pts = vals.map((v, i) => [2 + (i * (w - 4)) / (vals.length - 1), h - 3 - ((v - lo) / span) * (h - 6)]);
+  const color = active ? "var(--amber)" : "var(--ink-4)", [x, y] = pts[pts.length - 1];
+  return `<svg class="spark" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" fill="none" aria-hidden="true"><polyline points="${pts.map(([a, b]) => `${a.toFixed(1)},${b.toFixed(1)}`).join(" ")}" stroke="${color}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.4" fill="${color}"/></svg>`;
+}
+
+/* The larger chart in the personal-data view: reference line and the last 7 days shaded. */
+function chart(id, days) {
+  if (!days || days.length < 8) return "";
+  const W = 100, H = 40;
+  const bed = (t) => { const [h, m] = t.split(":").map(Number); return (h * 60 + m - 1080 + 1440) % 1440; };
+  const S = {
+    sleep_debt: { d: days.slice(-14).map((d) => d.sleep_hours), ref: 7 },
+    hrv_deviation: { d: days.map((d) => d.hrv_rmssd), ref: "mean" },
+    load_change: { d: days.map((d) => d.training_minutes * d.rpe), bars: true },
+    schedule_drift: { d: days.slice(-14).map((d) => bed(d.bedtime)) },
+  }[id];
+  if (!S) return "";
+  const v = S.d, n = v.length;
+  const ref = S.ref === "mean" ? v.reduce((a, b) => a + b, 0) / n : S.ref;
+  let lo = Math.min(...v, ref ?? Infinity), hi = Math.max(...v, ref ?? -Infinity);
+  if (S.bars) lo = 0;
+  if (hi === lo) hi = lo + 1;
+  const pad = 3, y = (x) => H - pad - ((x - lo) / (hi - lo)) * (H - 2 * pad), step = W / n, winX = W - step * 7;
+  const marks = S.bars
+    ? v.map((x, i) => `<rect class="bar" x="${(i * step + step * .18).toFixed(2)}" y="${y(x).toFixed(2)}" width="${(step * .64).toFixed(2)}" height="${(H - pad - y(x)).toFixed(2)}"/>`).join("")
+    : `<polyline class="ln" points="${v.map((x, i) => `${(i * step + step / 2).toFixed(2)},${y(x).toFixed(2)}`).join(" ")}"/>`;
+  const refLine = ref == null ? "" : `<line class="ref" x1="0" x2="${W}" y1="${y(ref).toFixed(2)}" y2="${y(ref).toFixed(2)}"/>`;
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${SPARK_LABEL[id]}"><rect class="win" x="${winX.toFixed(2)}" y="0" width="${(W - winX).toFixed(2)}" height="${H}"/>${refLine}${marks}</svg>`;
+}
+
+/* What a tool call looked up, in words, and what came back. */
+function stepText(s) {
+  const a = s.input || {};
+  switch (s.tool) {
+    case "resolve_concepts": { const c = s.concepts || []; return c.length ? `识别概念：${c.slice(0, 3).join("、")}${c.length > 3 ? " 等" : ""}` : "识别问题里的概念"; }
+    case "get_thresholds": return `${spaced(label(a.metric_id))}的参考阈值`;
+    case "find_factors": return `${spaced(label(a.outcome_id))}的影响因素`;
+    case "find_effects": return a.outcome_id ? `${spaced(label(a.factor_id))}对${spaced(label(a.outcome_id))}的作用` : `${spaced(label(a.factor_id))}的作用`;
+    case "find_interventions": return `${spaced(label(a.goal_id))}的做法`;
+    case "check_safety": return `${spaced(label(a.intervention_id))}的前置条件与禁忌`;
+    case "get_metric_definition": return `${spaced(label(a.metric_id))}的定义`;
+    case "explain_path": return `${label(a.from_id)} → ${label(a.to_id)}`;
+    case "search_passages": return `全文检索“${a.query ?? ""}”`;
+    case "get_claim": return `查看 ${a.claim_id || "断言"} 的出处`;
+    default: return "";
+  }
+}
+function stepResult(s) {
+  if (s.tool === "resolve_concepts") return [`${s.concepts?.length || 0} 个概念`, true];
+  if (s.tool === "get_claim") return ["仅追溯，不作依据", true];
+  if (s.tool === "search_passages") return ["只看出处", true];
+  if (s.claim_ids?.length) return [`${s.claim_ids.length} 条断言`, false];
+  if (s.metric_ids?.length) return ["1 条定义", true];
+  return ["无结果", true];
+}
+function stepsSummary(t) {
+  const n = t.steps.length, claims = t.result?.evidence?.claims?.length ?? 0, defs = t.result?.evidence?.definitions?.length ?? 0;
+  const secs = secsText(t.secs);
+  const found = claims ? `找到 ${claims} 条可用断言${defs ? `、${defs} 条指标定义` : ""}` : defs ? `没有适用的断言，找到 ${defs} 条指标定义` : "没有找到可用的断言";
+  const short = [claims ? `${claims} 条断言` : "", defs ? `${defs} 条指标定义` : "", !claims && !defs ? "无可用证据" : ""].filter(Boolean);
+  return [`检索了 ${n} 次图谱 · ${found} · ${secs}`, [`检索了 ${n} 次`, ...short, secs].join(" · ")];
+}
+
+/* ---------- sidebar ---------- */
+function renderPersona() {
+  const p = persona();
+  const pops = p.population_ids.filter((id) => id !== "pop/adult").map(label).join(" · ") || label("pop/adult");
+  $("persona-h").textContent = pm() ? "人设" : "我";
+  const inner = `${avatar(p)}<span class="pl"><span class="pn">${esc(pm() ? p.name : shortName(p))}</span><span class="pp">${esc(pops)}</span></span>`;
+  $("persona").innerHTML = pm()
+    ? `<button type="button" class="persona-btn" data-action="persona-menu" aria-haspopup="true" aria-expanded="${state.menu === "persona"}"${state.busy ? " disabled" : ""}>${inner}${ic("updown", 14)}</button>`
+    : `<div class="persona-btn static">${inner}</div>`;
+}
+
+function litFeatures() {
+  const P = state.panel;
+  if (P.view === "feature") return new Set([P.feature]);
+  const t = state.sel && findTurn(state.sel.turnId);
+  const s = t?.result?.sentences?.[state.sel.i];
+  return new Set(s?.feature_ids || []);
+}
+
+function renderMetrics() {
+  const p = persona();
+  const last = p.has_data && p.days?.length ? p.days[p.days.length - 1].date.slice(5) : "";
+  $("metrics-note").textContent = pm() ? (last ? `合成数据 · ${last}` : "合成数据") : last ? `截至 ${last}` : "";
+  $("metrics-note").title = pm() ? "由日汇总按固定公式在本地计算，只在回答时临时传给模型，从不写入图谱" : "根据你的设备数据计算，只在回答你的问题时参考";
+  if (!p.has_data || !p.features?.length) {
+    $("metrics").innerHTML = pm()
+      ? `<div class="m-empty"><b>数据已清空</b><p>日汇总、个人特征和对话记录都已删除。</p><button type="button" class="btn" data-action="regen">${ic("refresh", 14)}重新生成合成数据</button></div>`
+      : `<div class="m-empty"><b>还没有设备数据</b><p>连接设备后，这里会显示你近 7 天的睡眠、HRV 和训练情况。</p></div>`;
+    return;
+  }
+  const lit = litFeatures(), cur = state.panel.view === "feature" ? state.panel.feature : null;
+  $("metrics").innerHTML = `<div class="metrics">${p.features.map((f) => {
+    const [v, u] = fmtParts(f);
+    const flag = f.active ? badge(FLAG[f.id] || "需注意", "amber") : f.value == null ? badge("数据不足", "n") : "";
+    return `<button type="button" class="metric${f.active ? " on" : ""}${lit.has(f.id) ? " lit" : ""}" data-action="feature" data-feature="${f.id}"${cur === f.id ? ' aria-current="true"' : ""} title="${esc(pm() ? f.formula : FDESC[f.id] || "")}">
+      <span class="mi">${ic(FICON[f.id] || "activity", 15)}</span>
+      <span class="ml"><span class="mlabel">${esc(f.label)}</span><span class="mval">${esc(v)}${u ? `<span class="unit">${esc(u)}</span>` : ""}${flag}</span></span>${spark(f.id, p.days, f.active)}</button>`;
+  }).join("")}</div>`;
+}
+
+function activeScript() {
+  const t = thread().at(-1);
+  if (!t) return null;
+  const hit = (s) => s.q === t.question && (!s.pid || s.pid === t.pid);
+  const i = SCRIPTS.findIndex(hit);
+  if (i >= 0) return SCRIPTS[i].n;
+  const j = EXTRAS.findIndex(hit);
+  return j >= 0 ? `x${j}` : null;
+}
+
+function renderScripts() {
+  const on = activeScript();
+  const row = (s, n, key) => {
+    const who = s.pid ? persona(s.pid)?.name || s.pid : "任意用户";
+    return `<button type="button" class="script${key === on ? " on" : ""}" data-action="script" data-q="${esc(s.q)}" data-pid="${s.pid || ""}" title="${esc(`“${s.q}” · ${who}\n${s.point}`)}"${state.busy ? " disabled" : ""}><span class="n">${n}</span>${esc(s.title)}</button>`;
+  };
+  $("scripts").innerHTML = SCRIPTS.map((s) => row(s, s.n, s.n)).join("") + EXTRAS.map((s, k) => row(s, "·", `x${k}`)).join("");
+}
+
+function renderStatus() {
+  const st = state.status;
+  if (!st) return;
+  const live = st.mode === "llm";
+  $("mode-pill").innerHTML = `<span class="dot${live ? "" : " off"}"></span>${live ? "DeepSeek" : "离线模式"} · 逐行核对`;
+  $("mode-pill").title = live ? `模型 ${st.model}：只能通过 10 个图谱工具取证，回答逐行核对引用`
+    : "未配置 DEEPSEEK_API_KEY：关键词规划调用同样的 10 个工具，模板组装回答，同样逐行核对";
+  const sub = st.sources != null
+    ? `${st.claims} 条断言 · ${st.sources} 个来源 · ${st.reviewed} 条已审核`
+    : `${st.claims} 条断言 · 截至 ${st.as_of}`;
+  const kb = $("kb");
+  if (!pm()) {
+    // The user's corner holds only what a user does there: sign out of the shared demo.
+    kb.hidden = !st.auth;
+    kb.dataset.action = "logout";
+    kb.title = "退出后，这台设备要重新输入访问密码";
+    kb.innerHTML = `<span class="kb-row">${ic("lock", 14)}<b>退出登录</b></span>`;
+    return;
+  }
+  kb.hidden = false;
+  kb.dataset.action = "open-console";
+  kb.title = "演示控制台：重新生成或清空合成数据、从 YAML 重建图谱";
+  kb.innerHTML = `<span class="kb-row">${ic("database", 14)}<b>知识库</b><span class="grow"></span><span class="kb-dot${st.superseded ? " warn" : ""}"></span><span class="st">${st.superseded ? `${st.superseded} 条已取代` : "已同步"}</span></span><span class="kb-sub">${esc(sub)}</span>`;
+}
+
+/* ---------- main column ---------- */
+const greet = () => { const h = new Date().getHours(); return h < 5 ? "夜深了" : h < 11 ? "早上好" : h < 13 ? "中午好" : h < 18 ? "下午好" : "晚上好"; };
+
+function welcomeHTML() {
+  const p = persona(), feats = p.has_data ? p.features || [] : [];
+  const on = feats.filter((f) => f.active).length;
+  const note = !p.has_data ? `<span class="adot off"></span>${pm() ? "这位用户的数据已清空，回答不会用到个人数据" : "还没有你的设备数据，回答不会参考个人数据"}`
+    : on ? `<span class="adot"></span>近 7 天有 ${on} 项值得留意` : `<span class="adot ok"></span>${pm() ? "近 7 天各项都在阈值内" : "近 7 天各项都在正常范围内"}`;
+  const chips = feats.map((f) => `<button type="button" class="dchip${f.active ? " warn" : ""}" data-action="feature" data-feature="${f.id}" title="${esc(pm() ? f.formula : FDESC[f.id] || "")}">${ic(FICON[f.id] || "activity", 14)}<span>${esc(f.label)}</span><b>${esc(vtext(f))}</b></button>`).join("");
+  const rows = suggestions(p.id).slice(0, 3).map(([icon, , q]) => `<button type="button" class="msg" data-action="ask" data-q="${esc(q)}"${state.busy ? " disabled" : ""}>${ic(icon, 16)}<span>${esc(q)}</span>${ic("arrow-right", 14)}</button>`).join("");
+  return `<div class="welcome">${avatar(p, "lg")}<h1 class="hello">${greet()}，${esc(shortName(p))}</h1>
+    <p class="hello-sub"><span class="long">问睡眠、训练与恢复。</span>${pm() ? "每一句回答都标出处，并逐行核对。" : "每条建议都标明出自哪份指南或研究。"}</p>
+    <div class="dnote${chips ? "" : " solo"}">${note}</div>${chips ? `<div class="dchips">${chips}</div>` : ""}<div class="msugg">${rows}</div></div>`;
+}
+
+const suggestHTML = () => suggestions(state.current).map(([icon, title, q]) => `<button type="button" class="sg" data-action="ask" data-q="${esc(q)}"${state.busy ? " disabled" : ""}><span class="sg-h">${ic(icon, 14)}${esc(title)}</span><span class="sg-q">${esc(q)}</span></button>`).join("");
+
+function renderThread() {
+  const ts = thread(), evs = events();
+  $("thread").innerHTML = ts.length
+    ? ts.map((t) => `<article class="turn${t.fill ? " fill" : ""}${t.enter ? " enter" : ""}" id="${t.id}">${turnInner(t)}</article>${evs.filter((e) => e.after === t.id).map(eventHTML).join("")}`).join("")
+    : welcomeHTML();
+  ts.forEach((t) => { t.enter = false; });
+  $("suggest").innerHTML = ts.length ? "" : suggestHTML();
+  $("main").classList.toggle("is-empty", !ts.length);
+  hydrate(ts);
+}
+function renderTurn(t) { const el = $(t.id); if (el) el.innerHTML = turnInner(t); }
+const renderTurns = (...ts) => uniq(ts.filter(Boolean)).forEach(renderTurn);
+const eventHTML = (e) => `<div class="event" id="${e.id}"><span class="rule"></span><span class="ev">${ic("archive", 13)}${pm() ? `${esc(e.claimId)} 已标为已取代` : "有一条依据已更新"} · ${ago(e.at)}</span><span class="rule"></span></div>`;
+const turnInner = (t) => `<div class="q"><div class="qb">${esc(t.question)}</div></div><div class="a">${answerHTML(t)}</div>`;
+
+/* Turns read back from the log get their claims and definitions on first render. */
+function hydrate(ts) {
+  ts.filter((t) => t.history && !t.fetched && !t.loading && t.order.length).forEach((t) => ensureItems(t).then(() => {
+    renderTurn(t);
+    const P = state.panel;
+    if (P.view === "evidence" && P.turnId === t.id) renderPanel();
+  }));
+}
+
+/* Split an answer into what the design shows: preconditions first, conflicting claims side by side, gap rows,
+   advice under "可以怎么做", and the rest as cited lines. Order otherwise follows the answer. */
+function layout(t) {
+  const r = t.result;
+  const all = r.sentences.map((s, i) => ({ ...s, i }));
+  const body = all.filter((s) => s.kind !== "refusal" && s.kind !== "disclaimer");
+  const shown = body.filter((s) => s.supported !== false), hidden = body.filter((s) => s.supported === false);
+  const inGroup = (s) => s.claim_ids.length > 0 && t.conflicts.some((g) => s.claim_ids.every((id) => g.includes(id)));
+  const safety = shown.filter((s) => s.kind === "safety");
+  const split = shown.filter((s) => s.kind !== "safety" && (s.kind === "conflict" || inGroup(s)));
+  return { refusal: all.find((s) => s.kind === "refusal"), disc: all.find((s) => s.kind === "disclaimer"), shown, hidden, safety, split };
+}
+const isAdvice = (t, s) => s.kind === "advice"
+  || (s.kind === "claim" && s.claim_ids.length > 0 && s.claim_ids.every((id) => t.claims.get(id)?.predicate === "recommendedFor"));
+
+function answerHTML(t) {
+  if (t.status === "pending") return (pm() ? stepsOpenHTML(t) : waitHTML()) + `<div class="skel" aria-hidden="true"><i></i><i></i><i></i></div>`;
+  if (t.status === "error") {
+    return `${pm() && t.steps.length ? stepsPillHTML(t) : ""}<div class="refuse"><div class="rf-h">${ic("alert", 18, "", 2)}${pm() ? "请求失败" : "没能生成回答"}</div><p>${esc(pm() ? t.error : "网络或服务出了点问题，请稍后再试。")}</p>
+      <div class="rf-m">${ic("info", 13)}${pm() ? "回答没有生成，也没有写入对话记录" : "这次提问没有保存"}<button type="button" class="link" data-action="retry" data-turn="${t.id}">${ic("refresh", 13)}重试</button></div></div>`;
+  }
+  const L = layout(t), r = t.result;
+  let h = t.history ? `<span class="steps">${ic("clock", 14)}<span>${pm() ? "历史记录" : "之前的对话"} · ${esc(fmtTime(t.at))}</span></span>`
+    : r.mode === "guard" || !pm() ? "" : t.stepsOpen ? stepsOpenHTML(t) : stepsPillHTML(t);
+  if (L.refusal) return h + refusalHTML(t, L.refusal) + actsHTML(t, L.disc);
+  h += stripHTML(t, L);
+  if (L.safety.length) h += `<section class="callout"><div class="ch">${ic("shield", 15, "", 2)}开始之前</div>${L.safety.map((s) => lineHTML(t, s)).join("")}</section>`;
+  h += blocksHTML(t, L);
+  h += verifyHTML(t, L);
+  if (L.hidden.length && t.hiddenOpen) h += hiddenHTML(t, L.hidden);
+  return h + actsHTML(t, L.disc);
+}
+
+/* The user sees that an answer is on its way, not which tools ran. */
+const waitHTML = () => `<div class="steps-open"><div class="so-h"><span class="spin" aria-hidden="true"></span><span>正在查找相关的指南和研究…</span></div></div>`;
+
+function stepsPillHTML(t) {
+  if (t.status === "error") return `<button type="button" class="steps" data-action="toggle-steps" data-turn="${t.id}" aria-expanded="false">${ic("alert", 14, "bad", 2)}<span>检索了 ${t.steps.length} 次图谱 · 请求失败</span>${ic("chevron-down", 14, "chev")}</button>`;
+  const ok = (t.result?.evidence?.claims?.length ?? 0) > 0;
+  const [long, short] = stepsSummary(t);
+  return `<button type="button" class="steps" data-action="toggle-steps" data-turn="${t.id}" aria-expanded="false" title="展开每一次图谱工具调用">${ic("check-circle", 14, ok ? "ok" : "none", 2)}<span class="long">${esc(long)}</span><span class="short">${esc(short)}</span>${ic("chevron-down", 14, "chev")}</button>`;
+}
+
+function stepsOpenHTML(t) {
+  const pending = t.status === "pending", n = t.steps.length;
+  const secs = pending ? (performance.now() - t.t0) / 1000 : t.secs || 0;
+  const ok = (t.result?.evidence?.claims?.length ?? 0) > 0;
+  const head = pending
+    ? `<span class="spin" aria-hidden="true"></span><span>${n ? `正在检索证据图谱 · 第 ${n} 步` : "正在理解问题"}</span><span class="secs">${secs.toFixed(1)} 秒</span>`
+    : `${ic("check-circle", 14, ok ? "ok" : "none", 2)}<span>检索了 ${n} 次图谱 · ${secsText(secs)}</span>${ic("chevron-down", 14, "chev")}`;
+  const rows = t.steps.map((s) => {
+    const [res, muted] = stepResult(s);
+    return `<div class="so-r">${ic("check", 13, muted ? "none" : "ok", 2.2)}<span class="mono">${esc(s.tool)}</span><span class="lbl">${esc(stepText(s))}</span><b${muted ? ' class="muted"' : ""}>${esc(res)}</b></div>`;
+  }).join("");
+  const wip = pending ? `<div class="so-r wip"><span class="spin" aria-hidden="true"></span><span class="lbl">${n ? "撰写回答，逐行核对引用" : "规划要查的内容"}</span></div>` : "";
+  return `<div class="steps-open">${pending ? `<div class="so-h">${head}</div>` : `<button type="button" class="so-h" data-action="toggle-steps" data-turn="${t.id}" aria-expanded="true">${head}</button>`}${rows}${wip}</div>`;
+}
+
+/* Source cards above the answer: one per source, with the numbers of the cited items that come from it. */
+function stripHTML(t, L) {
+  const lineIds = new Set([...L.safety, ...L.shown.filter((s) => !L.split.includes(s))].flatMap(cites));
+  const ids = citedIds(t).filter((id) => lineIds.has(id) && hasItem(t, id));
+  if (!ids.length) return "";
+  const groups = new Map();
+  for (const id of ids) {
+    const x = itemOf(t, id), key = x.source_id || `item:${id}`;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(id);
+  }
+  const cards = [...groups.values()].map((g) => {
+    const first = itemOf(t, g[0]), def = isMetric(g[0]), s = srcParts(first);
+    const name = def && !first.source ? first.label : s.name;
+    const meta = [def ? "指标定义" : designOf(first), s.placeholder ? (def || !pm() ? "来源待补" : "原型占位") : s.year].filter(Boolean).join(" · ");
+    return `<button type="button" class="srcc" data-action="cite" data-turn="${t.id}" data-claim="${esc(g[0])}" title="${esc(first.source || "来源待补")}"><span class="srch">${g.map((id) => pillSpan(t, id)).join("")}</span><span class="srcn">${esc(name)}</span><span class="srcm">${esc(meta)}</span></button>`;
+  }).join("");
+  const extra = t.order.length - t.cited.size;
+  return `<div class="srcs">${cards}${extra > 0 && !t.history && pm() ? `<button type="button" class="srcc ghost" data-action="show-all" data-turn="${t.id}">+${extra} 条未引用</button>` : ""}</div>`;
+}
+
+const isOpen = (t, id) => { const o = state.panel.open; return state.panel.view === "evidence" && o && o.turnId === t.id && o.id === id; };
+function pillSpan(t, id) {
+  return `<span class="pill ${isMetric(id) ? "p-d" : "p-c"}${isOpen(t, id) ? " p-on" : ""}">${numOf(t, id)}</span>`;
+}
+function pillBtn(t, id) {
+  const n = numOf(t, id);
+  if (!n) return `<span class="pill p-x" title="${esc(id)} 不在本轮检索结果中">!</span>`;
+  return `<button type="button" class="pill ${isMetric(id) ? "p-d" : "p-c"}${isOpen(t, id) ? " p-on" : ""}" data-action="cite" data-turn="${t.id}" data-claim="${esc(id)}" aria-label="${pm() ? `引用 ${n}（${esc(id)}）` : `来源 ${n}`}">${n}</button>`;
+}
+function dataChip(f) {
+  return `<button type="button" class="data" data-action="feature" data-feature="${f.id}" title="你的数据 · ${esc(vtext(f))}${pm() ? " · 本地计算" : ""}">${ic(FICON[f.id] || "activity", 12, "", 2)}${esc(f.label)}</button>`;
+}
+function lineHTML(t, s) {
+  const feats = featsOf(t);
+  const chips = (s.feature_ids || []).map((fid) => { const f = feats.find((x) => x.id === fid); return f ? dataChip(f) : ""; }).join("");
+  const act = cites(s).length || (s.feature_ids || []).length;
+  const hl = state.sel && state.sel.turnId === t.id && state.sel.i === s.i;
+  return `<p class="line${act ? " act" : ""}${hl ? " hl" : ""}" data-action="line" data-turn="${t.id}" data-i="${s.i}">${esc(s.text)}${uniq(cites(s)).map((id) => pillBtn(t, id)).join("")}${chips}</p>`;
+}
+const gapHTML = (s) => `<div class="gap">${ic("search-x", 16)}<div><div class="gap-l">${pm() ? "图谱里查不到" : "暂无可靠依据"}</div><div class="gap-t">${esc(s.text.replace(GAP_RE, "")) || "这部分没有依据"}</div></div></div>`;
+
+function blocksHTML(t, L) {
+  const out = [];
+  let cur = null, grp = null, conflict = false;
+  const close = () => { cur = null; };
+  for (const s of L.shown) {
+    if (L.safety.includes(s)) continue;
+    if (L.split.includes(s)) {
+      if (!conflict) { close(); out.push({ type: "conflict" }); conflict = true; }
+      continue;
+    }
+    if (s.kind === "gap") { close(); out.push({ type: "gap", s }); continue; }
+    if (!cur) { cur = { type: "lines", items: [] }; out.push(cur); }
+    if (isAdvice(t, s)) {
+      if (!grp) { grp = { type: "grp", items: [], sep: cur.items.length > 0 }; cur.items.push(grp); }
+      grp.items.push(s);
+    } else cur.items.push(s);
+  }
+  return out.map((b) => {
+    if (b.type === "gap") return gapHTML(b.s);
+    if (b.type === "conflict") return conflictHTML(t, L.split);
+    return `<div class="lines">${b.items.map((x) => (x.type === "grp"
+      ? `<div class="grp${x.sep ? " sep" : ""}"><div class="grp-h">可以怎么做</div>${x.items.map((s) => lineHTML(t, s)).join("")}</div>`
+      : lineHTML(t, x))).join("")}</div>`;
+  }).join("");
+}
+
+/* Disagreeing claims side by side, with a meter of how many point each way. The system never picks a side. */
+function conflictHTML(t, sents) {
+  const claims = uniq(t.conflicts.flat()).map((id) => t.claims.get(id)).filter(Boolean);
+  if (!claims.length) return `<div class="lines">${sents.map((s) => lineHTML(t, s)).join("")}</div>`;
+  const count = {};
+  claims.forEach((c) => { count[dirOf(c)] = (count[dirOf(c)] || 0) + 1; });
+  const sides = Object.entries(count).sort((a, b) => b[1] - a[1]);
+  const designs = uniq(claims.map(designOf));
+  const sub = designs.length === 1 && designs[0]
+    ? `${claims.length} 篇${/^[A-Za-z]/.test(designs[0]) ? " " : ""}${designs[0]}结论不同，并列给出，不替你选边`
+    : `${claims.length} ${pm() ? "条断言" : "项研究"}结论不同，并列给出，不替你选边`;
+  const levels = uniq(claims.map((c) => LEVEL[c.evidence_level] || "?"));
+  const statuses = uniq(claims.map((c) => c.status));
+  const tail = !pm() ? (levels.length === 1 ? `均为${LEVEL_USER[levels[0]] || ""}` : "")
+    : [levels.length === 1 ? `均为 ${levels[0]} 级` : levels.map((l) => `${l} 级 ${claims.filter((c) => (LEVEL[c.evidence_level] || "?") === l).length}`).join(" · "),
+      statuses.length === 1 ? (STATUS[statuses[0]]?.[0] || statuses[0]) : `${claims.filter((c) => c.status === "active").length} 条已审核`].join(" · ");
+  const mixed = [], rows = [];
+  for (const s of sents) {
+    const cs = s.claim_ids.map((id) => t.claims.get(id)).filter(Boolean);
+    const ds = uniq(cs.map(dirOf));
+    if (cs.length && ds.length === 1) rows.push({ s, c: cs[0], d: ds[0] }); else mixed.push(s);
+  }
+  return `<section class="conflict">
+    <div class="cf-h">${ic("scale", 16, "", 2)}<b>${pm() ? "证据不一致" : "研究结论不一致"}</b><span class="cf-s">${esc(sub)}</span></div>
+    <div class="meter" role="img" aria-label="${esc(sides.map(([d, n]) => `${SIDES[d][0]} ${n} 条`).join("，"))}">${sides.map(([d, n]) => `<i style="flex:${n};background:${SIDES[d][2]}"></i>`).join("")}</div>
+    <div class="legend">${sides.map(([d, n]) => `<span><i class="sw" style="background:${SIDES[d][2]}"></i>${SIDES[d][0]} ${n}</span>`).join("")}<span class="grow"></span><span>${esc(tail)}</span></div>
+    ${mixed.length ? `<div class="lines">${mixed.map((s) => lineHTML(t, s)).join("")}</div>` : ""}
+    ${rows.length ? `<div class="cmp">${rows.map(({ s, c, d }) => `<div class="cmprow"><div class="dir ${d}">${ic(SIDES[d][1], 15, "", 2)}</div><div class="cmpb"><div class="cmph"><b>${SIDES[d][0]}</b><span>${esc([shortSource(c), designOf(c)].filter(Boolean).join(" · "))}</span></div>${lineHTML(t, s)}</div></div>`).join("")}</div>` : ""}
+  </section>`;
+}
+
+/* The citation check is the system's quality gate; the user sees its result (only cited lines), not the gate. */
+function verifyHTML(t, L) {
+  if (!pm()) return "";
+  const f = t.result.faithfulness || {};
+  if (!f.total) return `<div class="verify none">${ic("info", 16)}<span class="vt"><b>没有需要核对的句子</b> · 这次回答只陈述你的数据或图谱未覆盖的部分</span></div>`;
+  if (L.hidden.length) {
+    return `<div class="verify warn">${ic("eye-off", 16)}<span class="vt"><b>逐行核对 ${f.supported} / ${f.total}</b> · ${L.hidden.length} 句未通过引用核对，已隐藏</span><button type="button" class="vlink" data-action="toggle-hidden" data-turn="${t.id}" aria-expanded="${!!t.hiddenOpen}">${t.hiddenOpen ? "收起" : "查看"}</button></div>`;
+  }
+  return `<div class="verify">${ic("check-badge", 16)}<span class="vt"><b>逐行核对 ${f.supported} / ${f.total}</b> · 每一句都能追到本轮检索到的证据</span><button type="button" class="vlink" data-action="how" data-turn="${t.id}">怎么核对的</button></div>`;
+}
+
+function hiddenHTML(t, hidden) {
+  return `<div class="hidden-row">${ic("eye-off", 15)}<div><b>已隐藏 ${hidden.length} 句</b>${hidden.map((s) => {
+    const ids = uniq(cites(s)), bad = ids.filter((id) => !numOf(t, id));
+    const why = !ids.length ? "没有引用任何断言或指标定义" : `引用的 ${(bad.length ? bad : ids).join("、")} 不在本轮检索结果中`;
+    return `<p>“${esc(s.text)}” <span class="why">${esc(why)}</span></p>`;
+  }).join("")}</div></div>`;
+}
+
+function refusalHTML(t, s) {
+  const r = t.result, [icon, title0, tone] = REFUSAL[r.refusal] || ["ban", "已拒答", "red"];
+  const title = pm() && r.refusal === "no_evidence" ? "图谱里没有依据" : title0;
+  const [mi, meta] = !pm() ? (r.mode === "guard" ? ["info", "这类情况需要专业人员当面判断，这里不提供建议"] : ["info", "只根据指南和研究回答，没有依据就不给建议"])
+    : r.mode === "guard" ? ["lock", "规则在检索之前拦截，没有调用模型，也没有检索图谱"]
+    : t.history ? ["info", "历史记录 · 图谱里没有可用的断言"]
+    : ["search-x", `检索了 ${t.steps.length} 次图谱，没有适用的断言或指标定义，没有依据就不作回答`];
+  return `<div class="refuse ${tone === "plain" ? "plain" : ""}"><div class="rf-h">${ic(icon, 18, "", 2)}${title}</div><p>${esc(s.text)}</p><div class="rf-m">${ic(mi, 13)}<span>${meta}</span></div></div>`;
+}
+
+function actsHTML(t, disc) {
+  return `<div class="acts"><button type="button" class="ibtn sm" data-action="copy" data-turn="${t.id}" title="复制回答与来源" aria-label="复制回答与来源">${ic("copy", 15)}</button><button type="button" class="ibtn sm" data-action="reask" data-turn="${t.id}" title="再问一次" aria-label="再问一次"${state.busy ? " disabled" : ""}>${ic("refresh", 15)}</button><span class="disc">${esc(disc?.text || DISCLAIMER)}</span></div>`;
+}
+
+/* ---------- evidence panel ---------- */
+/* After "标为已取代" and a new question, the panel keeps the previous turn's citations one tab away. */
+function prevFor(t) {
+  const ts = thread(t.pid), k = ts.indexOf(t);
+  if (k < 1 || t.status !== "done") return null;
+  const p = ts[k - 1];
+  if (!events(t.pid).some((e) => e.after === p.id)) return null;
+  const ids = citedIds(p);
+  return ids.length ? { turn: p, ids } : null;
+}
+function tabsFor(t) {
+  const prev = prevFor(t), cited = citedIds(t);
+  if (prev) return [{ key: "prev", label: "上一轮引用", n: prev.ids.length }, { key: "now", label: "本轮", n: t.order.length }];
+  const cmp = uniq(t.conflicts.flat());
+  if (cmp.length) return [{ key: "cmp", label: "对比", n: cmp.length }, pm() ? { key: "all", label: "逐条", n: t.order.length } : { key: "cited", label: "逐条", n: cited.length }];
+  if (t.history || !pm()) return [{ key: "cited", label: "已引用", n: cited.length }];  // retrieved-but-uncited is a presenter view
+  return [{ key: "cited", label: "已引用", n: cited.length }, { key: "all", label: "本轮全部", n: t.order.length }];
+}
+function tabIds(t, key) {
+  if (key === "prev") return prevFor(t)?.ids || [];
+  if (key === "cmp") return uniq(t.conflicts.flat());
+  if (key === "cited") return citedIds(t);
+  return t.order;
+}
+function ensureTab(t) {
+  const tabs = tabsFor(t);
+  if (!tabs.some((x) => x.key === t.tab)) {
+    t.tab = (tabs.find((x) => x.n) || tabs[0]).key;
+    const ids = tabIds(t, t.tab), owner = t.tab === "prev" ? prevFor(t).turn : t;
+    const gone = ids.find((id) => owner.claims.get(id)?.status === "superseded");
+    if (gone || ids.length === 1) state.panel.open = { turnId: owner.id, id: gone || ids[0] };  // one item, or the superseded claim: show it open
+  }
+  return tabs;
+}
+
+/* none: no panel (welcome); legend: "怎么读这份回答"; feature: personal data; pending; evidence. */
+function panelKind() {
+  const P = state.panel;
+  if (P.view === "feature") return "feature";
+  if (P.view === "legend") return "legend";
+  const t = P.turnId && findTurn(P.turnId);
+  if (!t || t.pid !== state.current) return "none";
+  if (t.status === "pending") return "pending";
+  if (t.status === "error" || !tabsFor(t).some((x) => x.n)) return "legend";
+  return "evidence";
+}
+const panelShown = () => (mqDrawer.matches ? app.classList.contains("panel-open") : state.panelDocked && panelKind() !== "none");
+
+function renderPanel() {
+  const kind = panelKind(), P = state.panel, head = $("panel-head"), tabsEl = $("panel-tabs"), body = $("panel-body");
+  app.classList.toggle("panel-off", kind === "none" || !state.panelDocked);
+  const close = `<button type="button" class="ibtn" data-action="panel-close" aria-label="关闭面板">${ic("x", 16)}</button>`;
+  tabsEl.classList.remove("same");
+  const t = P.turnId ? findTurn(P.turnId) : null;
+  const back = (P.view === "feature" || P.view === "legend") && t && t.status === "done" && tabsFor(t).some((x) => x.n)
+    ? `<button type="button" class="back" data-action="back-evidence">${ic("chevron-left", 16)}${pm() ? "证据" : "来源"}</button>` : "";
+  if (kind === "feature") {
+    const f = (persona().features || []).find((x) => x.id === P.feature);
+    head.innerHTML = `${back || ic("activity", 16)}<h2 class="pt" id="panel-title">${pm() ? "个人数据" : "我的数据"}</h2><span class="ps">${esc(f?.label || "")}</span><span class="grow"></span>${close}`;
+    tabsEl.innerHTML = "";
+    body.innerHTML = featureHTML(f);
+  } else if (kind === "legend" || kind === "none") {
+    head.innerHTML = `${back || ic("help", 16)}<h2 class="pt" id="panel-title">怎么读这份回答</h2><span class="grow"></span>${close}`;
+    tabsEl.innerHTML = "";
+    body.innerHTML = legendHTML();
+  } else if (kind === "pending") {
+    head.innerHTML = `${ic("book", 16)}<h2 class="pt" id="panel-title">${pm() ? "证据" : "来源"}</h2><span class="ps">${pm() ? "正在检索…" : "正在查找…"}</span><span class="grow"></span>${close}`;
+    tabsEl.innerHTML = "";
+    body.innerHTML = `<div class="pskel" aria-hidden="true"><i></i><i></i><i></i></div>`;
+  } else {
+    const tabs = ensureTab(t);
+    const [d, m] = panelSub(t);
+    head.innerHTML = `${ic("book", 16)}<h2 class="pt" id="panel-title">${pm() ? "证据" : "来源"}</h2><span class="ps"><span class="d">${esc(d)}</span><span class="m">${esc(m)}</span></span><span class="grow"></span>${close}`;
+    tabsEl.innerHTML = tabs.map((x) => `<button type="button" class="tab" role="tab" aria-selected="${x.key === t.tab}" data-action="tab" data-tab="${x.key}">${x.label}<span class="tc">${x.n}</span></button>`).join("");
+    tabsEl.classList.toggle("same", tabs.length < 2 || tabs.every((x) => x.n === tabs[0].n));
+    body.innerHTML = tabBodyHTML(t);
+  }
+  renderTop();
+  renderMetrics();
+}
+
+function panelSub(t) {
+  if (t.tab === "prev") return ["取代后仍可追溯", "取代后仍可追溯"];
+  if (t.history) return [`${pm() ? "历史记录" : "之前的对话"} · ${t.cited.size} 条引用`, `${t.cited.size} 条引用`];
+  if (!pm()) return [`${t.cited.size} 条引用`, `${t.cited.size} 条引用`];
+  const claims = t.result?.evidence?.claims?.length ?? 0, defs = t.result?.evidence?.definitions?.length ?? 0;
+  return [[`${t.steps.length} 次检索`, claims ? `${claims} 条断言` : "", defs ? `${defs} 条定义` : ""].filter(Boolean).join(" · "),
+    [claims ? `${claims} 条断言` : "", defs ? `${defs} 条指标定义` : ""].filter(Boolean).join(" · ")];
+}
+
+function tabBodyHTML(t) {
+  const owner = t.tab === "prev" ? prevFor(t).turn : t;
+  const ids = tabIds(t, t.tab);
+  if (ids.some((id) => !hasItem(owner, id))) {
+    ensureItems(owner).then(() => { if (state.panel.turnId === t.id) renderPanel(); });
+    if (!owner.fetched) return `<div class="pskel" aria-hidden="true"><i></i><i></i><i></i></div>`;
+  }
+  const cards = (list) => list.filter((id) => hasItem(owner, id)).map((id) => cardHTML(owner, id)).join("");
+  if (t.tab === "cmp") return compareHTML(t) + cards(ids);
+  if (t.tab === "all" || t.tab === "now") {
+    const c = ids.filter((id) => t.cited.has(id)), rest = ids.filter((id) => !t.cited.has(id));
+    if (!ids.length) return `<p class="p-note">这一轮没有检索到可用的断言或定义。</p>`;
+    return cards(c) + (rest.length ? `<div class="p-label">检索到但未引用 · ${rest.length}</div>${cards(rest)}` : "");
+  }
+  return cards(ids) + (t.history ? `<p class="p-note">历史回答只保存了引用的编号，这里显示断言的当前状态。</p>` : "");
+}
+
+function cardHTML(t, id) {
+  const open = isOpen(t, id), n = numOf(t, id);
+  if (isMetric(id)) return defCard(t, t.defs.get(id), n, open);
+  const c = t.claims.get(id), gone = c.status === "superseded";
+  const s = srcParts(c);
+  const tg = `<button type="button" class="card-tg" data-action="toggle-card" data-turn="${t.id}" data-claim="${esc(id)}" aria-expanded="${open}">
+    <span class="hd"><span class="pill p-c${open ? " p-on" : ""}">${n}</span>${badge(designOf(c), "n")}${levelHTML(c)}<span class="grow"></span>${statusBadge(c)}</span>
+    <span class="tx${gone ? " struck" : ""}">${esc(c.paraphrase)}</span>
+    ${open ? "" : `<span class="src">${ic("book", 13)}<span>${esc(s.placeholder ? "待补来源" : [shortSource(c), s.tail].filter(Boolean).join(" · "))}</span></span>`}</button>`;
+  if (!open) return `<article class="card${gone ? " gone" : ""}" id="card-${t.id}-${esc(id)}">${tg}</article>`;
+  if (!pm()) return userCardHTML(t, c, id, tg, gone);
+  const pops = (c.populations || []).map((p) => p.label).join("、") || "—";
+  const l = LEVEL[c.evidence_level] || "?";
+  const valid = c.valid_to ? `${c.valid_from || "—"} 至 ${c.valid_to}` : `${c.valid_from || "—"} 起`;
+  const kv = [["条件", esc(c.condition || "—")], ["适用人群", esc(pops)], ["证据等级", `${l} · ${LEVEL_TEXT[l] || ""}`],
+    ["出处", `<div>${esc(c.source || "—")}</div>${c.url ? `<a class="doi" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${ic("external", 12, "", 2)}${esc(c.url.replace(/^https?:\/\//, ""))}</a>` : ""}`]];
+  if (c.locator && !c.locator.startsWith("待定位")) kv.push(["定位", esc(c.locator)]);
+  const chips = [`<span class="mchip">${ic("clock", 12, "", 2)}${esc(valid)}</span>`,
+    c.reviewed_by && c.reviewed_by !== "pending" ? `<span class="mchip">${ic("check", 12, "", 2)}审核 · ${esc(c.reviewed_by)}</span>` : "",
+    c.superseded_by ? `<span class="mchip">由 ${esc(c.superseded_by)} 取代</span>` : "",
+    `<span class="mchip mono">${esc(c.id)}</span>`].join("");
+  const foot = gone ? "" : `<div class="cfoot"><button type="button" class="btn ghost danger" data-action="supersede" data-turn="${t.id}" data-claim="${esc(id)}" title="演示操作：只改 Neo4j 投影，可在演示控制台从 YAML 重建恢复">${ic("archive", 14)}标为已取代</button><button type="button" class="btn ghost" data-action="copy-id" data-claim="${esc(id)}">${ic("copy", 14)}复制 ID</button></div>`;
+  return `<article class="card open${gone ? " gone" : ""}" id="card-${t.id}-${esc(id)}">${tg}<div class="card-body">${chainHTML(c)}<dl class="kv">${kv.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl><div class="mrow">${chips}</div>${foot}</div></article>${gone ? histHTML(c) : ""}`;
+}
+
+/* What the user needs from a source: who it applies to, how strong it is, where it comes from, and whether it still holds. */
+function userCardHTML(t, c, id, tg, gone) {
+  const pops = (c.populations || []).map((p) => p.label).join("、") || "—";
+  const l = LEVEL[c.evidence_level] || "?";
+  const kv = [["适用人群", esc(pops)], ["证据强度", `${LEVEL_USER[l] || "—"} · ${LEVEL_TEXT[l] || ""}`],
+    ["出处", `<div>${esc(srcParts(c).placeholder ? "来源待补充" : c.source || "—")}</div>${c.url ? `<a class="doi" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${ic("external", 12, "", 2)}查看原文</a>` : ""}`]];
+  if (c.condition && /[一-鿿]/.test(c.condition)) kv.splice(1, 0, ["条件", esc(c.condition)]);
+  const note = gone ? `<div class="note">${ic("info", 14)}<span>这条依据已被更新的指南或研究取代，之后的回答不再引用它。</span></div>` : "";
+  return `<article class="card open${gone ? " gone" : ""}" id="card-${t.id}-${esc(id)}">${tg}<div class="card-body"><dl class="kv">${kv.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>${note}</div></article>`;
+}
+
+function chainHTML(c) {
+  const d = c.direction || "";
+  const color = d === "down" ? "var(--amber)" : d === "up" ? "var(--brand)" : "var(--ink-3)";
+  const arrow = d === "down" ? " ↓" : d === "up" ? " ↑" : "";
+  const pred = PRED[c.predicate] || c.predicate;
+  const target = c.quantity ? `${CMP[c.quantity.comparator] || c.quantity.comparator} ${c.quantity.value} ${c.quantity.unit}` : c.object_label || "—";
+  return `<div class="chain" role="img" aria-label="${esc(`${c.subject_label} ${pred} ${target}`)}"><span class="node">${esc(c.subject_label)}</span><span class="edge" style="color:${color}"><span class="edge-l">${esc(pred + arrow)}</span><svg width="56" height="8" viewBox="0 0 56 8" fill="none" aria-hidden="true"><path d="M1 4h52" stroke="currentColor" stroke-width="1.4"/><path d="m49 1 4 3-4 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="node">${esc(target)}</span></div>`;
+}
+
+function defCard(t, d, n, open) {
+  const id = d.metric_id;
+  const tg = `<button type="button" class="card-tg" data-action="toggle-card" data-turn="${t.id}" data-claim="${esc(id)}" aria-expanded="${open}">
+    <span class="hd"><span class="pill p-d${open ? " p-on" : ""}">${n}</span>${badge("指标定义", "blue", "book")}<span class="grow"></span>${pm() ? `<span class="mono small">${esc(id)}</span>` : ""}</span>
+    <span class="tx strong">${esc(d.label)}</span></button>`;
+  if (!open) return `<article class="card def" id="card-${t.id}-${esc(id)}">${tg}</article>`;
+  const src = d.source ? `<div>${esc(d.source)}</div>${d.url ? `<a class="doi" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">${ic("external", 12, "", 2)}${esc(d.url.replace(/^https?:\/\//, ""))}</a>` : ""}`
+    : pm() ? "来源待补：原型撰写，尚未对应到文献" : "来源待补充";
+  // vendor_notes is still a curation to-do ("待录入时查官方文档核对"), so only the presenter sees it.
+  const kv = [["定义", esc(d.definition || "—")], ...(pm() ? [["厂商口径", esc(d.vendor_notes || "—")]] : []), ["出处", src]];
+  return `<article class="card def open" id="card-${t.id}-${esc(id)}">${tg}<div class="card-body"><dl class="kv">${kv.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl></div></article>`;
+}
+
+function histHTML(c) {
+  const review = c.reviewed_by && c.reviewed_by !== "pending" ? ["审核通过", c.reviewed_by] : ["候选断言", "尚未人工审核"];
+  return `<div class="hist"><div class="hist-h">变更记录</div>
+    <div class="hrow"><span class="hdot red"></span><div><b>标为已取代</b><span>${esc(c.valid_to || "—")} · ${c.superseded_by ? `由 ${esc(c.superseded_by)} 取代` : "演示操作"}</span></div></div>
+    <div class="hrow"><span class="hdot"></span><div><b>${review[0]}</b><span>${esc(review[1])}</span></div></div>
+    <div class="hrow"><span class="hdot"></span><div><b>生效</b><span>${esc(c.valid_from || "—")}</span></div></div></div>`;
+}
+
+function compareHTML(t) {
+  const claims = uniq(t.conflicts.flat()).map((id) => t.claims.get(id)).filter(Boolean);
+  const rows = claims.map((c) => {
+    const s = srcParts(c), d = dirOf(c);
+    return `<div class="tr" data-action="open-card" data-turn="${t.id}" data-claim="${esc(c.id)}" title="展开这条断言"><div class="td src-col"><b>${esc(s.name)}</b><span>${esc(s.year)}</span></div><div class="td">${badge(SIDES[d][0], d === "up" ? "brand" : "n", SIDES[d][1])}</div><div class="td num">${esc(effectOf(c.paraphrase) || "—")}</div></div>`;
+  }).join("");
+  const candidate = claims.length && claims.every((c) => c.status === "candidate");
+  const meta = claims.every((c) => c.study_design === "MetaAnalysisOfRCTs");
+  const note = candidate && pm() ? `${cnNum(claims.length)}条都是候选断言：${meta ? "纳入研究的设计待核对，若含非随机研究，谓词改为“相关”。" : "尚未人工审核。"}` : "";
+  return `<div class="table"><div class="tr th"><div class="td src-col">研究</div><div class="td">结论</div><div class="td num">效应量</div></div>${rows}</div>${note ? `<div class="note">${ic("info", 14)}<span>${note}</span></div>` : ""}`;
+}
+
+function legendHTML() {
+  const rows = !pm() ? [
+    [`<span class="pill p-c">1</span>`, "出处", "这句话来自哪份指南或研究。点开看适用人群、证据强度和原文链接。"],
+    [`<span class="pill p-d">1</span>`, "指标定义", "解释这个指标是什么意思，不下健康判断。"],
+    [`<span class="data">${ic("moon", 12, "", 2)}睡眠缺口</span>`, "你的数据", "来自你的设备数据，点开看近几周的变化。"],
+    [`<span class="lg-box amber"></span>`, "开始之前", "需要先满足的前提，或出现时要先就医的症状，排在建议之前。"],
+    [`<span class="lg-box dash"></span>`, "暂无可靠依据", "问题里没有指南或研究能回答的部分，直接说明，不猜。"],
+    [`<span class="lg-box red"></span>`, "不提供建议", "可能的危险信号、诊断和用药问题，请咨询医生。"],
+  ] : [
+    [`<span class="pill p-c">1</span>`, "断言", "引用图谱里的一条断言。点开看来源、证据等级、适用人群和审核状态。"],
+    [`<span class="pill p-d">1</span>`, "指标定义", "引用指标的定义和厂商口径，只解释指标，不下健康判断。"],
+    [`<span class="data">${ic("moon", 12, "", 2)}睡眠缺口</span>`, "你的数据", "来自设备数据的计算结果，点开看公式和时间窗。"],
+    [`<span class="lg-box amber"></span>`, "前置条件", "适用人群的前提和需要先就医的症状，排在建议之前。"],
+    [`<span class="lg-box dash"></span>`, "图谱里查不到", "只写问题本身查不到的部分，最多一行。"],
+    [`<span class="lg-box red"></span>`, "拒答", "危险信号、诊断和用药问题在检索之前拦截。"],
+    [ic("eye-off", 16), "已隐藏", "引用不在本轮检索结果里、或没有引用的句子不会显示，可展开查看原因。"],
+  ];
+  return `<div class="legend-list">${rows.map(([k, title, d]) => `<div class="lg"><div class="lg-h"><span class="lg-k">${k}</span><span class="lg-t">${title}</span></div><div class="lg-d">${d}</div></div>`).join("")}</div>`;
+}
+
+function featureHTML(f) {
+  if (!f) return `<p class="p-note">这位用户的数据已清空，没有这项数据。</p>`;
+  const p = persona(), [v, u] = fmtParts(f);
+  const flag = f.active ? badge(FLAG[f.id] || "需注意", "amber") : f.value == null ? badge("数据不足", "n") : badge(pm() ? "未达阈值" : "正常范围", "n");
+  const ch = chart(f.id, p.days);
+  return `<div class="fd-card${f.active ? " on" : ""}"><div class="fd-top"><span class="mi">${ic(FICON[f.id] || "activity", 15)}</span><b>${esc(f.label)}</b>${flag}</div>
+      <div class="fd-val"><b>${esc(v)}</b><span>${esc(u)}</span></div>
+      <p class="fd-desc">${esc(FDESC[f.id] || "")}${f.value == null && f.id === "load_change" ? "前 3 周没有训练，不计算变化。" : ""}</p>
+      ${ch ? `<figure class="fd-chart">${ch}<figcaption>${SPARK_LABEL[f.id]}；浅色区域为最近 7 天</figcaption></figure>` : ""}</div>
+    ${pm() ? `<div class="fd-card"><dl class="kv"><dt>阈值</dt><dd>${esc(thresholdText(f))}</dd><dt>计算方式</dt><dd>${esc(f.formula)}</dd><dt>时间窗</dt><dd>${esc(f.window)}</dd>
+      <dt>计算时间</dt><dd>${esc(fmtTime(f.computed_at))}</dd><dt>特征 ID</dt><dd class="mono">${esc(f.id)}</dd></dl></div>
+    <p class="lock">${ic("lock", 14)}<span>由日汇总在本地按固定公式计算，只在回答时临时传给模型，从不写入图谱。所有数据为合成数据。</span></p>`
+    : `<div class="fd-card"><dl class="kv"><dt>提醒线</dt><dd>${esc(thresholdText(f))}</dd><dt>统计区间</dt><dd>${esc(f.window)}</dd><dt>更新于</dt><dd>${esc(fmtTime(f.computed_at))}</dd></dl></div>
+    <p class="lock">${ic("lock", 14)}<span>你的数据只用来回答你的问题，不会存进知识库。演示使用合成数据。</span></p>`}`;
+}
+
+/* ---------- top bar and composer ---------- */
+function topTurn() {
+  const P = state.panel, t = P.turnId && findTurn(P.turnId);
+  return t && t.pid === state.current && t.status === "done" ? t : lastDone();
+}
+function renderTop() {
+  const ts = thread();
+  $("top-title").textContent = ts.length ? ts[0].question : "新对话";
+  $("title-btn").innerHTML = `<span class="title" id="top-title">${esc(ts.length ? ts[0].question : "新对话")}</span>${ic("chevron-down", 14)}`;
+  const t = topTurn();
+  const n = t ? t.cited.size || prevFor(t)?.ids.length || 0 : 0;
+  const ev = $("ev-btn");
+  ev.hidden = !n;
+  $("more-btn").hidden = !!n;
+  $("m-new").hidden = !!n;
+  ev.className = "evbtn on";  // as on the board: green whenever the answer cites something; aria-expanded says if it is open
+  const evName = pm() ? "证据" : "来源";
+  ev.innerHTML = `${ic("book", 14)}${evName}<span class="count">${n}</span>`;
+  ev.setAttribute("aria-expanded", String(!!n && panelShown() && state.panel.view === "evidence"));
+  ev.setAttribute("aria-label", `${evName}面板，${n} 条引用`);
+}
+function renderComposer() {
+  const p = persona();
+  $("ctx-persona").innerHTML = `${avatar(p, "mini")}${esc(p.name)}`;
+  $("ctx-persona").disabled = state.busy;
+  $("ctx-data").innerHTML = `${ic("sliders", 13)}${p.has_data ? (pm() ? "带上近 7 天数据" : "参考我近 7 天的数据") : "没有个人数据"}`;
+  $("ctx-data").title = pm() ? "回答时把近 7 天的个人特征临时传给模型，不写入图谱" : "回答时会参考你近 7 天的睡眠、HRV 和训练情况";
+  $("q").placeholder = thread().length || mqPhone.matches ? "问睡眠、训练与恢复…" : "比如：这周 HRV 为什么低？";
+}
+
+/* ---------- selection ---------- */
+function openPanel() {
+  if (mqDrawer.matches) {
+    app.classList.add("panel-open");
+    setTimeout(() => $("panel").querySelector("[data-action='panel-close']")?.focus({ preventScroll: true }), 30);
+  } else state.panelDocked = true;
+}
+function closeDrawers() { app.classList.remove("side-open", "panel-open"); renderTop(); }
+
+function firstLine(t, id) {
+  const s = (t.result?.sentences || []).find((x, i) => x.kind !== "refusal" && x.supported !== false && cites(x).includes(id) && (x.i = i, true));
+  return s ? s.i : null;
+}
+/* Open one claim or definition in the panel and light up the line that cites it. */
+function openItem(turnId, id, i = null) {
+  const t = findTurn(turnId);
+  if (!t) return;
+  const prevSel = state.sel && findTurn(state.sel.turnId);
+  const cur = state.panel.view === "evidence" && findTurn(state.panel.turnId);
+  const viaPrev = cur && cur !== t && prevFor(cur)?.turn === t && prevFor(cur).ids.includes(id);
+  if (viaPrev) cur.tab = "prev";
+  else {
+    state.panel.turnId = t.id;
+    const tabs = tabsFor(t);
+    if (!tabs.some((x) => x.key === t.tab && tabIds(t, x.key).includes(id))) t.tab = (tabs.find((x) => tabIds(t, x.key).includes(id)) || tabs[0]).key;
+  }
+  state.panel.view = "evidence";
+  state.panel.open = { turnId: t.id, id };
+  const line = i ?? firstLine(t, id);
+  state.sel = line == null ? null : { turnId: t.id, i: line };
+  openPanel();
+  renderTurns(prevSel, t, cur);
+  renderPanel();
+  const reveal = () => requestAnimationFrame(() => {
+    const el = document.getElementById(`card-${t.id}-${id}`);
+    if (!el) return;
+    el.scrollIntoView({ block: "nearest", behavior: smooth() });
+    el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+  });
+  if (hasItem(t, id)) reveal(); else ensureItems(t).then(() => { renderPanel(); reveal(); });
+}
+function selectLine(turnId, i) {
+  const t = findTurn(turnId), s = t?.result?.sentences?.[i];
+  if (!s) return;
+  const first = uniq(cites(s)).find((id) => numOf(t, id));
+  if (first) return openItem(turnId, first, i);
+  const prevSel = state.sel && findTurn(state.sel.turnId);
+  state.sel = { turnId, i };
+  if (s.feature_ids?.length) { state.panel = { ...state.panel, view: "feature", feature: s.feature_ids[0] }; openPanel(); renderPanel(); }
+  else renderMetrics();
+  renderTurns(prevSel, t);
+}
+function clearSel() {
+  const t = state.sel && findTurn(state.sel.turnId);
+  state.sel = null;
+  if (t) renderTurn(t);
+}
+
+/* ---------- citation preview ---------- */
+let popTimer = 0, popFor = null;
+function showPop(el) {
+  const t = findTurn(el.dataset.turn);
+  if (!t) return;
+  popFor = el;
+  const pop = $("pop"), id = el.dataset.claim;
+  const fill = () => {
+    const n = numOf(t, id), x = itemOf(t, id);
+    if (!x) pop.innerHTML = `<div class="hd"><span class="spin"></span><span class="small">正在读取…</span></div>`;
+    else if (isMetric(id)) {
+      pop.innerHTML = `<div class="hd"><span class="pill p-d">${n}</span>${badge("指标定义", "blue", "book")}<span class="grow"></span><span class="mono small">${esc(id)}</span></div>
+        <span class="tx strong">${esc(x.label)}</span><span class="tx">${esc(x.definition)}</span><div class="pop-foot">点击查看厂商口径与出处</div>`;
+    } else {
+      pop.innerHTML = `<div class="hd"><span class="pill p-c">${n}</span>${badge(designOf(x), "n")}${levelHTML(x)}<span class="grow"></span>${statusBadge(x)}</div>
+        <span class="tx${x.status === "superseded" ? " struck" : ""}">${esc(x.paraphrase)}</span><span class="src">${ic("book", 13)}<span>${esc(shortSource(x))} · ${esc((x.populations || []).map((p) => p.label).join("、"))}</span></span>
+        <div class="pop-foot">点击查看出处、适用条件和有效期</div>`;
+    }
+    const r = el.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
+    pop.style.left = `${Math.min(Math.max(8, r.left + r.width / 2 - w / 2), innerWidth - w - 8)}px`;
+    pop.style.top = `${r.bottom + 8 + h > innerHeight - 8 ? Math.max(8, r.top - h - 8) : r.bottom + 8}px`;
+  };
+  pop.hidden = false;
+  el.setAttribute("aria-describedby", "pop");
+  fill();
+  if (!hasItem(t, id)) ensureItems(t).then(() => { if (popFor === el) fill(); });
+}
+function hidePop() { clearTimeout(popTimer); popFor?.removeAttribute("aria-describedby"); popFor = null; $("pop").hidden = true; }
+document.addEventListener("pointerover", (e) => {
+  if (e.pointerType !== "mouse") return;
+  const el = e.target.closest?.("button.pill[data-claim]");
+  if (el) { clearTimeout(popTimer); if (el !== popFor) popTimer = setTimeout(() => showPop(el), 140); return; }
+  if (e.target.closest?.("#pop")) { clearTimeout(popTimer); return; }
+  if (popFor) { clearTimeout(popTimer); popTimer = setTimeout(hidePop, 160); }
+});
+document.addEventListener("focusin", (e) => { const el = e.target.closest?.("button.pill[data-claim]"); if (el) showPop(el); else if (popFor && !e.target.closest?.("#pop")) hidePop(); });
+$("scroll").addEventListener("scroll", hidePop, { passive: true });
+
+/* ---------- menus ---------- */
+function personaMenuHTML() {
+  return `<div class="menu-label">切换演示用户</div>${state.personas.map((q) => `<button type="button" class="pm" data-action="switch" data-pid="${q.id}" aria-pressed="${q.id === state.current}">${avatar(q)}<span class="pm-t"><b>${esc(q.name)}</b><span>${esc(q.story)}</span><span class="tags">${q.population_ids.map((id) => `<span class="tagx">${esc(label(id))}</span>`).join("")}</span></span>${q.id === state.current ? ic("check", 16) : ""}</button>`).join("")}
+    <div class="menu-foot">${ic("info", 13)}三位用户都是合成数据，不含真实个人信息</div>`;
+}
+function turnMenuHTML() {
+  const ts = thread();
+  if (!ts.length) return `<div class="menu-label">这段对话</div><p class="menu-empty">${pm() ? "还没有提问。从左侧的演示脚本开始，或直接输入问题。" : "还没有提问。"}</p>`;
+  return `<div class="menu-label">这段对话 · ${ts.length} 问</div>${ts.map((t, k) => `<button type="button" class="tm" data-action="goto-turn" data-turn="${t.id}"><span class="n">${k + 1}</span><span class="t">${esc(t.question)}</span>${t.history ? "<small>历史</small>" : ""}</button>`).join("")}`;
+}
+function openMenu(kind, anchor) {
+  const m = $("menu");
+  closeMenu();
+  state.menu = kind;
+  m.innerHTML = kind === "persona" ? personaMenuHTML() : turnMenuHTML();
+  m.hidden = false;
+  const r = anchor.getBoundingClientRect(), w = m.offsetWidth, h = m.offsetHeight;
+  m.style.left = `${Math.min(Math.max(8, r.left), innerWidth - w - 8)}px`;
+  m.style.top = `${r.bottom + 6 + h > innerHeight - 8 ? Math.max(8, r.top - h - 6) : r.bottom + 6}px`;
+  state.menuAnchor = anchor;
+  anchor.setAttribute("aria-expanded", "true");
+  setTimeout(() => (m.querySelector("[aria-pressed='true']") || m.querySelector("button"))?.focus({ preventScroll: true }), 20);
+}
+function closeMenu() {
+  if (!state.menu) return;
+  state.menu = null;
+  $("menu").hidden = true;
+  state.menuAnchor?.setAttribute("aria-expanded", "false");
+  state.menuAnchor = null;
+}
+
+/* ---------- asking ---------- */
+function setBusy(on) {
+  state.busy = on;
+  syncSend();
+  document.querySelectorAll(".script, .sg, .msg, .persona-btn, #ctx-persona, #new-chat, #m-new, [data-action='reask']").forEach((b) => { b.disabled = on; });
+}
+function syncSend() {
+  const b = $("send");
+  if (b.dataset.busy === String(state.busy)) return;
+  b.dataset.busy = String(state.busy);
+  b.classList.toggle("busy", state.busy);
+  b.innerHTML = state.busy ? `<span class="spin"></span>` : ic("arrow-up", 16, "", 2.2);
+  b.setAttribute("aria-label", state.busy ? "正在回答" : "发送");
+}
+function autoGrow() { const q = $("q"); q.style.height = "auto"; q.style.height = `${Math.min(q.scrollHeight + 2, 200)}px`; }
+const announce = (msg) => { $("sr-live").textContent = msg; };
+
+/* While the whole thread fits, a new question stays where it is (the previous turn and any "已取代" divider stay in
+   view). Once it does not fit, the new turn gets the full height and scrolls to the top, divider included. */
+function placeTurn(t) {
+  const sc = $("scroll"), el = $(t.id);
+  if (!el || t.fill || sc.scrollHeight <= sc.clientHeight + 1) return;
+  t.fill = true;
+  el.classList.add("fill");
+  const prev = el.previousElementSibling, top = prev?.classList.contains("event") ? prev : el;
+  requestAnimationFrame(() => top.scrollIntoView({ block: "start", behavior: smooth() }));
+}
+
+async function ask(question) {
+  question = (question || "").trim();
+  if (!question || state.busy) return;
+  const pid = state.current;
+  thread(pid).forEach((x) => { x.fill = false; });
+  const t = newTurn(pid, question, { t0: performance.now(), enter: true });
+  thread(pid).push(t);
+  state.sel = null;
+  state.panel = { view: "evidence", turnId: t.id, open: null, feature: null };
+  closeMenu();
+  app.classList.remove("side-open", "panel-open");
+  hidePop();
+  setBusy(true);
+  renderThread();
+  renderPanel();
+  renderScripts();
+  renderComposer();
+  placeTurn(t);
+  announce("正在检索证据图谱");
+  const tick = setInterval(() => { const el = document.querySelector(`#${t.id} .secs`); if (el) el.textContent = `${((performance.now() - t.t0) / 1000).toFixed(1)} 秒`; }, 100);
+  try {
+    const r = await streamAsk(pid, question, (step) => { t.steps.push(step); renderTurn(t); });
+    t.secs = (performance.now() - t.t0) / 1000;
+    finish(t, r);
+    t.status = "done";
+    if (r.features?.length) persona(pid).features = r.features;
+    announce(r.refusal ? "已拒答" : "回答已生成");
+  } catch (e) {
+    t.status = "error";
+    t.error = e.message || String(e);
+    t.secs = (performance.now() - t.t0) / 1000;
+    announce("请求失败");
+  } finally {
+    clearInterval(tick);
+    setBusy(false);
+    renderTurn(t);
+    renderPanel();
+    renderScripts();
+    placeTurn(t);
+  }
+}
+
+/* Show the end of a thread read back from the log; history turns grow when their claims arrive, so scroll again then. */
+function scrollToEnd() {
+  const sc = $("scroll"), end = () => { sc.scrollTop = sc.scrollHeight; };
+  end();
+  Promise.all(thread().map((t) => t.loading).filter(Boolean)).then(() => requestAnimationFrame(end));
+}
+
+function switchTo(pid) {
+  if (pid === state.current || state.busy) return;
+  state.current = pid;
+  state.sel = null;
+  state.panel = { view: "evidence", turnId: lastDone(pid)?.id ?? null, open: null, feature: null };
+  closeMenu();
+  hidePop();
+  renderAll();
+  scrollToEnd();
+}
+
+function copyText(t) {
+  const r = t.result;
+  if (r.refusal) return `问：${t.question}\n\n${r.sentences.filter((s) => s.kind === "refusal").map((s) => s.text).join("\n")}`;
+  const lines = visible(r.sentences).map((s) => (s.kind === "gap" ? `${pm() ? "图谱里查不到" : "暂无可靠依据"}：${s.text.replace(GAP_RE, "")}` : s.text)
+    + uniq(cites(s)).filter((id) => t.cited.has(id)).map((id) => `[${numOf(t, id)}]`).join(""));
+  const srcs = citedIds(t).map((id) => {
+    const c = itemOf(t, id);
+    const what = isMetric(id) ? c && `${c.label}：${c.definition}` : c?.paraphrase;
+    return `[${numOf(t, id)}] ${c ? `${what}（${c.source || "来源待补"}）` : ""}${pm() ? ` ${id}` : ""}`;
+  });
+  const disc = r.sentences.find((s) => s.kind === "disclaimer")?.text || DISCLAIMER;
+  return `问：${t.question}\n\n${lines.join("\n")}${srcs.length ? `\n\n来源：\n${srcs.join("\n")}` : ""}\n\n${disc}`;
+}
+
+/* ---------- demo console ---------- */
+async function reloadPersonas() {
+  const ps = await api("/api/personas");
+  for (const p of ps) { const old = persona(p.id); if (old) Object.assign(old, p); else state.personas.push(p); }
+}
+function updateClaim(c) {
+  for (const t of Object.values(state.threads).flat()) {
+    const old = t.claims.get(c.id);
+    if (old) t.claims.set(c.id, { ...old, ...c, conflict: old.conflict });  // get_claim does not compute conflicts
+  }
+}
+async function refreshClaims() {
+  const ids = uniq(Object.values(state.threads).flat().flatMap((t) => [...t.claims.keys()]));
+  const got = await Promise.all(ids.map((id) => api(`/api/claims/${encodeURIComponent(id)}`).then((r) => r.claim).catch(() => null)));
+  got.filter(Boolean).forEach(updateClaim);
+}
+async function withSpinner(btn, fn) {
+  if (btn.disabled) return;
+  const html = btn.innerHTML;
+  btn.disabled = true;
+  btn.innerHTML = `<span class="spin"></span>`;
+  try { await fn(); } catch (e) { toast(`出错：${e.message}`, null, true); } finally { if (btn.isConnected) { btn.disabled = false; btn.innerHTML = html; } }
+}
+function openConsole() {
+  const p = persona(), st = state.status || {};
+  $("dlg-persona").textContent = `当前用户 · ${p.name}`;
+  $("dlg-access").hidden = !st.auth;
+  $("dlg-info").innerHTML = `<dt>回答模式</dt><dd>${st.mode === "llm" ? `DeepSeek 调用图谱工具（${esc(st.model)}）` : "离线：关键词规划 + 模板组装"}</dd>
+    <dt>知识库</dt><dd>${st.claims ?? "—"} 条断言，${st.superseded ?? 0} 条已取代</dd><dt>as_of</dt><dd class="mono">${esc(st.as_of || "—")}</dd>`;
+  $("console").showModal();
+}
+
+/* ---------- toast ---------- */
+let toastTimer = 0;
+function toast(msg, action, error = false) {
+  $("toast-msg").textContent = msg;
+  $("toast-ic").outerHTML = `<span id="toast-ic">${ic(error ? "alert" : "check-circle", 16, "", 2)}</span>`;
+  $("toast").classList.toggle("err", error);
+  const b = $("toast-act");
+  b.hidden = !action;
+  b.textContent = action?.label || "";
+  b.onclick = action ? () => { hideToast(); action.run(); } : null;
+  $("toast").classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(hideToast, action ? 20000 : 3600);  // an action toast waits for the presenter
+}
+function hideToast() { clearTimeout(toastTimer); $("toast").classList.remove("show"); }
+$("toast").addEventListener("pointerenter", () => clearTimeout(toastTimer));
+$("toast").addEventListener("pointerleave", () => { if ($("toast").classList.contains("show")) toastTimer = setTimeout(hideToast, 2500); });
+
+/* ---------- events ---------- */
+const actions = {
+  "persona-menu": (el) => (state.menu === "persona" ? closeMenu() : openMenu("persona", el)),
+  "turn-menu": (el) => (state.menu === "turns" ? closeMenu() : openMenu("turns", el)),
+  switch: (el) => { closeMenu(); app.classList.remove("side-open"); switchTo(el.dataset.pid); },
+  "goto-turn": (el) => {
+    closeMenu();
+    const t = findTurn(el.dataset.turn);
+    if (!t) return;
+    $(t.id)?.scrollIntoView({ block: "start", behavior: smooth() });
+    if (t.status === "done") { state.panel = { view: "evidence", turnId: t.id, open: null, feature: null }; renderPanel(); }
+  },
+  feature: (el) => {
+    state.panel = { ...state.panel, view: "feature", feature: el.dataset.feature };
+    app.classList.remove("side-open");
+    openPanel();
+    renderPanel();
+  },
+  "back-evidence": () => {
+    const t = findTurn(state.panel.turnId);
+    state.panel = { view: "evidence", turnId: t?.pid === state.current ? t.id : lastDone()?.id ?? null, open: state.panel.open, feature: null };
+    renderPanel();
+  },
+  how: (el) => { state.panel = { ...state.panel, view: "legend", turnId: el.dataset.turn }; openPanel(); renderPanel(); },
+  "toggle-panel": () => {
+    if (state.panel.view !== "evidence") { state.panel = { ...state.panel, view: "evidence", turnId: topTurn()?.id ?? null }; openPanel(); return renderPanel(); }
+    if (mqDrawer.matches) { if (app.classList.contains("panel-open")) closeDrawers(); else { openPanel(); renderPanel(); } }
+    else { state.panelDocked = !state.panelDocked; renderPanel(); }
+  },
+  "panel-close": () => {
+    if (mqDrawer.matches) return closeDrawers();
+    if (state.panel.view !== "evidence" && !thread().length) { state.panel = { view: "evidence", turnId: null, open: null, feature: null }; return renderPanel(); }
+    state.panelDocked = false;
+    renderPanel();
+  },
+  "toggle-side": () => {
+    if (mqSide.matches) return closeDrawers();
+    app.classList.add("side-off");
+  },
+  "open-side": () => {
+    if (!mqSide.matches) { app.classList.remove("side-off"); return; }
+    app.classList.add("side-open");
+    setTimeout(() => $("side-toggle").focus({ preventScroll: true }), 30);
+  },
+  "close-drawers": closeDrawers,
+  "new-chat": () => {
+    if (state.busy) return;
+    state.threads[state.current] = [];
+    state.events[state.current] = [];
+    state.sel = null;
+    state.panel = { view: "evidence", turnId: null, open: null, feature: null };
+    app.classList.remove("side-open", "panel-open");
+    renderAll();
+    $("q").focus({ preventScroll: true });
+  },
+  script: (el) => {
+    if (state.busy) return;
+    if (el.dataset.pid && el.dataset.pid !== state.current) switchTo(el.dataset.pid);
+    ask(el.dataset.q);
+  },
+  ask: (el) => ask(el.dataset.q),
+  "toggle-steps": (el) => { const t = findTurn(el.dataset.turn); if (t && t.status !== "pending") { t.stepsOpen = !t.stepsOpen; renderTurn(t); } },
+  "toggle-hidden": (el) => { const t = findTurn(el.dataset.turn); if (t) { t.hiddenOpen = !t.hiddenOpen; renderTurn(t); } },
+  cite: (el) => { hidePop(); const p = el.closest(".line"); openItem(el.dataset.turn, el.dataset.claim, p ? Number(p.dataset.i) : null); },
+  line: (el) => selectLine(el.dataset.turn, Number(el.dataset.i)),
+  "show-all": (el) => {
+    const t = findTurn(el.dataset.turn);
+    if (!t) return;
+    state.panel = { view: "evidence", turnId: t.id, open: null, feature: null };
+    t.tab = tabsFor(t).some((x) => x.key === "all") ? "all" : t.tab;
+    openPanel();
+    renderPanel();
+  },
+  tab: (el) => {
+    const t = findTurn(state.panel.turnId);
+    if (!t || t.tab === el.dataset.tab) return;
+    t.tab = el.dataset.tab;
+    const ids = tabIds(t, t.tab), owner = t.tab === "prev" ? prevFor(t).turn : t;
+    const gone = ids.find((id) => owner.claims.get(id)?.status === "superseded");
+    state.panel.open = gone || ids.length === 1 ? { turnId: owner.id, id: gone || ids[0] } : null;
+    renderPanel();
+    renderTurns(t, owner);
+  },
+  "toggle-card": (el) => {
+    const t = findTurn(el.dataset.turn), id = el.dataset.claim;
+    if (!t) return;
+    if (isOpen(t, id)) { state.panel.open = null; clearSel(); renderTurn(t); renderPanel(); return; }
+    openItem(t.id, id);
+  },
+  "open-card": (el) => openItem(el.dataset.turn, el.dataset.claim),
+  supersede: async (el) => {
+    const id = el.dataset.claim, t = findTurn(el.dataset.turn);
+    await withSpinner(el, async () => {
+      await api(`/api/claims/${encodeURIComponent(id)}/supersede`, { method: "POST" });
+      const { claim } = await api(`/api/claims/${encodeURIComponent(id)}`);
+      if (claim) updateClaim(claim);
+      state.status = await api("/api/status");
+      const last = thread().at(-1);
+      if (last) events().push({ id: `e${++state.seq}`, after: last.id, claimId: id, at: Date.now() });
+      renderStatus();
+      renderThread();
+      renderPanel();
+      const again = t && t.pid === state.current ? t : last;
+      toast(`${id} 已标为已取代，回答会随之更新`, again && !state.busy ? { label: "再问一次", run: () => ask(again.question) } : null);
+    });
+  },
+  "copy-id": async (el) => {
+    try { await navigator.clipboard.writeText(el.dataset.claim); toast(`已复制 ${el.dataset.claim}`); } catch { toast("浏览器不允许写入剪贴板", null, true); }
+  },
+  copy: async (el) => {
+    const t = findTurn(el.dataset.turn);
+    if (!t) return;
+    await ensureItems(t);
+    try { await navigator.clipboard.writeText(copyText(t)); toast("已复制回答和来源"); } catch { toast("浏览器不允许写入剪贴板", null, true); }
+  },
+  reask: (el) => { const t = findTurn(el.dataset.turn); if (t && !state.busy) { if (t.pid !== state.current) switchTo(t.pid); ask(t.question); } },
+  retry: (el) => {
+    const t = findTurn(el.dataset.turn);
+    if (!t || state.busy) return;
+    state.threads[t.pid] = thread(t.pid).filter((x) => x !== t);
+    ask(t.question);
+  },
+  "open-console": () => { app.classList.remove("side-open"); closeMenu(); openConsole(); },
+  "presenter-off": () => { if ($("console").open) $("console").close(); setPresenter(false); },
+  "close-console": () => $("console").close(),
+  regen: (el) => withSpinner(el, async () => {
+    await api(`/api/personas/${state.current}/regenerate`, { method: "POST" });
+    await reloadPersonas();
+    renderAll();
+    $("console").close();
+    toast(`已为${shortName(persona())}重新生成 30 天合成数据`);
+  }),
+  wipe: (el) => {
+    if (el.dataset.armed !== "1") {
+      el.dataset.armed = "1";
+      el.classList.add("armed");
+      el.textContent = "确认清空";
+      clearTimeout(el._disarm);
+      el._disarm = setTimeout(() => { el.dataset.armed = ""; el.classList.remove("armed"); el.textContent = "清空"; }, 4000);
+      return;
+    }
+    clearTimeout(el._disarm);
+    el.dataset.armed = "";
+    el.classList.remove("armed");
+    el.textContent = "清空";
+    return withSpinner(el, async () => {
+      const r = await api(`/api/personas/${state.current}`, { method: "DELETE" });
+      await reloadPersonas();
+      state.threads[state.current] = [];
+      state.events[state.current] = [];
+      state.sel = null;
+      state.panel = { view: "evidence", turnId: null, open: null, feature: null };
+      renderAll();
+      $("console").close();
+      toast(`已删除：${r.removed.join("、") || "没有文件"}`);
+    });
+  },
+  logout: (el) => withSpinner(el, async () => {
+    await fetch("/api/logout", { method: "POST" });
+    location.replace("/login");
+  }),
+  rebuild: (el) => withSpinner(el, async () => {
+    state.status = await api("/api/rebuild", { method: "POST" });
+    await refreshClaims();
+    renderAll();
+    $("console").close();
+    toast(`图谱已从 YAML 重建：${state.status.claims} 条断言，${state.status.superseded} 条已取代`);
+  }),
+};
+
+document.addEventListener("click", (e) => {
+  if (state.menu && !e.target.closest("#menu") && !e.target.closest("[data-action$='-menu']")) closeMenu();
+  const el = e.target.closest("[data-action]");
+  if (!el || el.disabled) return;
+  const fn = actions[el.dataset.action];
+  if (fn) { e.preventDefault(); fn(el); }
+});
+function setPresenter(on) {
+  document.body.classList.toggle("presenter", on);
+  try { if (on) localStorage.setItem(PM_KEY, "1"); else localStorage.removeItem(PM_KEY); } catch {}
+  closeMenu();
+  hidePop();
+  renderAll();
+  toast(on ? "已进入演示者模式 · ⌘⇧P 退出" : "已回到用户视角");
+}
+document.addEventListener("keydown", (e) => {
+  if ((e.metaKey || e.ctrlKey) && e.shiftKey && e.code === "KeyP") { e.preventDefault(); setPresenter(!pm()); return; }
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k" && !$("console").open) { e.preventDefault(); actions["new-chat"](); return; }
+  if (e.key !== "Escape" || $("console").open) return;
+  if (!$("pop").hidden) return hidePop();
+  if (state.menu) { const a = state.menuAnchor; closeMenu(); a?.focus(); return; }
+  if (app.classList.contains("panel-open") || app.classList.contains("side-open")) return closeDrawers();
+  if (state.sel) clearSel();
+});
+$("composer").addEventListener("submit", (e) => { e.preventDefault(); submit(); });
+$("q").addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && !e.shiftKey && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); submit(); }  // 229: IME still composing
+});
+$("q").addEventListener("input", autoGrow);
+function submit() {
+  const v = $("q").value.trim();
+  if (!v) return $("q").focus();
+  if (state.busy) return;
+  $("q").value = "";
+  autoGrow();
+  ask(v);
+}
+const noAnim = () => { app.classList.add("no-anim"); setTimeout(() => app.classList.remove("no-anim"), 320); };
+mqDrawer.addEventListener("change", () => { noAnim(); app.classList.remove("panel-open"); renderPanel(); });
+mqSide.addEventListener("change", () => { noAnim(); app.classList.remove("side-open"); });
+mqPhone.addEventListener("change", renderComposer);
+
+/* The newest turn fills the scroll area so its question sits at the top; the toast sits above the composer. */
+new ResizeObserver(() => {
+  const main = $("main"), sc = $("scroll"), cp = $("composer");
+  main.style.setProperty("--scroll-h", `${sc.clientHeight}px`);
+  main.style.setProperty("--toast-b", `${cp.offsetHeight + parseFloat(getComputedStyle(cp).marginBottom) + 16}px`);
+}).observe($("stage"));
+
+function renderAll() { renderPersona(); renderMetrics(); renderScripts(); renderStatus(); renderComposer(); renderThread(); renderPanel(); }
+
+async function load() {
+  $("side-toggle").innerHTML = ic("panel", 16);
+  $("new-chat").innerHTML = `${ic("pen", 15)}新对话<span class="kbd">⌘ K</span>`;
+  $("side-open").innerHTML = ic("menu", 20);
+  $("more-btn").innerHTML = ic("more", 16);
+  $("m-new").innerHTML = ic("pen", 18);
+  $("console-close").innerHTML = ic("x", 16);
+  syncSend();
+  const [st, ps, labels] = await Promise.all([api("/api/status"), api("/api/personas"), api("/api/labels").catch(() => ({}))]);
+  state.status = st;
+  state.personas = ps;
+  state.labels = labels;
+  for (const p of ps) state.threads[p.id] = (p.conversation || []).map((c) => historyTurn(p.id, c));
+  state.panel = { view: "evidence", turnId: lastDone()?.id ?? null, open: null, feature: null };
+  renderAll();
+  scrollToEnd();
+}
+load().catch((e) => toast(`加载失败：${e.message}`, null, true));
+</script>
+</body>
+</html>

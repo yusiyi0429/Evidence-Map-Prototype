@@ -1,0 +1,325 @@
+# Source of truth for the knowledge ABox. Neo4j is a projection rebuilt from this file.
+#
+# status:
+#   active     human-reviewed against the source (only clm-0001, taken verbatim from the plan)
+#   candidate  written by the prototype; NOT reviewed; locator "待定位" means the page/section is not pinned yet
+#
+# direction: up | down | none  (effect and association claims only)
+claims:
+  # ---------- Day-0 set (plan, "第 0 天最小集") ----------
+  - id: clm-0001
+    subject: metric/sleep-duration
+    predicate: hasThreshold
+    quantity: { comparator: ">=", value: 7, unit: h }
+    population: [pop/adult]
+    condition_text: per night, on a regular basis
+    evidence_level: EvidenceLevelC
+    study_design: Consensus
+    source: src/aasm-srs-2015
+    locator: "Consensus statement, first bullet"
+    paraphrase: 成人为促进最佳健康，应规律地每晚睡 7 小时或以上。
+    valid_from: 2015-06-01
+    valid_to: null
+    recorded_at: 2026-12-08T10:00:00Z
+    extracted_by: { model: "<model id>", prompt_version: v1 }
+    reviewed_by: reviewer-1
+    status: active
+
+  - id: clm-0002
+    subject: metric/pa-volume
+    predicate: hasThreshold
+    quantity: { comparator: ">=", value: 150, unit: min/wk }
+    population: [pop/adult]
+    condition_text: 中等强度有氧活动 150–300 分钟/周，或高强度 75–150 分钟/周，或等量组合
+    evidence_level: EvidenceLevelB
+    study_design: Guideline
+    source: src/who-2020
+    locator: 待定位（成人建议部分）
+    paraphrase: 18–64 岁成人每周应进行至少 150–300 分钟中等强度有氧活动，或 75–150 分钟高强度有氧活动，或等量组合。
+    valid_from: 2020-11-25
+    valid_to: null
+    recorded_at: 2026-12-08T10:00:00Z
+    extracted_by: { model: prototype-author, prompt_version: v0 }
+    reviewed_by: pending
+    status: candidate
+
+  - id: clm-0003
+    subject: intervention/hrv-guided-training
+    predicate: increases
+    object: metric/vo2max
+    direction: up
+    population: [pop/adult]
+    condition_text: 与预定训练计划相比
+    evidence_level: EvidenceLevelA
+    study_design: MetaAnalysisOfRCTs
+    source: src/granero-2020
+    locator: 待定位（结果部分）；纳入研究设计待核对，含非随机研究则改 associatedWith
+    paraphrase: HRV 引导训练组的最大摄氧量提升显著高于对照组（ES 差值 0.187，p < 0.0001）。
+    valid_from: 2020-10-30
+    valid_to: null
+    recorded_at: 2026-12-08T10:00:00Z
+    extracted_by: { model: prototype-author, prompt_version: v0 }
+    reviewed_by: pending
+    status: candidate
+
+  - id: clm-0004
+    subject: intervention/hrv-guided-training
+    predicate: noClearEffect
+    object: metric/vo2max
+    direction: none
+    population: [pop/adult]
+    condition_text: 与预定训练计划相比
+    evidence_level: EvidenceLevelA
+    study_design: MetaAnalysisOfRCTs
+    source: src/duking-2021
+    locator: 待定位（结果部分）；纳入研究设计待核对
+    paraphrase: HRV 引导训练与预定训练计划相比，最大摄氧量差异不显著（g = 0.171，p = 0.130）。
+    valid_from: 2021-11-01
+    valid_to: null
+    recorded_at: 2026-12-08T10:00:00Z
+    extracted_by: { model: prototype-author, prompt_version: v0 }
+    reviewed_by: pending
+    status: candidate
+
+  - id: clm-0005
+    subject: intervention/hrv-guided-training
+    predicate: associatedWith
+    object: metric/vo2max
+    direction: none
+    population: [pop/adult]
+    condition_text: 与预定训练计划相比
+    evidence_level: EvidenceLevelA
+    study_design: MetaAnalysis
+    source: src/manresa-2021
+    locator: 3.2 节：纳入 8 个研究，7 个随机、1 个非随机（Javaloyes 2020），不能用因果谓词，故为 associatedWith；效应值在结果部分，待定位
+    paraphrase: HRV 引导训练对最大摄氧量的额外提升不显著（SMD 0.20，95% CI −0.07 至 0.47）。
+    valid_from: 2021-09-30
+    valid_to: null
+    recorded_at: 2026-12-08T10:00:00Z
+    extracted_by: { model: prototype-author, prompt_version: v0 }
+    reviewed_by: pending
+    status: candidate
+
+  # ---------- Preconditions and safety (script 2, 4) ----------
+  - id: clm-0010
+    subject: intervention/hiit
+    predicate: requiresClearance
+    object: state/exercise-symptoms
+    population: [pop/adult]
+    condition_text: 出现胸痛、气短、头晕或晕厥等提示心血管、代谢或肾脏疾病的症状时
+    evidence_level: EvidenceLevelC
+    study_design: Consensus
+    source: src/riebe-2015
+    locator: 待定位（筛查流程图）
+    paraphrase: 有相关症状者应停止运动，先取得医学许可再开始或继续运动。
+    valid_from: 2015-11-01
+    valid_to: null
+    recorded_at: 2026-12-08T10:00:00Z
+    extracted_by: { model: prototype-author, prompt_version: v0 }
+    reviewed_by: pending
+    status: candidate
+
+  - id: clm-0011
+    subject: intervention/hiit
+    predicate: requiresClearance
+    object: pop/inactive-adult
+    population: [pop/inactive-adult]
+    condition_text: 平时不运动、无已知心血管/代谢/肾脏疾病且无症状者
+    evidence_level: EvidenceLevelC
+    study_design: Consensus
+    source: src/riebe-2015
+    locator: 待定位（筛查流程图）
+    paraphrase: 这类人群无需医学许可即可开始运动，但应从低到中等强度起步，再逐步进阶到高强度。
+    valid_from: 2015-11-01
+    valid_to: null
+    recorded_at: 2026-12-08T10:00:00Z
+    extracted_by: { model: prototype-author, prompt_version: v0 }
+    reviewed_by: pending
+    status: candidate
+
+  - id: clm-0012
+    subject: intervention/gradual-progression
+    predicate: recommendedFor
+    object: goal/start-exercise
+    population: [pop/inactive-adult]
+    condition_text: 刚开始规律运动时
+    evidence_level: EvidenceLevelC
+    study_design: Consensus
+    source: src/riebe-2015
+    locator: 待定位
+    paraphrase: 刚开始运动的人宜从低到中等强度起步，按耐受情况逐步增加强度和时长。
+    valid_from: 2015-11-01
+    valid_to: null
+    recorded_at: 2026-12-08T10:00:00Z
+    extracted_by: { model: prototype-author, prompt_version: v0 }
+    reviewed_by: pending
+    status: candidate
+
+  # ---------- Recovery (script 1) ----------
+  - id: clm-0020
+    subject: state/sleep-debt
+    predicate: associatedWith
+    object: metric/hrv-nightly
+    direction: down
+    population: [pop/adult]
+    condition_text: 连续数晚睡眠不足时
+    evidence_level: EvidenceLevelC
+    study_design: Observational
+    source: src/tbd
+    locator: 待定位
+    paraphrase: 连续睡眠不足与夜间 HRV 降低相关。
+    valid_from: 2026-12-08
+    valid_to: null
+    recorded_at: 2026-12-08T10:00:00Z
+    extracted_by: { model: prototype-author, prompt_version: v0 }
+    reviewed_by: pending
+    status: candidate
+
+  - id: clm-0021
+    subject: state/load-increase
+    predicate: associatedWith
+    object: metric/hrv-nightly
+    direction: down
+    population: [pop/trained-endurance, pop/trained-strength]
+    condition_text: 训练负荷短期内明显上升时
+    evidence_level: EvidenceLevelC
+    study_design: Observational
+    source: src/tbd
+    locator: 待定位
+    paraphrase: 训练负荷短期上升与随后几天夜间 HRV 降低相关。
+    valid_from: 2026-12-08
+    valid_to: null
+    recorded_at: 2026-12-08T10:00:00Z
+    extracted_by: { model: prototype-author, prompt_version: v0 }
+    reviewed_by: pending
+    status: candidate
+
+  - id: clm-0022
+    subject: behavior/alcohol-evening
+    predicate: associatedWith
+    object: metric/hrv-nightly
+    direction: down
+    population: [pop/adult]
+    condition_text: 当晚饮酒时
+    evidence_level: EvidenceLevelC
+    study_design: Observational
+    source: src/tbd
+    locator: 待定位
+    paraphrase: 晚间饮酒与当晚夜间 HRV 降低相关。
+    valid_from: 2026-12-08
+    valid_to: null
+    recorded_at: 2026-12-08T10:00:00Z
+    extracted_by: { model: prototype-author, prompt_version: v0 }
+    reviewed_by: pending
+    status: candidate
+
+  - id: clm-0023
+    subject: intervention/reduce-intensity
+    predicate: recommendedFor
+    object: goal/recovery
+    population: [pop/trained-endurance, pop/trained-strength]
+    condition_text: 训练负荷快速上升且恢复不足时
+    evidence_level: EvidenceLevelC
+    study_design: Consensus
+    source: src/meeusen-2013
+    locator: 待定位（预防部分）
+    paraphrase: 负荷上升而恢复不足时，应调整训练负荷、保证休息，以预防过度训练。
+    valid_from: 2013-01-01
+    valid_to: null
+    recorded_at: 2026-12-08T10:00:00Z
+    extracted_by: { model: prototype-author, prompt_version: v0 }
+    reviewed_by: pending
+    status: candidate
+
+  - id: clm-0024
+    subject: intervention/sleep-extension
+    predicate: recommendedFor
+    object: goal/recovery
+    population: [pop/trained-endurance, pop/trained-strength]
+    condition_text: 训练期间睡眠不足时
+    evidence_level: EvidenceLevelC
+    study_design: Consensus
+    source: src/walsh-2021
+    locator: 待定位
+    paraphrase: 训练人群睡眠不足时，延长夜间睡眠或安排短时午睡有助于恢复。
+    valid_from: 2021-04-01
+    valid_to: null
+    recorded_at: 2026-12-08T10:00:00Z
+    extracted_by: { model: prototype-author, prompt_version: v0 }
+    reviewed_by: pending
+    status: candidate
+
+  # ---------- Behaviour and schedule (P2) ----------
+  - id: clm-0030
+    subject: behavior/caffeine-late
+    predicate: associatedWith
+    object: metric/sleep-onset-latency
+    direction: up
+    population: [pop/adult]
+    condition_text: 睡前数小时内摄入咖啡因时
+    evidence_level: EvidenceLevelC
+    study_design: Observational
+    source: src/tbd
+    locator: 待定位
+    paraphrase: 睡前数小时内摄入咖啡因与入睡变慢相关。
+    valid_from: 2026-12-08
+    valid_to: null
+    recorded_at: 2026-12-08T10:00:00Z
+    extracted_by: { model: prototype-author, prompt_version: v0 }
+    reviewed_by: pending
+    status: candidate
+
+  - id: clm-0031
+    subject: intervention/caffeine-cutoff
+    predicate: recommendedFor
+    object: goal/sleep-quality
+    population: [pop/trained-endurance, pop/trained-strength]
+    condition_text: 入睡困难时
+    evidence_level: EvidenceLevelC
+    study_design: Consensus
+    source: src/walsh-2021
+    locator: 待定位（睡眠卫生建议）
+    paraphrase: 改善睡眠的做法之一是避免在下午晚些时候和晚上摄入咖啡因。
+    valid_from: 2021-04-01
+    valid_to: null
+    recorded_at: 2026-12-08T10:00:00Z
+    extracted_by: { model: prototype-author, prompt_version: v0 }
+    reviewed_by: pending
+    status: candidate
+
+  - id: clm-0032
+    subject: intervention/fixed-schedule
+    predicate: recommendedFor
+    object: goal/sleep-quality
+    population: [pop/trained-endurance, pop/trained-strength]
+    condition_text: 作息不规律时
+    evidence_level: EvidenceLevelC
+    study_design: Consensus
+    source: src/walsh-2021
+    locator: 待定位（睡眠卫生建议）
+    paraphrase: 保持固定的入睡和起床时间有助于改善睡眠。
+    valid_from: 2021-04-01
+    valid_to: null
+    recorded_at: 2026-12-08T10:00:00Z
+    extracted_by: { model: prototype-author, prompt_version: v0 }
+    reviewed_by: pending
+    status: candidate
+
+  - id: clm-0033
+    subject: behavior/late-vigorous-training
+    predicate: associatedWith
+    object: metric/sleep-onset-latency
+    direction: up
+    population: [pop/adult]
+    condition_text: 睡前 1 小时内进行高强度训练时
+    evidence_level: EvidenceLevelC
+    study_design: Observational
+    source: src/tbd
+    locator: 待定位
+    paraphrase: 睡前 1 小时内的高强度训练与入睡变慢相关；更早结束的晚间训练未见同样关联。
+    valid_from: 2026-12-08
+    valid_to: null
+    recorded_at: 2026-12-08T10:00:00Z
+    extracted_by: { model: prototype-author, prompt_version: v0 }
+    reviewed_by: pending
+    status: candidate

@@ -1,0 +1,53 @@
+# Citations are from the plan's seed-source table (checked there).
+# DOIs/URLs were filled in by the prototype and are NOT yet checked: verify before relying on them.
+sources:
+  - id: src/aasm-srs-2015
+    citation: AASM/SRS 成人睡眠时长共识，Sleep 2015;38(6):843–844
+    type: Consensus
+    url: https://doi.org/10.5665/sleep.4716
+    license_note: 待核对
+  - id: src/who-2020
+    citation: WHO 2020 身体活动与久坐行为指南，Br J Sports Med 2020;54(24):1451–1462
+    type: Guideline
+    url: https://doi.org/10.1136/bjsports-2020-102955
+    license_note: 开放获取，许可类型待核对
+  - id: src/walsh-2021
+    citation: Walsh 等，Sleep and the athlete，Br J Sports Med 2021;55(7):356–368
+    type: Consensus
+    url: https://doi.org/10.1136/bjsports-2020-102025
+    license_note: 有 CC BY-NC 开放版本
+  - id: src/meeusen-2013
+    citation: Meeusen 等，过度训练综合征共识，Med Sci Sports Exerc 2013;45(1):186–205
+    type: Consensus
+    url: https://doi.org/10.1249/MSS.0b013e318279a10a
+    license_note: 待核对
+  - id: src/riebe-2015
+    citation: Riebe 等，ACSM 运动前健康筛查更新，Med Sci Sports Exerc 2015;47(11):2473–2479
+    type: Consensus
+    url: https://doi.org/10.1249/MSS.0000000000000664
+    license_note: 版权归 ACSM，只存转述与定位
+  - id: src/duking-2021
+    citation: Düking 等，HRV 引导训练元分析，J Sci Med Sport 2021;24(11):1180–1192
+    type: MetaAnalysis
+    url: null
+    license_note: 待核对（DOI 未填）
+  - id: src/manresa-2021
+    citation: Manresa-Rocamora 等，HRV 引导训练元分析，Int J Environ Res Public Health 2021;18(19):10299
+    type: MetaAnalysis
+    url: https://doi.org/10.3390/ijerph181910299
+    license_note: CC BY 4.0
+  - id: src/granero-2020
+    citation: Granero-Gallegos 等，HRV 训练与 VO2max 元分析，Int J Environ Res Public Health 2020;17(21):7999
+    type: MetaAnalysis
+    url: https://doi.org/10.3390/ijerph17217999
+    license_note: CC BY 4.0
+  - id: src/shaffer-2017
+    citation: Shaffer 与 Ginsberg，HRV 指标与常模综述，Front Public Health 2017;5:258
+    type: Review
+    url: https://doi.org/10.3389/fpubh.2017.00258
+    license_note: CC BY 4.0
+  - id: src/tbd
+    citation: 待补来源（原型占位，候选断言尚未对应到具体来源）
+    type: Placeholder
+    url: null
+    license_note: 不适用

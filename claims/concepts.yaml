@@ -1,0 +1,138 @@
+# SKOS vocabulary. Every claim subject/object/population must resolve to an id here.
+# type: Metric | Behavior | State | Intervention | Goal | Population
+concepts:
+  # --- Metrics
+  - id: metric/sleep-duration
+    type: Metric
+    pref_label: 睡眠时长
+    alt_labels: [睡眠时间, 睡多久, 睡几个小时, sleep duration, 睡眠不足, 睡得少]
+    definition: 一个主睡眠周期内实际入睡的总时长，单位小时（UCUM h）。字段命名对齐 IEEE 1752.1。
+  - id: metric/sleep-onset-latency
+    type: Metric
+    pref_label: 入睡潜伏期
+    alt_labels: [入睡时间, 入睡晚, 睡不着, 入睡慢, sleep onset latency]
+    definition: 从上床准备睡觉到入睡所用的时间，单位分钟（UCUM min）。
+  - id: metric/resting-hr
+    type: Metric
+    pref_label: 静息心率
+    alt_labels: [晨脉, 安静心率, resting heart rate, RHR]
+    definition: 清醒静息状态下的每分钟心跳次数（UCUM /min）。
+  - id: metric/hrv-nightly
+    type: Metric
+    pref_label: 夜间 HRV
+    alt_labels: [HRV, 心率变异性, 心率变异, RMSSD, heart rate variability]
+    definition: 夜间睡眠期间的心率变异性。原型口径为 RMSSD（相邻 RR 间期差值的均方根，单位 ms），反映迷走神经活动。
+    definition_source: src/shaffer-2017
+    vendor_notes: 各厂商口径（RMSSD 或 SDNN，夜间整段或最后一个慢波期，全天或晨测）待录入时查官方文档核对。
+  - id: metric/training-load
+    type: Metric
+    pref_label: 训练负荷
+    alt_labels: [负荷, 训练量, training load, 练得多]
+    definition: 原型按 session-RPE 估算，训练时长（分钟）× 主观疲劳（RPE 0–10）。
+  - id: metric/rpe
+    type: Metric
+    pref_label: 主观疲劳
+    alt_labels: [RPE, 疲劳感, 累不累]
+    definition: 主观用力程度评分，原型用 0–10 量表。
+  - id: metric/vo2max
+    type: Metric
+    pref_label: 最大摄氧量
+    alt_labels: [VO2max, 摄氧量, 有氧能力, 心肺耐力]
+    definition: 力竭运动中单位体重每分钟最大摄氧量（mL/kg/min）。
+  - id: metric/pa-volume
+    type: Metric
+    pref_label: 每周身体活动量
+    alt_labels: [运动量, 活动量, 每周运动多少, 中等强度活动]
+    definition: 每周中等到高强度身体活动的累计分钟数（UCUM min/wk）。
+  # --- Behaviors
+  - id: behavior/caffeine-late
+    type: Behavior
+    pref_label: 晚间摄入咖啡因
+    alt_labels: [咖啡, 咖啡因, 喝咖啡, 晚上喝咖啡, 饭后咖啡, caffeine]
+  - id: behavior/alcohol-evening
+    type: Behavior
+    pref_label: 晚间饮酒
+    alt_labels: [喝酒, 酒精, 饮酒, alcohol]
+  - id: behavior/late-vigorous-training
+    type: Behavior
+    pref_label: 睡前高强度训练
+    alt_labels: [晚上训练, 晚间训练, 夜训, 晚上练]
+  # --- States (derived from personal data, never stored in the graph per person)
+  - id: state/sleep-debt
+    type: State
+    pref_label: 睡眠缺口
+    alt_labels: [睡眠不足, 欠觉, 缺觉, 没睡够]
+  - id: state/hrv-below-baseline
+    type: State
+    pref_label: HRV 低于个人基线
+    alt_labels: [HRV 低, HRV 偏低, HRV 下降, HRV 走低]
+  - id: state/load-increase
+    type: State
+    pref_label: 训练负荷上升
+    alt_labels: [加量, 负荷增加, 练多了]
+  - id: state/irregular-schedule
+    type: State
+    pref_label: 作息不规律
+    alt_labels: [作息乱, 作息漂移, 睡得不规律]
+  - id: state/exercise-symptoms
+    type: State
+    pref_label: 运动中出现心血管相关症状
+    alt_labels: [胸痛, 胸闷, 晕厥, 头晕, 气短]
+  # --- Interventions
+  - id: intervention/hrv-guided-training
+    type: Intervention
+    pref_label: HRV 引导训练
+    alt_labels: [按 HRV 安排训练, HRV guided training]
+  - id: intervention/hiit
+    type: Intervention
+    pref_label: 高强度间歇训练
+    alt_labels: [HIIT, 间歇训练, 间歇跑, 高强度间歇, 高强度]
+  - id: intervention/reduce-intensity
+    type: Intervention
+    pref_label: 降低强度或安排休息日
+    alt_labels: [减量, 休息日, 降强度, 调整训练]
+  - id: intervention/sleep-extension
+    type: Intervention
+    pref_label: 睡眠延长
+    alt_labels: [多睡, 补觉, 早点睡]
+  - id: intervention/fixed-schedule
+    type: Intervention
+    pref_label: 固定作息
+    alt_labels: [规律作息, 固定起床时间]
+  - id: intervention/caffeine-cutoff
+    type: Intervention
+    pref_label: 咖啡因截止时间
+    alt_labels: [下午不喝咖啡, 咖啡因截止]
+  - id: intervention/gradual-progression
+    type: Intervention
+    pref_label: 从低中强度起步逐步进阶
+    alt_labels: [循序渐进, 逐步加量, 刚开始运动]
+  # --- Goals
+  - id: goal/recovery
+    type: Goal
+    pref_label: 训练恢复
+    alt_labels: [恢复, recovery]
+  - id: goal/sleep-quality
+    type: Goal
+    pref_label: 改善睡眠
+    alt_labels: [睡得好, 睡眠质量]
+  - id: goal/start-exercise
+    type: Goal
+    pref_label: 开始规律运动
+    alt_labels: [开始运动, 入门]
+  # --- Populations
+  - id: pop/adult
+    type: Population
+    pref_label: 18–64 岁成人
+  - id: pop/trained-endurance
+    type: Population
+    pref_label: 业余耐力训练者
+    broader: pop/adult
+  - id: pop/trained-strength
+    type: Population
+    pref_label: 业余力量训练者
+    broader: pop/adult
+  - id: pop/inactive-adult
+    type: Population
+    pref_label: 久坐、刚开始运动的成人
+    broader: pop/adult

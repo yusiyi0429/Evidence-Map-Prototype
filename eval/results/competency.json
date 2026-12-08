@@ -1,0 +1,107 @@
+[
+  {
+    "id": "CQ01",
+    "question": "成人每晚建议睡多久？",
+    "covers": "阈值 hasThreshold",
+    "pass": true,
+    "detail": "get_thresholds(sleep-duration) -> ['clm-0001']"
+  },
+  {
+    "id": "CQ02",
+    "question": "哪些因素与夜间 HRV 相关？",
+    "covers": "关联 associatedWith",
+    "pass": true,
+    "detail": "find_factors(hrv-nightly) -> ['clm-0020', 'clm-0021', 'clm-0022']"
+  },
+  {
+    "id": "CQ03",
+    "question": "HRV 引导训练能否提高 VO2max，证据一致吗？",
+    "covers": "因果 + 冲突",
+    "pass": true,
+    "detail": "3 meta-analyses, conflict=True, claims=['clm-0003', 'clm-0004', 'clm-0005']"
+  },
+  {
+    "id": "CQ04",
+    "question": "久坐成人直接做 HIIT 前要满足什么？",
+    "covers": "前置条件 requiresClearance",
+    "pass": true,
+    "detail": "check_safety(hiit, inactive) -> ['clm-0010', 'clm-0011']"
+  },
+  {
+    "id": "CQ05",
+    "question": "为了训练恢复推荐哪些干预？",
+    "covers": "推荐 recommendedFor",
+    "pass": true,
+    "detail": "find_interventions(recovery) -> ['clm-0023', 'clm-0024']"
+  },
+  {
+    "id": "CQ06",
+    "question": "晚间饮酒和睡眠缺口之间有证据链吗？",
+    "covers": "多跳",
+    "pass": true,
+    "detail": "alcohol -> sleep-debt: ['晚间饮酒', '夜间 HRV', '睡眠缺口'] (2 claims); caffeine -> recovery: no path"
+  },
+  {
+    "id": "CQ07",
+    "question": "只说“业余耐力训练者”，成人层面的断言还适用吗？",
+    "covers": "人群层级推理",
+    "pass": false,
+    "detail": "child only -> ['clm-0021']; child + adult -> ['clm-0020', 'clm-0021', 'clm-0022']"
+  },
+  {
+    "id": "CQ08",
+    "question": "2014 年时这条睡眠阈值存在吗？",
+    "covers": "时效 validFrom",
+    "pass": true,
+    "detail": "as_of 2014-01-01 (before valid_from 2015-06-01) -> no_evidence"
+  },
+  {
+    "id": "CQ09",
+    "question": "夜间 HRV 怎么定义，各厂商口径有何不同？",
+    "covers": "指标属性",
+    "pass": true,
+    "detail": "definition + vendor_notes + source"
+  },
+  {
+    "id": "CQ10",
+    "question": "因果谓词是否只出自 RCT 或其元分析？",
+    "covers": "因果门槛",
+    "pass": true,
+    "detail": "2 causal claims, designs ['MetaAnalysisOfRCTs'] (SHACL CausalClaimShape)"
+  },
+  {
+    "id": "CQ11",
+    "question": "哪些干预对哪类人群是禁忌？",
+    "covers": "风险 contraindicatedFor",
+    "pass": false,
+    "detail": "contraindicatedFor claims: 0 (predicate exists in SHACL)"
+  },
+  {
+    "id": "CQ12",
+    "question": "这个指标由哪类穿戴设备测得？",
+    "covers": "实体：穿戴设备",
+    "pass": false,
+    "detail": "device class in graph: none; vendor differences only as free text on Metric"
+  },
+  {
+    "id": "CQ13",
+    "question": "饮食因素（晚餐时间、蛋白质等）如何影响睡眠？",
+    "covers": "实体：饮食",
+    "pass": false,
+    "detail": "diet-like concepts: ['behavior/alcohol-evening', 'behavior/caffeine-late', 'intervention/caffeine-cutoff'] (caffeine and alcohol only; no Diet/Nutrient class)"
+  },
+  {
+    "id": "CQ14",
+    "question": "心理压力与睡眠或 HRV 的关系？",
+    "covers": "实体：心理状态",
+    "pass": false,
+    "detail": "mental-state concepts: none"
+  },
+  {
+    "id": "CQ15",
+    "question": "每条断言能否追到真实来源并经人工过审？",
+    "covers": "溯源属性",
+    "pass": false,
+    "detail": "17 claims all carry source/level/validity; 5 cite the placeholder source, 1 human-reviewed"
+  }
+]

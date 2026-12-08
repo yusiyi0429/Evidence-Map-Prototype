@@ -1,0 +1,10 @@
+# Site block for the Caddy already running on the VM: add it to that Caddy's config, run `caddy validate`, then
+# reload. Caddy fetches the HTTPS certificate itself once demo.iamyoshi.com resolves to the VM. The password gate is
+# the app's own login page (demo/auth.py, on when DEMO_PASSWORD_HASH is set), so the block only proxies.
+demo.iamyoshi.com {
+	# The app's host port (DEMO_BIND:DEMO_PORT in the env file); 127.0.0.1:8765 unless changed.
+	reverse_proxy 127.0.0.1:8765 {
+		# Answers stream as NDJSON lines: pass each line on at once instead of buffering the response.
+		flush_interval -1
+	}
+}

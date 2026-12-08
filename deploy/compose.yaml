@@ -1,0 +1,46 @@
+# The demo for a shared VM: Neo4j and the app in a compose project of their own, each with a memory cap.
+# Only the app is published, and only on the host's loopback, for the reverse proxy in front of it.
+# From the project root:  docker compose --env-file .env -f deploy/compose.yaml up -d --build --wait
+# The env file must set NEO4J_PASSWORD; DEEPSEEK_API_KEY switches the app to LLM mode. See deploy/README.md.
+name: evidence-demo
+
+x-logs: &logs
+  driver: json-file
+  options: {max-size: 10m, max-file: "3"}
+
+services:
+  neo4j:
+    image: neo4j:2026-community
+    environment:
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:?set NEO4J_PASSWORD in the env file}
+      # The graph is tiny. Without these, Neo4j sizes its heap and page cache from the whole VM's memory.
+      NEO4J_server_memory_heap_initial__size: 256m
+      NEO4J_server_memory_heap_max__size: 256m
+      NEO4J_server_memory_pagecache_size: 64m
+    volumes: [neo4j-data:/data]
+    # Measured at about 660 MiB resident with the settings above: the JVM's own memory outside the heap is most of it.
+    mem_limit: 1g
+    restart: unless-stopped
+    logging: *logs
+
+  app:
+    build: {context: .., dockerfile: deploy/Dockerfile}
+    env_file: ${DEMO_ENV_FILE:-../.env}
+    environment:
+      NEO4J_URI: bolt://neo4j:7687
+    ports: ["${DEMO_BIND:-127.0.0.1}:${DEMO_PORT:-8765}:8765"]
+    volumes: [runtime:/app/runtime]
+    depends_on: [neo4j]
+    mem_limit: 512m
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as r; r.urlopen('http://127.0.0.1:8765/api/health', timeout=5)"]
+      interval: 15s
+      timeout: 10s
+      start_period: 180s
+      retries: 3
+    logging: *logs
+
+volumes:
+  neo4j-data:
+  runtime:

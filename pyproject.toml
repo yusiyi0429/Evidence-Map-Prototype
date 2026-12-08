@@ -1,0 +1,30 @@
+[project]
+name = "hkg-prototype"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "bcrypt>=4",
+    "fastapi>=0.165.2",
+    "mcp>=2.3,<3",
+    "neo4j>=6.4.1",
+    "openai>=3.66.0",
+    "pyshacl==0.40.2",
+    "pyyaml>=6.0.4",
+    "rdflib==7.6.0",
+    "uvicorn>=0.56.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+eval = [
+    "fastembed>=0.9.1",
+]
+
+[tool.pyright]
+venvPath = "."
+venv = ".venv"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
