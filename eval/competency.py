@@ -35,7 +35,8 @@ def cq_factors():
 
 
 def cq_conflict():
-    r = tools.find_effects("intervention/hrv-guided-training", ADULT, AS_OF, outcome_id="metric/vo2max")
+    r = tools.find_effects("intervention/hrv-guided-training", ["pop/adult", "pop/trained-endurance"], AS_OF,
+                           outcome_id="metric/vo2max")
     return r["conflict"] and len(r["claims"]) == 3, f"3 meta-analyses, conflict={r['conflict']}, claims={ids(r)}"
 
 

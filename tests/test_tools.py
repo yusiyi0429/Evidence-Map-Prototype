@@ -18,9 +18,17 @@ def test_threshold_and_validity_window(graph):
 
 
 def test_conflicting_meta_analyses_come_back_together(graph):
-    result = tools.find_effects("intervention/hrv-guided-training", ADULT, AS_OF, outcome_id="metric/vo2max")
+    runner = ["pop/adult", "pop/trained-endurance"]
+    result = tools.find_effects("intervention/hrv-guided-training", runner, AS_OF, outcome_id="metric/vo2max")
     assert result["conflict"]
     assert set(result["conflicts"][0]) == {"clm-0003", "clm-0004", "clm-0005"}
+
+
+def test_athlete_only_effect_skips_novices(graph):
+    # clm-0003 (Granero 2020) pooled trials of trained endurance athletes only
+    novice = ["pop/adult", "pop/inactive-adult"]
+    result = tools.find_effects("intervention/hrv-guided-training", novice, AS_OF, outcome_id="metric/vo2max")
+    assert "clm-0003" not in ids(result)
 
 
 def test_safety_depends_on_population(graph):

@@ -48,7 +48,7 @@ claims:
     predicate: increases
     object: metric/vo2max
     direction: up
-    population: [pop/adult]
+    population: [pop/trained-endurance]
     condition_text: 与预定训练计划相比
     evidence_level: EvidenceLevelA
     study_design: MetaAnalysisOfRCTs
