@@ -1,3 +1,5 @@
+# Fixed project name: keeps the existing container and volume (hkg-prototype_neo4j-data) whatever the folder is called.
+name: hkg-prototype
 services:
   neo4j:
     image: neo4j:2026-community

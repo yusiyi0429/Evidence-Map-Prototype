@@ -1,6 +1,6 @@
 """Static design board for the evidence-graph UI (v3). Each .frame becomes one Figma frame via html_to_figma.
 
-Run from hkg-prototype:  uv run python -m design.build_board   ->  design/board.html
+Run from the repo root:  uv run python -m design.build_board   ->  design/board.html
 Claims, sources, concept labels and persona numbers are read from the repo and the icons from the demo UI, so the
 board shows what the product actually returns. Text uses Noto Sans SC (numbers Inter, ids DM Mono): all three
 exist in Figma, and the importer does not fetch web fonts, so the font names are what carries over.

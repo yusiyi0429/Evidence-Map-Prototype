@@ -12,7 +12,7 @@ root="$(cd "$(dirname "$0")/.." && pwd)"
 
 # Code only: no secrets, no local data, no dev-only folders, no macOS metadata.
 pack() {
-    COPYFILE_DISABLE=1 tar -C "$root" -czf - --no-xattrs --no-mac-metadata \
+    COPYFILE_DISABLE=1 tar -C "$root" -czf - --no-xattrs --no-mac-metadata --exclude ./.git --exclude ./.claude \
         --exclude ./.env --exclude ./.venv --exclude ./.pytest_cache --exclude '__pycache__' \
         --exclude ./build --exclude ./runtime --exclude ./design --exclude ./tests --exclude ./eval .
 }

@@ -1,5 +1,7 @@
 # Keep secrets, local data and dev-only files out of the image (deploy/Dockerfile builds from this folder).
 .env
+.git
+.claude
 .venv
 .pytest_cache
 **/__pycache__
